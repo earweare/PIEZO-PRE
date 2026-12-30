@@ -1,0 +1,1 @@
+UI: options/rail/Rin/absolute-relative PASS (mock DOM/canvas, no visual browser)

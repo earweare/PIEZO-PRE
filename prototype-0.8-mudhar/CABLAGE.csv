@@ -1,0 +1,22 @@
+mode;composant;point1;point2;note
+commun;U VP;8;VP;deux amplis
+commun;U VN;4;VN;deux amplis
+commun;JIN;TIP;RAW;SLEEVE à AGND
+commun;TVS;RAW;CHASSIS;PESD15VL1BA
+commun;RS 4,7k;RAW;3 / 5;A / B
+commun;RB;3 / 5;AGND;1M BJT / 10M FET
+commun;D+;3 / 5;VP;anode → cathode
+commun;D-;VN;3 / 5;anode → cathode
+commun;RF;1 / 7;2 / 6;9,09k à +20dB / pont à 0dB
+BJT/FET;RG 1k;2 / 6;CG;absent à 0dB
+BJT/FET;CG 100u bipolaire;CG;AGND;absent à 0dB
+BJT/FET;RT 100;1 / 7;XT;
+BJT/FET;CT 47u bipolaire;XT;TIP;
+BJT/FET;RR 100;AGND;XR;
+BJT/FET;CR 47u bipolaire;XR;RING;
+DIRECT;RG 1k;2 / 6;AGND;absent à 0dB
+DIRECT;RT 100;1 / 7;TIP;
+DIRECT;RR 100;AGND;RING;
+commun;RBT 100k;TIP;AGND;
+commun;RBR 100k;RING;AGND;
+commun;JOUT;SLEEVE;CHASSIS;étoile unique STAR

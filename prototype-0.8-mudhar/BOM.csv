@@ -1,0 +1,23 @@
+quantite;reference;note
+1;NE5532P DIP8;montage BJT (ou deux platines pour A/B)
+1;OPA1656ID SOIC8 + adaptateur DIP8;montage FET à la place du NE5532
+2;4,7 kΩ métal film;protection série
+2 par valeur;330 kΩ / 1 MΩ / 5,1 MΩ / 10 MΩ / 22 MΩ;choix Rbias
+2;PESD15VL1BA;TVS SOD323 + adaptateurs
+4;BAS116;diodes SOT23 + adaptateurs
+2;1 kΩ métal film;Rg
+2 par valeur;2,15 kΩ / 9,09 kΩ / 30,1 kΩ;Rf
+2;100 µF bipolaire 35 V;Cg
+4;47 µF bipolaire 35 V;sorties TIP/RING
+4;100 Ω 0,1%;sorties TIP/RING
+4;100 kΩ;bleed sortie
+4;100 nF 50 V;découplage rails local et global
+2;10 µF 35 V;découplage local
+2;47 µF 35 V;découplage global
+2;1N5819;option isolation polarité
+2;fusible + porte-fusible;à dimensionner selon courant mesuré
+2;jack TS 6,35 isolé;entrée
+2;jack TRS 6,35 isolé;sortie
+1;platine à pastilles individuelles + boîtier alu;enveloppe indicative
+1;alimentation symétrique de laboratoire isolée et limitée;±9/12/15 V
+1 lot;bornes isolées VP/STAR/VN + coax court + fil + entretoises;connecteur externe final non choisi

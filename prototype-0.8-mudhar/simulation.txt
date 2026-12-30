@@ -1,0 +1,19 @@
+AC cases 9955 rail scenarios 29700
+0.1 BJT gain/20Hz/noise/offset/maxsource@15V 10.8622 -29.017893 91.560997 0.812272 2.596049 out estimate dBu 19.99715
+0.1 FET gain/20Hz/noise/offset/maxsource@15V 12.526205 -11.034865 9.548079 0.0112 3.000715 out estimate dBu 21.29415
+0.1 DIRECT gain/20Hz/noise/offset/maxsource@15V 12.526393 -11.00247 9.552585 0.112 2.977429 out estimate dBu 21.22666
+1 BJT gain/20Hz/noise/offset/maxsource@15V 18.688028 -16.927915 24.963937 0.812272 1.262268 out estimate dBu 19.99757
+1 FET gain/20Hz/noise/offset/maxsource@15V 18.807616 -1.77173 2.122157 0.0112 1.459192 out estimate dBu 21.29431
+1 DIRECT gain/20Hz/noise/offset/maxsource@15V 18.807804 -1.739335 2.123153 0.112 1.447869 out estimate dBu 21.22682
+2.2 BJT gain/20Hz/noise/offset/maxsource@15V 19.326287 -10.991066 18.294894 0.812272 1.181458 out estimate dBu 19.99769
+2.2 FET gain/20Hz/noise/offset/maxsource@15V 19.382965 -0.509759 1.662088 0.0112 1.365767 out estimate dBu 21.29433
+2.2 DIRECT gain/20Hz/noise/offset/maxsource@15V 19.383153 -0.477364 1.662418 0.112 1.355168 out estimate dBu 21.22684
+10 BJT gain/20Hz/noise/offset/maxsource@15V 19.739833 -2.102294 7.589728 0.812272 1.128931 out estimate dBu 19.99778
+10 FET gain/20Hz/noise/offset/maxsource@15V 19.778191 -0.05906 1.473566 0.0112 1.30504 out estimate dBu 21.29435
+10 DIRECT gain/20Hz/noise/offset/maxsource@15V 19.778379 -0.026665 1.473605 0.112 1.294913 out estimate dBu 21.22686
+47 BJT gain/20Hz/noise/offset/maxsource@15V 19.830955 -0.153281 2.379145 0.812272 1.117269 out estimate dBu 19.9978
+47 FET gain/20Hz/noise/offset/maxsource@15V 19.868407 -0.033629 1.452793 0.0112 1.291557 out estimate dBu 21.29435
+47 DIRECT gain/20Hz/noise/offset/maxsource@15V 19.868595 -0.001234 1.452814 0.112 1.281533 out estimate dBu 21.22686
+100 BJT gain/20Hz/noise/offset/maxsource@15V 19.843978 -0.059464 1.794362 0.812272 1.115598 out estimate dBu 19.99781
+100 FET gain/20Hz/noise/offset/maxsource@15V 19.881406 -0.032667 1.45055 0.0112 1.289626 out estimate dBu 21.29435
+100 DIRECT gain/20Hz/noise/offset/maxsource@15V 19.881594 -0.000272 1.45057 0.112 1.279617 out estimate dBu 21.22686
