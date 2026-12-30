@@ -1,0 +1,23 @@
+{
+  "PG_nominal_V": 10.739999999999998,
+  "PG_envelope_V": [
+    10.290375224775225,
+    11.191336936936935
+  ],
+  "healthy_PG_logic_bounds_V": [
+    2.7434864992894363,
+    2.973432264241264
+  ],
+  "UVLO_nominal_V": 3.3007500000000003,
+  "UVLO_budget_V": [
+    3.245539821428572,
+    3.3561455067567563
+  ],
+  "logic_combinations": 128,
+  "latch_sequence_tests": 6,
+  "TVS_sensitivity_cases": 320,
+  "pulse_scenarios": 80,
+  "charge_scenarios": 64,
+  "control_consumption_model_W": 0.2577666666666667,
+  "limits": "PG variation used as design envelope, UVLO 1.5% assumed budget, clamps and power are analytical scenarios, not measurements."
+}

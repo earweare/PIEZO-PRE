@@ -1,0 +1,1 @@
+HYBRIDE HTML A/B, selects Cp/Cc, presets, Q/V, relative/absolute, calculated result: PASS (DOM/canvas mocked; not a visual browser test).

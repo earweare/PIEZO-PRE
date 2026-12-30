@@ -1,0 +1,68 @@
+﻿qty;ref;mpn;description;source;notes
+1;U1;TI OPA1656ID;OPA1656ID;https://www.mouser.fr/c/?q=TI%20OPA1656ID;"SOIC-8 côté dessus ; vérifier pin 1 ; fils courts soudés sans support enfichable."
+1;R1;Vishay PR02 1 kΩ 1%;1 kΩ;https://www.mouser.fr/c/?q=Vishay%20PR02%201%20k%CE%A9%201%25;V_SEL à l’avant, V_HIZ côté U1.
+1;R7;Vishay PR02 47 Ω 1%;47 Ω;https://www.mouser.fr/c/?q=Vishay%20PR02%2047%20%CE%A9%201%25;"Q_SEL à l’avant, Q_SUM côté U1 ; tenue impulsionnelle à qualifier."
+1;R2;TE RGP0207CHJ100M;100 MΩ;https://www.mouser.fr/c/?q=TE%20RGP0207CHJ100M;"5% constructeur ; mesure de fuite."
+1;R3a;film métal 1%, axial 0207;1 MΩ;https://www.mouser.fr/c/?q=film%20m%C3%A9tal%201%25%2C%20axial%200207;
+1;R3b;film métal 1%, axial 0207;10 kΩ;https://www.mouser.fr/c/?q=film%20m%C3%A9tal%201%25%2C%20axial%200207;
+1;R4;Yageo RC1206FR-075M23L;5,23 MΩ;https://www.mouser.fr/c/?q=Yageo%20RC1206FR-075M23L;"Souder aux deux fils formés ou petit adaptateur 1206 ; pas sur piste commune."
+1;R5;KOA RK1/4DCT52R1105F;11 MΩ;https://www.mouser.fr/c/?q=KOA%20RK1/4DCT52R1105F;
+1;R6a;Vishay VR68000002705JAC00;27 MΩ;https://www.mouser.fr/c/?q=Vishay%20VR68000002705JAC00;
+1;R6b;film métal 1%, axial 0207;1 MΩ;https://www.mouser.fr/c/?q=film%20m%C3%A9tal%201%25%2C%20axial%200207;
+1;D1;Nexperia BAS116,215;BAS116;https://www.mouser.fr/c/?q=Nexperia%20BAS116%2C215;A=1, K=3, NC=2. Vérifier la correspondance des pastilles de l’adaptateur.
+1;D2;Nexperia BAS116,215;BAS116;https://www.mouser.fr/c/?q=Nexperia%20BAS116%2C215;A=1, K=3, NC=2. Vérifier la correspondance des pastilles de l’adaptateur.
+1;D3;Nexperia BAS116,215;BAS116;https://www.mouser.fr/c/?q=Nexperia%20BAS116%2C215;A=1, K=3, NC=2. Vérifier la correspondance des pastilles de l’adaptateur.
+1;D4;Nexperia BAS116,215;BAS116;https://www.mouser.fr/c/?q=Nexperia%20BAS116%2C215;A=1, K=3, NC=2. Vérifier la correspondance des pastilles de l’adaptateur.
+1;C1;C0G radial 50 V, 5%, pas 5,08;1 nF;https://www.mouser.fr/c/?q=C0G%20radial%2050%20V%2C%205%25%2C%20pas%205%2C08;
+1;C2a;KEMET C1206C822J5GACTU;8,2 nF;https://www.mouser.fr/c/?q=KEMET%20C1206C822J5GACTU;"C0G 50 V ; en parallèle avec C2b"
+1;C2b;KEMET C1206C911J5GACTU;910 pF;https://www.mouser.fr/c/?q=KEMET%20C1206C911J5GACTU;"C0G 50 V ; total 9,11 nF"
+1;C3;WIMA MKS2 47 nF 63 V 5%;47 nF;https://www.mouser.fr/c/?q=WIMA%20MKS2%2047%20nF%2063%20V%205%25;film radial, pas 5 mm
+1;R8;Vishay VR68000004705JAC00;47 MΩ;https://www.mouser.fr/c/?q=Vishay%20VR68000004705JAC00;
+1;C5;X7R radial 50 V;100 nF;https://www.mouser.fr/c/?q=X7R%20radial%2050%20V;"près de U1.8 ; réduire fils au minimum"
+1;C6;X7R radial 50 V;100 nF;https://www.mouser.fr/c/?q=X7R%20radial%2050%20V;"près de U1.4 ; réduire fils au minimum"
+1;U2;TI OPA1656ID;OPA1656ID;https://www.mouser.fr/c/?q=TI%20OPA1656ID;"SOIC-8 côté dessus ; vérifier pin 1 ; fils courts soudés sans support enfichable."
+1;C4;WIMA MKS2C042201K00KSSD;2,2 µF;https://www.mouser.fr/c/?q=WIMA%20MKS2C042201K00KSSD;
+1;R9;film métal 1%, axial 0207;1 MΩ;https://www.mouser.fr/c/?q=film%20m%C3%A9tal%201%25%2C%20axial%200207;
+1;R10;film métal 1%, axial 0207;1 kΩ;https://www.mouser.fr/c/?q=film%20m%C3%A9tal%201%25%2C%20axial%200207;
+1;R11;film métal 1%, axial 0207;30,1 kΩ;https://www.mouser.fr/c/?q=film%20m%C3%A9tal%201%25%2C%20axial%200207;
+1;R12;film métal 1%, axial 0207;2,32 kΩ;https://www.mouser.fr/c/?q=film%20m%C3%A9tal%201%25%2C%20axial%200207;
+1;R13;film métal 1%, axial 0207;13 kΩ;https://www.mouser.fr/c/?q=film%20m%C3%A9tal%201%25%2C%20axial%200207;
+1;R14;film métal 0,1%, axial 0207 appairé;10 kΩ;https://www.mouser.fr/c/?q=film%20m%C3%A9tal%200%2C1%25%2C%20axial%200207%20appair%C3%A9;
+1;R15;film métal 0,1%, axial 0207 appairé;10 kΩ;https://www.mouser.fr/c/?q=film%20m%C3%A9tal%200%2C1%25%2C%20axial%200207%20appair%C3%A9;
+1;R16;film métal 0,1%, axial 0207 appairé;100 Ω;https://www.mouser.fr/c/?q=film%20m%C3%A9tal%200%2C1%25%2C%20axial%200207%20appair%C3%A9;
+1;R17;film métal 0,1%, axial 0207 appairé;100 Ω;https://www.mouser.fr/c/?q=film%20m%C3%A9tal%200%2C1%25%2C%20axial%200207%20appair%C3%A9;
+1;C7;X7R radial 50 V;100 nF;https://www.mouser.fr/c/?q=X7R%20radial%2050%20V;
+1;C8;X7R radial 50 V;100 nF;https://www.mouser.fr/c/?q=X7R%20radial%2050%20V;
+1;C9;Nichicon UES1E470MPM;47 µF;https://www.mouser.fr/c/?q=Nichicon%20UES1E470MPM;"Ø10 × 12,5 mm ; pas 5 mm"
+1;C10;Nichicon UES1E470MPM;47 µF;https://www.mouser.fr/c/?q=Nichicon%20UES1E470MPM;"non polarisé ; pas 5 mm"
+1;J6;Phoenix Contact 1715734 MKDS 1,5/3-5,08;±9 V / 0 V;https://www.mouser.fr/c/?q=Phoenix%20Contact%201715734%20MKDS%201%2C5/3-5%2C08;"non détrompé : clé de câblage/repères impératifs ; 1=+9 V 2=0 V 3=-9 V"
+1;J1;Switchcraft N112AX;IN · TS;https://www.mouser.fr/c/?q=Switchcraft%20N112AX;Identifier les contacts à l’ohmmètre
+1;S1;NKK MN22SS1G01;MODE;https://www.mouser.fr/c/?q=NKK%20MN22SS1G01;Identifier les contacts à l’ohmmètre
+1;J3;Lorlin CK1029;RIN;https://www.mouser.fr/c/?q=Lorlin%20CK1029;"CK1029 : régler butée ; contrôler l’ergot"
+1;J4;Lorlin CK1029;CF;https://www.mouser.fr/c/?q=Lorlin%20CK1029;"CK1029 : régler butée ; contrôler l’ergot"
+1;J5;Lorlin CK1029;GAIN;https://www.mouser.fr/c/?q=Lorlin%20CK1029;"CK1029 : régler butée ; contrôler l’ergot"
+1;J2;Switchcraft N112BX;OUT · TRS;https://www.mouser.fr/c/?q=Switchcraft%20N112BX;Identifier les contacts à l’ohmmètre
+1;S2;NKK MN21SS1W01;POWER;https://www.mouser.fr/c/?q=NKK%20MN21SS1W01;Identifier les contacts à l’ohmmètre
+2;U1 U2;Adafruit 1212;Adaptateur SOIC-8 vers DIP;https://www.adafruit.com/product/1212;
+4;D1–D4;Adafruit 1230;Adaptateur SOT-23;https://www.adafruit.com/product/1230;Enveloppe 10 × 12 mm à confirmer
+3;J3 J4 J5;Retroamplis K-0333;"Bouton Ø20 ; alésage 6 mm à vis";;Vérifier profondeur de l’alésage avant recoupe des axes
+2;B1 B2;Takachi BH-9V-3A;Porte-pile 9 V avec fils;https://www.takachi-enclosure.com/;"54 × 30 × 20,7 ; positions 3 trous selon dessin fabricant"
+2;B1 B2;IEC 6LR61;Pile alcaline 9 V;;Même marque/lot
+1;A;FR4 2,54 mm pastilles isolées;Plaque 160 × 100 mm à découper 101 × 77 × 1,6 mm;;Aucune bande conductrice
+1;B;FR4 2,54 mm pastilles isolées;Plaque 100 × 100 mm à découper 60 × 60 × 1,6 mm;;
+2;Fond, couvercle;Aluminium 2 mm;200 × 160;;Ébavurer
+2;Avant, arrière;Aluminium 2 mm;200 × 51;;
+2;Flancs;Aluminium 2 mm;156 × 51;;
+4;Rails;Cornière alu L15×15×3;longueur 130 mm;;Tarauds M3
+8;Angles;Cornière alu L12×12×3;longueur 10 mm;;Tarauds M3
+44;Panneaux;M3 × 5 tête basse;Vis panneau;;"40 positions + 4 de réserve ; vérifier engagement dans 3 mm"
+8;A/B;Entretoise M3 F/F 6 mm;Entretoise métallique;;Isoler carte si nécessaire
+18;A/B + masse;M3 × 5;Vis, rondelles et écrou frein masse;;Vérifier profondeur des filets
+6;B1/B2;M2 × 8 tête basse;Vis et écrous M2;;"Tête compatible logement Ø4,4 mm ; vérifier longueur réelle"
+1;CHASSIS;Cosse à œil M3;Rondelle éventail + écrou;;Retirer anodisation au contact
+4;Fond;Patins adhésifs Ø12;Pieds;;Éviter têtes de vis
+1;Faisceau;AWG26 souple multibrin;5 m couleurs assorties;;Ø extérieur cible ≤1,3 mm
+1;Blindage;Câble coaxial miniature;0,5 m faible capacité;;"Entrée ; tester capacitance"
+1;Îlots;PTFE, entretoises / fil rigide;Supports isolants haute Z;;"Soudure en l’air ; nettoyage flux"
+1;Faisceau;Gaine thermo + colliers;Assortiment;;"Soulagement mécanique ; rallonges porte-piles (B1 rouge, B1 noir et B2 noir) ; pas sur haute Z"
+1;Montage;Soudure électronique + nettoyant;Consommables;;Flux non conducteur, nettoyage et séchage

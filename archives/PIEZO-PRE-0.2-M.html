@@ -1,0 +1,7038 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PIEZO PRE — 0.2 M</title><style>
+:root{color-scheme:dark;--bg:#141716;--panel:#1b201e;--line:#363d38;--text:#e3e7df;--dim:#a1ada2;--green:#b7d5ab}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:13px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}header{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid var(--line);gap:12px;flex-wrap:wrap}h1{font-size:20px;letter-spacing:.07em;margin:0;font-weight:600}small,.dim{color:var(--dim)}nav{display:flex;gap:6px;flex-wrap:wrap}button,select{font:inherit;color:var(--text);background:#262e29;border:1px solid #48544a;border-radius:4px;padding:8px 11px;cursor:pointer}button.active{background:#d2e0c8;color:#1b261a}button:hover{border-color:var(--green)}select{max-width:100%;width:100%}main{display:grid;grid-template-columns: minmax(0,1fr) 315px;min-height:calc(100vh - 70px)}.stage{position:relative;min-height:625px;height:calc(100vh - 75px);background:radial-gradient(ellipse at 48% 47%,#353e36 0%,#1b211e 45%,#111513 82%);overflow:hidden}canvas{position:absolute;width:100%;height:100%;inset:0;touch-action:none}#labels{pointer-events:none}.stagebar{position:absolute;top:17px;left:17px;right:17px;display:flex;justify-content:space-between;pointer-events:none;color:#b9c8b7}.stagebar button{pointer-events:auto}.bottom{position:absolute;bottom:15px;left:17px;color:#a6b0a7;pointer-events:none}aside{background:var(--panel);border-left:1px solid var(--line);padding:22px;overflow:auto}h2{font-size:18px;margin:0 0 12px;font-weight:570}h3{font-size:12px;color:var(--green);letter-spacing:.08em;text-transform:uppercase;margin:25px 0 11px}p,li{line-height:1.55}label{display:flex;align-items:center;gap:9px;margin:9px 0}input[type=range]{width:100%;accent-color:var(--green)}input[type=checkbox]{accent-color:var(--green)}.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.metric{font-size:28px;line-height:1.1;font-weight:500}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:20px}.card{padding:15px;border:1px solid var(--line);background:#212824;border-radius:5px}.doc{display:none;padding:26px;max-width:1300px;margin:auto}.doc.active{display:block}.hidden{display:none!important}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{position:sticky;top:0;background:#252b27;color:var(--green)}a{color:#c3dfb8}code{color:#b7d5ab}input[type=search]{background:#202622;color:var(--text);border:1px solid var(--line);padding:9px;width:100%;margin-bottom:12px} .warn{background:#322b20;border-left:3px solid #bca568;padding:12px 15px;color:#ead6aa}.legend{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;color:var(--dim)}.key{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px}.view-plan{width:100%;max-width:850px;display:block;margin:10px auto 25px;background:#202822;border:1px solid #414a42}.sub{color:var(--dim);margin-top:5px} @media(max-width:850px){main{grid-template-columns:1fr}.stage{height:65vh;min-height:350px}aside{border-left:0}.cards{grid-template-columns:1fr}.doc{padding:15px}}
+</style></head><body><header><div><h1>PIEZO PRE <span style="color:#a7bf9c">0.2 M</span></h1><small>Étude mécanique · préampli piézo tension / charge · prototype</small></div><nav><button data-tab="3d" class="active">3D</button><button data-tab="plan">Implantation</button><button data-tab="wiring">Câblage</button><button data-tab="bom">Achats</button></nav></header>
+<main id="three"><div class="stage"><canvas id="canvas"></canvas><canvas id="labels"></canvas><div class="stagebar"><span>200 × 160 × 55 mm · aluminium 2 mm</span><button id="reset">Réinitialiser</button></div><div class="bottom">Glisser : orbite · molette : zoom · pièces dimensionnées, pas de STEP constructeur</div></div><aside><h2>Vue mécanique</h2><p class="sub">Assemblage 1:1 virtuel, pièces réelles représentées par leur encombrement documenté ou réservé.</p><div class="row"><button id="iso">3/4</button><button id="top">Dessus</button><button id="frontview">Face</button><button id="rearview">Dos</button></div><h3>Éclaté</h3><input id="explode" type="range" min="0" max="100" value="28"><label><input id="lid" type="checkbox" checked>Couvercle</label><label><input id="walls" type="checkbox" checked>Façades et flancs</label><label><input id="tags" type="checkbox" checked>Repères</label><label><input id="spin" type="checkbox">Rotation lente</label><h3>Faisceau</h3><label><input id="wires" type="checkbox" checked>Fils de liaison</label><label><input id="inside" type="checkbox">Ponts internes</label><label for="net">Afficher un réseau</label><select id="net"><option value="">Tous les réseaux</option></select><p class="sub" id="netinfo">Routes de principe ; longueurs à ajuster au montage.</p><div class="legend"><span><i class="key" style="background:#d05750"></i>+9 V</span><span><i class="key" style="background:#6588ce"></i>−9 V</span><span><i class="key" style="background:#545f63"></i>0 V</span><span><i class="key" style="background:#e2cb78"></i>Haute Z</span></div><h3>Contrôles</h3><p><strong>0</strong> intersection volumique nominale<br>90 liaisons / 30 réseaux<br>33 faisceaux externes, 0 obstacle tiers nominal<br>Enveloppe mini des commandes : 3 mm</p><p class="warn">Ne pas percer les ergots ni souder les commutateurs avant contrôle des pièces réelles. Toute la haute impédance doit être réalisée sur îlots isolés.</p></aside></main>
+<section id="plan" class="doc"><h2>Implantation et fabrication</h2><div class="cards"><div class="card"><small>Volume extérieur</small><div class="metric">200 × 160 × 55</div>mm</div><div class="card"><small>Plus proche enveloppe commande/composant</small><div class="metric">3,48 mm</div>J3 / R7</div><div class="card"><small>Hauteur maximale composant carte</small><div class="metric">23,4 mm</div>depuis fond extérieur</div></div><svg id="planSvg" class="view-plan" viewBox="-12 -12 224 184" xmlns="http://www.w3.org/2000/svg"></svg><p>Le fond et le couvercle sont en aluminium 2 mm ; quatre cornières porte-vis et huit angles assurent le montage sans déplacer les cartes. Les deux batteries sortent verticalement lorsque le couvercle est retiré. Les dimensions nominales et zones réservées sont calculées ; les passages des câbles restent à ajuster à la main.</p><h3>Panneaux, cotes et perçages</h3><div id="drilltable" class="tablewrap"></div><h3>Cartes et composants</h3><div id="parttable" class="tablewrap"></div></section>
+<section id="wiring" class="doc"><h2>Câblage point à point</h2><p>Chaque ligne est une liaison électrique entre bornes repérées. Les numéros J3–J5 correspondent aux fonctions logiques ci-dessous, pas à une numérotation OEM. La longueur de coupe est indicative (route + marge) ; « ajuster » pour les îlots et fils de porte-pile.</p><div class="warn">S1 : vérifier impérativement le break-before-make et les deux pôles au multimètre. Si non garanti, remplacer par DPDT avec position centrale ouverte. RIN, CF, GAIN : régler les butées des Lorlin ; repérer le commun A et les positions en continuité. Aucun +48 V / phantom. Toujours tester d'abord sans capteur.</div><h3>Correspondance des commandes</h3><div id="mapping"></div><h3>Liste des liaisons</h3><input id="filter" type="search" placeholder="Filtrer : réseau, repère ou liaison…"><div id="wiretable" class="tablewrap"></div></section>
+<section id="bom" class="doc"><h2>Nomenclature d'achat</h2><p>Références précises là où la dimension est critique ; passifs usuels spécifiés par valeur et tolérance. Les liens sont des recherches de référence, non des confirmations de disponibilité. Vérifier les cotes, le stock et le prix au moment de la commande.</p><div id="bomtable" class="tablewrap"></div></section>
+<script>
+const data={
+  "dim": [
+    200,
+    160,
+    55
+  ],
+  "controls": [
+    {
+      "id": "J1",
+      "name": "IN · TS",
+      "part": "Switchcraft N112AX",
+      "x": 24,
+      "z": 28,
+      "d": 9.6,
+      "kind": "jack",
+      "width": 15.87,
+      "depth": 34.77,
+      "bodyH": 15.87,
+      "keepW": 20,
+      "keepD": 43,
+      "keepH": 20
+    },
+    {
+      "id": "S1",
+      "name": "MODE",
+      "part": "NKK MN22SS1G01",
+      "x": 49,
+      "z": 28,
+      "d": 6.5,
+      "kind": "toggle",
+      "width": 12.7,
+      "depth": 13.9,
+      "bodyH": 13,
+      "keepW": 17,
+      "keepD": 25,
+      "keepH": 17
+    },
+    {
+      "id": "J3",
+      "name": "RIN",
+      "part": "Lorlin CK1029",
+      "x": 81,
+      "z": 28,
+      "d": 10,
+      "kind": "rotary",
+      "width": 27.5,
+      "depth": 21.1,
+      "bodyH": 27.5,
+      "keepW": 30,
+      "keepD": 34,
+      "keepH": 30
+    },
+    {
+      "id": "J4",
+      "name": "CF",
+      "part": "Lorlin CK1029",
+      "x": 114,
+      "z": 28,
+      "d": 10,
+      "kind": "rotary",
+      "width": 27.5,
+      "depth": 21.1,
+      "bodyH": 27.5,
+      "keepW": 30,
+      "keepD": 34,
+      "keepH": 30
+    },
+    {
+      "id": "J5",
+      "name": "GAIN",
+      "part": "Lorlin CK1029",
+      "x": 147,
+      "z": 28,
+      "d": 10,
+      "kind": "rotary",
+      "width": 27.5,
+      "depth": 21.1,
+      "bodyH": 27.5,
+      "keepW": 30,
+      "keepD": 34,
+      "keepH": 30
+    },
+    {
+      "id": "J2",
+      "name": "OUT · TRS",
+      "part": "Switchcraft N112BX",
+      "x": 176,
+      "z": 28,
+      "d": 9.6,
+      "kind": "jack",
+      "width": 15.87,
+      "depth": 34.77,
+      "bodyH": 15.87,
+      "keepW": 20,
+      "keepD": 43,
+      "keepH": 20
+    }
+  ],
+  "power": {
+    "id": "S2",
+    "name": "POWER",
+    "part": "NKK MN21SS1W01",
+    "x": 174,
+    "z": 28,
+    "d": 6.5,
+    "kind": "toggle",
+    "width": 12.7,
+    "depth": 13.9,
+    "bodyH": 13,
+    "keepW": 17,
+    "keepD": 25,
+    "keepH": 17
+  },
+  "boards": [
+    {
+      "id": "A",
+      "name": "U1 · entrée / charge",
+      "x": 19,
+      "y": 33,
+      "w": 101,
+      "d": 77,
+      "z": 8,
+      "col": "#51755c",
+      "holes": [
+        [
+          26,
+          37
+        ],
+        [
+          26,
+          104
+        ],
+        [
+          113,
+          39
+        ],
+        [
+          113,
+          104
+        ]
+      ]
+    },
+    {
+      "id": "B",
+      "name": "U2 · gain / sortie",
+      "x": 125,
+      "y": 50,
+      "w": 60,
+      "d": 60,
+      "z": 8,
+      "col": "#4e776d",
+      "holes": [
+        [
+          129,
+          56
+        ],
+        [
+          132,
+          104
+        ],
+        [
+          178,
+          56
+        ],
+        [
+          178,
+          104
+        ]
+      ]
+    }
+  ],
+  "holders": [
+    {
+      "id": "B1",
+      "x": 28,
+      "y": 120,
+      "w": 54,
+      "d": 30,
+      "h": 20.7,
+      "holes": [
+        [
+          55.5,
+          124
+        ],
+        [
+          41.5,
+          146
+        ],
+        [
+          69.5,
+          146
+        ]
+      ]
+    },
+    {
+      "id": "B2",
+      "x": 103,
+      "y": 120,
+      "w": 54,
+      "d": 30,
+      "h": 20.7,
+      "holes": [
+        [
+          130.5,
+          124
+        ],
+        [
+          116.5,
+          146
+        ],
+        [
+          144.5,
+          146
+        ]
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "ref": "U1",
+      "board": "A",
+      "kind": "ic",
+      "value": "OPA1656ID",
+      "mpn": "TI OPA1656ID + Adafruit 1212",
+      "center": [
+        52.019999999999996,
+        48.239999999999995,
+        12.5
+      ],
+      "dim": [
+        10.8,
+        13.97,
+        4.0
+      ],
+      "pins": {
+        "1": [
+          48.21,
+          44.43,
+          12.0
+        ],
+        "2": [
+          48.21,
+          46.97,
+          12.0
+        ],
+        "3": [
+          48.21,
+          49.51,
+          12.0
+        ],
+        "4": [
+          48.21,
+          52.05,
+          12.0
+        ],
+        "5": [
+          55.83,
+          52.05,
+          12.0
+        ],
+        "6": [
+          55.83,
+          49.51,
+          12.0
+        ],
+        "7": [
+          55.83,
+          46.97,
+          12.0
+        ],
+        "8": [
+          55.83,
+          44.43,
+          12.0
+        ]
+      },
+      "notes": "SOIC-8 côté dessus ; vérifier pin 1 ; fils courts soudés sans support enfichable."
+    },
+    {
+      "ref": "R1",
+      "board": "A",
+      "kind": "resistor",
+      "value": "1 kΩ",
+      "mpn": "Vishay PR02 1 kΩ 1%",
+      "center": [
+        40.59,
+        44.43,
+        12.95
+      ],
+      "dim": [
+        3.9,
+        10,
+        3.9
+      ],
+      "pins": {
+        "1": [
+          40.59,
+          36.81,
+          11.2
+        ],
+        "2": [
+          40.59,
+          52.05,
+          11.2
+        ]
+      },
+      "notes": "V_SEL à l’avant, V_HIZ côté U1."
+    },
+    {
+      "ref": "R7",
+      "board": "A",
+      "kind": "resistor",
+      "value": "47 Ω",
+      "mpn": "Vishay PR02 47 Ω 1%",
+      "center": [
+        63.45,
+        44.43,
+        12.95
+      ],
+      "dim": [
+        3.9,
+        10,
+        3.9
+      ],
+      "pins": {
+        "1": [
+          63.45,
+          36.81,
+          11.2
+        ],
+        "2": [
+          63.45,
+          52.05,
+          11.2
+        ]
+      },
+      "notes": "Q_SEL à l’avant, Q_SUM côté U1 ; tenue impulsionnelle à qualifier."
+    },
+    {
+      "ref": "R2",
+      "board": "A",
+      "kind": "resistor",
+      "value": "100 MΩ",
+      "mpn": "TE RGP0207CHJ100M",
+      "center": [
+        40.59,
+        57.13,
+        12.25
+      ],
+      "dim": [
+        6.5,
+        2.5,
+        2.5
+      ],
+      "pins": {
+        "1": [
+          45.67,
+          57.13,
+          11.2
+        ],
+        "2": [
+          35.51,
+          57.13,
+          11.2
+        ]
+      },
+      "notes": "5% constructeur ; mesure de fuite."
+    },
+    {
+      "ref": "R3a",
+      "board": "A",
+      "kind": "resistor",
+      "value": "1 MΩ",
+      "mpn": "film métal 1%, axial 0207",
+      "center": [
+        40.59,
+        62.21,
+        12.25
+      ],
+      "dim": [
+        6.5,
+        2.5,
+        2.5
+      ],
+      "pins": {
+        "1": [
+          45.67,
+          62.21,
+          11.2
+        ],
+        "2": [
+          35.51,
+          62.21,
+          11.2
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "ref": "R3b",
+      "board": "A",
+      "kind": "resistor",
+      "value": "10 kΩ",
+      "mpn": "film métal 1%, axial 0207",
+      "center": [
+        30.43,
+        77.45,
+        12.25
+      ],
+      "dim": [
+        6.5,
+        2.5,
+        2.5
+      ],
+      "pins": {
+        "1": [
+          35.51,
+          77.45,
+          11.2
+        ],
+        "2": [
+          25.35,
+          77.45,
+          11.2
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "ref": "R4",
+      "board": "A",
+      "kind": "chip",
+      "value": "5,23 MΩ",
+      "mpn": "Yageo RC1206FR-075M23L",
+      "center": [
+        43.13,
+        67.29,
+        9.924999999999999
+      ],
+      "dim": [
+        3.2,
+        1.6,
+        0.65
+      ],
+      "pins": {
+        "1": [
+          45.67,
+          67.29,
+          11.2
+        ],
+        "2": [
+          40.59,
+          67.29,
+          11.2
+        ]
+      },
+      "notes": "Souder aux deux fils formés ou petit adaptateur 1206 ; pas sur piste commune."
+    },
+    {
+      "ref": "R5",
+      "board": "A",
+      "kind": "resistor",
+      "value": "11 MΩ",
+      "mpn": "KOA RK1/4DCT52R1105F",
+      "center": [
+        40.59,
+        72.37,
+        12.15
+      ],
+      "dim": [
+        6.3,
+        2.3,
+        2.3
+      ],
+      "pins": {
+        "1": [
+          45.67,
+          72.37,
+          11.2
+        ],
+        "2": [
+          35.51,
+          72.37,
+          11.2
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "ref": "R6a",
+      "board": "A",
+      "kind": "resistor",
+      "value": "27 MΩ",
+      "mpn": "Vishay VR68000002705JAC00",
+      "center": [
+        53.29,
+        79.99000000000001,
+        14.4
+      ],
+      "dim": [
+        6.8,
+        18,
+        6.8
+      ],
+      "pins": {
+        "1": [
+          53.29,
+          67.29,
+          11.2
+        ],
+        "2": [
+          53.29,
+          92.69,
+          11.2
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "ref": "R6b",
+      "board": "A",
+      "kind": "resistor",
+      "value": "1 MΩ",
+      "mpn": "film métal 1%, axial 0207",
+      "center": [
+        48.21,
+        97.77,
+        12.25
+      ],
+      "dim": [
+        6.5,
+        2.5,
+        2.5
+      ],
+      "pins": {
+        "1": [
+          53.29,
+          97.77,
+          11.2
+        ],
+        "2": [
+          43.13,
+          97.77,
+          11.2
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "ref": "D1",
+      "board": "A",
+      "kind": "diode",
+      "value": "BAS116",
+      "mpn": "Nexperia BAS116,215 + Adafruit 1230",
+      "center": [
+        30.43,
+        46.97,
+        11.5
+      ],
+      "dim": [
+        10,
+        12,
+        3.8
+      ],
+      "pins": {
+        "1": [
+          27.89,
+          44.43,
+          12.5
+        ],
+        "2": [
+          30.43,
+          49.51,
+          12.5
+        ],
+        "3": [
+          32.97,
+          44.43,
+          12.5
+        ]
+      },
+      "notes": "A=1, K=3, NC=2. Vérifier la correspondance des pastilles de l’adaptateur."
+    },
+    {
+      "ref": "D2",
+      "board": "A",
+      "kind": "diode",
+      "value": "BAS116",
+      "mpn": "Nexperia BAS116,215 + Adafruit 1230",
+      "center": [
+        30.43,
+        59.67,
+        11.5
+      ],
+      "dim": [
+        10,
+        12,
+        3.8
+      ],
+      "pins": {
+        "1": [
+          27.89,
+          57.13,
+          12.5
+        ],
+        "2": [
+          30.43,
+          62.21,
+          12.5
+        ],
+        "3": [
+          32.97,
+          57.13,
+          12.5
+        ]
+      },
+      "notes": "A=1, K=3, NC=2. Vérifier la correspondance des pastilles de l’adaptateur."
+    },
+    {
+      "ref": "D3",
+      "board": "A",
+      "kind": "diode",
+      "value": "BAS116",
+      "mpn": "Nexperia BAS116,215 + Adafruit 1230",
+      "center": [
+        73.61,
+        46.97,
+        11.5
+      ],
+      "dim": [
+        10,
+        12,
+        3.8
+      ],
+      "pins": {
+        "1": [
+          71.07,
+          44.43,
+          12.5
+        ],
+        "2": [
+          73.61,
+          49.51,
+          12.5
+        ],
+        "3": [
+          76.15,
+          44.43,
+          12.5
+        ]
+      },
+      "notes": "A=1, K=3, NC=2. Vérifier la correspondance des pastilles de l’adaptateur."
+    },
+    {
+      "ref": "D4",
+      "board": "A",
+      "kind": "diode",
+      "value": "BAS116",
+      "mpn": "Nexperia BAS116,215 + Adafruit 1230",
+      "center": [
+        73.61,
+        62.21,
+        11.5
+      ],
+      "dim": [
+        10,
+        12,
+        3.8
+      ],
+      "pins": {
+        "1": [
+          71.07,
+          59.67,
+          12.5
+        ],
+        "2": [
+          73.61,
+          64.75,
+          12.5
+        ],
+        "3": [
+          76.15,
+          59.67,
+          12.5
+        ]
+      },
+      "notes": "A=1, K=3, NC=2. Vérifier la correspondance des pastilles de l’adaptateur."
+    },
+    {
+      "ref": "C1",
+      "board": "A",
+      "kind": "cap",
+      "value": "1 nF",
+      "mpn": "C0G radial 50 V, 5%, pas 5,08",
+      "center": [
+        63.449999999999996,
+        59.67,
+        13.1
+      ],
+      "dim": [
+        6,
+        3,
+        7
+      ],
+      "pins": {
+        "1": [
+          60.91,
+          59.67,
+          11.2
+        ],
+        "2": [
+          65.99,
+          59.67,
+          11.2
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "ref": "C2a",
+      "board": "A",
+      "kind": "chip",
+      "value": "8,2 nF",
+      "mpn": "KEMET C1206C822J5GACTU",
+      "center": [
+        63.449999999999996,
+        67.29,
+        10.475
+      ],
+      "dim": [
+        3.2,
+        1.6,
+        1.75
+      ],
+      "pins": {
+        "1": [
+          60.91,
+          67.29,
+          11.2
+        ],
+        "2": [
+          65.99,
+          67.29,
+          11.2
+        ]
+      },
+      "notes": "C0G 50 V ; en parallèle avec C2b"
+    },
+    {
+      "ref": "C2b",
+      "board": "A",
+      "kind": "chip",
+      "value": "910 pF",
+      "mpn": "KEMET C1206C911J5GACTU",
+      "center": [
+        63.449999999999996,
+        69.83,
+        10.475
+      ],
+      "dim": [
+        3.2,
+        1.6,
+        1.75
+      ],
+      "pins": {
+        "1": [
+          60.91,
+          69.83,
+          11.2
+        ],
+        "2": [
+          65.99,
+          69.83,
+          11.2
+        ]
+      },
+      "notes": "C0G 50 V ; total 9,11 nF"
+    },
+    {
+      "ref": "C3",
+      "board": "A",
+      "kind": "cap",
+      "value": "47 nF",
+      "mpn": "WIMA MKS2 47 nF 63 V 5%",
+      "center": [
+        63.449999999999996,
+        74.91,
+        12.85
+      ],
+      "dim": [
+        7.2,
+        2.5,
+        6.5
+      ],
+      "pins": {
+        "1": [
+          60.91,
+          74.91,
+          11.2
+        ],
+        "2": [
+          65.99,
+          74.91,
+          11.2
+        ]
+      },
+      "notes": "film radial, pas 5 mm"
+    },
+    {
+      "ref": "R8",
+      "board": "A",
+      "kind": "resistor",
+      "value": "47 MΩ",
+      "mpn": "Vishay VR68000004705JAC00",
+      "center": [
+        73.61,
+        82.53,
+        14.4
+      ],
+      "dim": [
+        18,
+        6.8,
+        6.8
+      ],
+      "pins": {
+        "1": [
+          60.91,
+          82.53,
+          11.2
+        ],
+        "2": [
+          86.31,
+          82.53,
+          11.2
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "ref": "C5",
+      "board": "A",
+      "kind": "cap",
+      "value": "100 nF",
+      "mpn": "X7R radial 50 V",
+      "center": [
+        53.29,
+        36.81,
+        12.1
+      ],
+      "dim": [
+        5,
+        3,
+        5
+      ],
+      "pins": {
+        "1": [
+          50.75,
+          36.81,
+          11.2
+        ],
+        "2": [
+          55.83,
+          36.81,
+          11.2
+        ]
+      },
+      "notes": "près de U1.8 ; réduire fils au minimum"
+    },
+    {
+      "ref": "C6",
+      "board": "A",
+      "kind": "cap",
+      "value": "100 nF",
+      "mpn": "X7R radial 50 V",
+      "center": [
+        53.29,
+        59.67,
+        12.1
+      ],
+      "dim": [
+        5,
+        3,
+        5
+      ],
+      "pins": {
+        "1": [
+          50.75,
+          59.67,
+          11.2
+        ],
+        "2": [
+          55.83,
+          59.67,
+          11.2
+        ]
+      },
+      "notes": "près de U1.4 ; réduire fils au minimum"
+    },
+    {
+      "ref": "U2",
+      "board": "B",
+      "kind": "ic",
+      "value": "OPA1656ID",
+      "mpn": "TI OPA1656ID + Adafruit 1212",
+      "center": [
+        150.4,
+        70.32,
+        12.5
+      ],
+      "dim": [
+        10.8,
+        13.97,
+        4.0
+      ],
+      "pins": {
+        "1": [
+          146.59,
+          66.51,
+          12.0
+        ],
+        "2": [
+          146.59,
+          69.05,
+          12.0
+        ],
+        "3": [
+          146.59,
+          71.59,
+          12.0
+        ],
+        "4": [
+          146.59,
+          74.13,
+          12.0
+        ],
+        "5": [
+          154.21,
+          74.13,
+          12.0
+        ],
+        "6": [
+          154.21,
+          71.59,
+          12.0
+        ],
+        "7": [
+          154.21,
+          69.05,
+          12.0
+        ],
+        "8": [
+          154.21,
+          66.51,
+          12.0
+        ]
+      },
+      "notes": "SOIC-8 côté dessus ; vérifier pin 1 ; fils courts soudés sans support enfichable."
+    },
+    {
+      "ref": "C4",
+      "board": "B",
+      "kind": "cap",
+      "value": "2,2 µF",
+      "mpn": "WIMA MKS2C042201K00KSSD",
+      "center": [
+        136.43,
+        56.35,
+        16.1
+      ],
+      "dim": [
+        7.2,
+        7.2,
+        13
+      ],
+      "pins": {
+        "1": [
+          133.89,
+          56.35,
+          11.2
+        ],
+        "2": [
+          138.97,
+          56.35,
+          11.2
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "ref": "R9",
+      "board": "B",
+      "kind": "resistor",
+      "value": "1 MΩ",
+      "mpn": "film métal 1%, axial 0207",
+      "center": [
+        133.89,
+        71.59,
+        12.25
+      ],
+      "dim": [
+        2.5,
+        6.5,
+        2.5
+      ],
+      "pins": {
+        "1": [
+          133.89,
+          66.51,
+          11.2
+        ],
+        "2": [
+          133.89,
+          76.67,
+          11.2
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "ref": "R10",
+      "board": "B",
+      "kind": "resistor",
+      "value": "1 kΩ",
+      "mpn": "film métal 1%, axial 0207",
+      "center": [
+        141.51,
+        84.28999999999999,
+        12.25
+      ],
+      "dim": [
+        2.5,
+        6.5,
+        2.5
+      ],
+      "pins": {
+        "1": [
+          141.51,
+          79.21,
+          11.2
+        ],
+        "2": [
+          141.51,
+          89.37,
+          11.2
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "ref": "R11",
+      "board": "B",
+      "kind": "resistor",
+      "value": "30,1 kΩ",
+      "mpn": "film métal 1%, axial 0207",
+      "center": [
+        146.58999999999997,
+        96.99,
+        12.25
+      ],
+      "dim": [
+        6.5,
+        2.5,
+        2.5
+      ],
+      "pins": {
+        "1": [
+          141.51,
+          96.99,
+          11.2
+        ],
+        "2": [
+          151.67,
+          96.99,
+          11.2
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "ref": "R12",
+      "board": "B",
+      "kind": "resistor",
+      "value": "2,32 kΩ",
+      "mpn": "film métal 1%, axial 0207",
+      "center": [
+        146.58999999999997,
+        104.61,
+        12.25
+      ],
+      "dim": [
+        6.5,
+        2.5,
+        2.5
+      ],
+      "pins": {
+        "1": [
+          141.51,
+          104.61,
+          11.2
+        ],
+        "2": [
+          151.67,
+          104.61,
+          11.2
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "ref": "R13",
+      "board": "B",
+      "kind": "resistor",
+      "value": "13 kΩ",
+      "mpn": "film métal 1%, axial 0207",
+      "center": [
+        159.29000000000002,
+        96.99,
+        12.25
+      ],
+      "dim": [
+        6.5,
+        2.5,
+        2.5
+      ],
+      "pins": {
+        "1": [
+          154.21,
+          96.99,
+          11.2
+        ],
+        "2": [
+          164.37,
+          96.99,
+          11.2
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "ref": "R14",
+      "board": "B",
+      "kind": "resistor",
+      "value": "10 kΩ",
+      "mpn": "film métal 0,1%, axial 0207 appairé",
+      "center": [
+        166.91,
+        66.51,
+        12.25
+      ],
+      "dim": [
+        2.5,
+        6.5,
+        2.5
+      ],
+      "pins": {
+        "1": [
+          166.91,
+          61.43,
+          11.2
+        ],
+        "2": [
+          166.91,
+          71.59,
+          11.2
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "ref": "R15",
+      "board": "B",
+      "kind": "resistor",
+      "value": "10 kΩ",
+      "mpn": "film métal 0,1%, axial 0207 appairé",
+      "center": [
+        166.91,
+        81.75,
+        12.25
+      ],
+      "dim": [
+        2.5,
+        6.5,
+        2.5
+      ],
+      "pins": {
+        "1": [
+          166.91,
+          76.67,
+          11.2
+        ],
+        "2": [
+          166.91,
+          86.83,
+          11.2
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "ref": "R16",
+      "board": "B",
+      "kind": "resistor",
+      "value": "100 Ω",
+      "mpn": "film métal 0,1%, axial 0207 appairé",
+      "center": [
+        177.07,
+        66.51,
+        12.25
+      ],
+      "dim": [
+        2.5,
+        6.5,
+        2.5
+      ],
+      "pins": {
+        "1": [
+          177.07,
+          61.43,
+          11.2
+        ],
+        "2": [
+          177.07,
+          71.59,
+          11.2
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "ref": "R17",
+      "board": "B",
+      "kind": "resistor",
+      "value": "100 Ω",
+      "mpn": "film métal 0,1%, axial 0207 appairé",
+      "center": [
+        177.07,
+        81.75,
+        12.25
+      ],
+      "dim": [
+        2.5,
+        6.5,
+        2.5
+      ],
+      "pins": {
+        "1": [
+          177.07,
+          76.67,
+          11.2
+        ],
+        "2": [
+          177.07,
+          86.83,
+          11.2
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "ref": "C7",
+      "board": "B",
+      "kind": "cap",
+      "value": "100 nF",
+      "mpn": "X7R radial 50 V",
+      "center": [
+        151.67000000000002,
+        56.35,
+        12.1
+      ],
+      "dim": [
+        5,
+        3,
+        5
+      ],
+      "pins": {
+        "1": [
+          149.13,
+          56.35,
+          11.2
+        ],
+        "2": [
+          154.21,
+          56.35,
+          11.2
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "ref": "C8",
+      "board": "B",
+      "kind": "cap",
+      "value": "100 nF",
+      "mpn": "X7R radial 50 V",
+      "center": [
+        149.13,
+        84.29,
+        12.1
+      ],
+      "dim": [
+        5,
+        3,
+        5
+      ],
+      "pins": {
+        "1": [
+          146.59,
+          84.29,
+          11.2
+        ],
+        "2": [
+          151.67,
+          84.29,
+          11.2
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "ref": "C9",
+      "board": "B",
+      "kind": "electro",
+      "value": "47 µF",
+      "mpn": "Nichicon UES1E470MPM",
+      "center": [
+        161.82999999999998,
+        104.61,
+        15.85
+      ],
+      "dim": [
+        10,
+        10,
+        12.5
+      ],
+      "pins": {
+        "1": [
+          159.29,
+          104.61,
+          11.2
+        ],
+        "2": [
+          164.37,
+          104.61,
+          11.2
+        ]
+      },
+      "notes": "Ø10 × 12,5 mm ; pas 5 mm"
+    },
+    {
+      "ref": "C10",
+      "board": "B",
+      "kind": "electro",
+      "value": "47 µF",
+      "mpn": "Nichicon UES1E470MPM",
+      "center": [
+        177.07,
+        94.45,
+        15.85
+      ],
+      "dim": [
+        10,
+        10,
+        12.5
+      ],
+      "pins": {
+        "1": [
+          174.53,
+          94.45,
+          11.2
+        ],
+        "2": [
+          179.61,
+          94.45,
+          11.2
+        ]
+      },
+      "notes": "non polarisé ; pas 5 mm"
+    },
+    {
+      "ref": "J6",
+      "board": "A",
+      "kind": "terminal",
+      "value": "±9 V / 0 V",
+      "mpn": "Phoenix Contact 1715734 MKDS 1,5/3-5,08",
+      "center": [
+        106.63,
+        87.61,
+        16.5
+      ],
+      "dim": [
+        15.24,
+        9.8,
+        13.8
+      ],
+      "pins": {
+        "1": [
+          101.55,
+          87.61,
+          15
+        ],
+        "2": [
+          106.63,
+          87.61,
+          15
+        ],
+        "3": [
+          111.71,
+          87.61,
+          15
+        ]
+      },
+      "notes": "non détrompé : clé de câblage/repères impératifs ; 1=+9 V 2=0 V 3=-9 V"
+    }
+  ],
+  "pins": {
+    "U1.1": [
+      48.21,
+      44.43,
+      12.0
+    ],
+    "U1.2": [
+      48.21,
+      46.97,
+      12.0
+    ],
+    "U1.3": [
+      48.21,
+      49.51,
+      12.0
+    ],
+    "U1.4": [
+      48.21,
+      52.05,
+      12.0
+    ],
+    "U1.5": [
+      55.83,
+      52.05,
+      12.0
+    ],
+    "U1.6": [
+      55.83,
+      49.51,
+      12.0
+    ],
+    "U1.7": [
+      55.83,
+      46.97,
+      12.0
+    ],
+    "U1.8": [
+      55.83,
+      44.43,
+      12.0
+    ],
+    "R1.1": [
+      40.59,
+      36.81,
+      11.2
+    ],
+    "R1.2": [
+      40.59,
+      52.05,
+      11.2
+    ],
+    "R7.1": [
+      63.45,
+      36.81,
+      11.2
+    ],
+    "R7.2": [
+      63.45,
+      52.05,
+      11.2
+    ],
+    "R2.1": [
+      45.67,
+      57.13,
+      11.2
+    ],
+    "R2.2": [
+      35.51,
+      57.13,
+      11.2
+    ],
+    "R3a.1": [
+      45.67,
+      62.21,
+      11.2
+    ],
+    "R3a.2": [
+      35.51,
+      62.21,
+      11.2
+    ],
+    "R3b.1": [
+      35.51,
+      77.45,
+      11.2
+    ],
+    "R3b.2": [
+      25.35,
+      77.45,
+      11.2
+    ],
+    "R4.1": [
+      45.67,
+      67.29,
+      11.2
+    ],
+    "R4.2": [
+      40.59,
+      67.29,
+      11.2
+    ],
+    "R5.1": [
+      45.67,
+      72.37,
+      11.2
+    ],
+    "R5.2": [
+      35.51,
+      72.37,
+      11.2
+    ],
+    "R6a.1": [
+      53.29,
+      67.29,
+      11.2
+    ],
+    "R6a.2": [
+      53.29,
+      92.69,
+      11.2
+    ],
+    "R6b.1": [
+      53.29,
+      97.77,
+      11.2
+    ],
+    "R6b.2": [
+      43.13,
+      97.77,
+      11.2
+    ],
+    "D1.1": [
+      27.89,
+      44.43,
+      12.5
+    ],
+    "D1.2": [
+      30.43,
+      49.51,
+      12.5
+    ],
+    "D1.3": [
+      32.97,
+      44.43,
+      12.5
+    ],
+    "D2.1": [
+      27.89,
+      57.13,
+      12.5
+    ],
+    "D2.2": [
+      30.43,
+      62.21,
+      12.5
+    ],
+    "D2.3": [
+      32.97,
+      57.13,
+      12.5
+    ],
+    "D3.1": [
+      71.07,
+      44.43,
+      12.5
+    ],
+    "D3.2": [
+      73.61,
+      49.51,
+      12.5
+    ],
+    "D3.3": [
+      76.15,
+      44.43,
+      12.5
+    ],
+    "D4.1": [
+      71.07,
+      59.67,
+      12.5
+    ],
+    "D4.2": [
+      73.61,
+      64.75,
+      12.5
+    ],
+    "D4.3": [
+      76.15,
+      59.67,
+      12.5
+    ],
+    "C1.1": [
+      60.91,
+      59.67,
+      11.2
+    ],
+    "C1.2": [
+      65.99,
+      59.67,
+      11.2
+    ],
+    "C2a.1": [
+      60.91,
+      67.29,
+      11.2
+    ],
+    "C2a.2": [
+      65.99,
+      67.29,
+      11.2
+    ],
+    "C2b.1": [
+      60.91,
+      69.83,
+      11.2
+    ],
+    "C2b.2": [
+      65.99,
+      69.83,
+      11.2
+    ],
+    "C3.1": [
+      60.91,
+      74.91,
+      11.2
+    ],
+    "C3.2": [
+      65.99,
+      74.91,
+      11.2
+    ],
+    "R8.1": [
+      60.91,
+      82.53,
+      11.2
+    ],
+    "R8.2": [
+      86.31,
+      82.53,
+      11.2
+    ],
+    "C5.1": [
+      50.75,
+      36.81,
+      11.2
+    ],
+    "C5.2": [
+      55.83,
+      36.81,
+      11.2
+    ],
+    "C6.1": [
+      50.75,
+      59.67,
+      11.2
+    ],
+    "C6.2": [
+      55.83,
+      59.67,
+      11.2
+    ],
+    "U2.1": [
+      146.59,
+      66.51,
+      12.0
+    ],
+    "U2.2": [
+      146.59,
+      69.05,
+      12.0
+    ],
+    "U2.3": [
+      146.59,
+      71.59,
+      12.0
+    ],
+    "U2.4": [
+      146.59,
+      74.13,
+      12.0
+    ],
+    "U2.5": [
+      154.21,
+      74.13,
+      12.0
+    ],
+    "U2.6": [
+      154.21,
+      71.59,
+      12.0
+    ],
+    "U2.7": [
+      154.21,
+      69.05,
+      12.0
+    ],
+    "U2.8": [
+      154.21,
+      66.51,
+      12.0
+    ],
+    "C4.1": [
+      133.89,
+      56.35,
+      11.2
+    ],
+    "C4.2": [
+      138.97,
+      56.35,
+      11.2
+    ],
+    "R9.1": [
+      133.89,
+      66.51,
+      11.2
+    ],
+    "R9.2": [
+      133.89,
+      76.67,
+      11.2
+    ],
+    "R10.1": [
+      141.51,
+      79.21,
+      11.2
+    ],
+    "R10.2": [
+      141.51,
+      89.37,
+      11.2
+    ],
+    "R11.1": [
+      141.51,
+      96.99,
+      11.2
+    ],
+    "R11.2": [
+      151.67,
+      96.99,
+      11.2
+    ],
+    "R12.1": [
+      141.51,
+      104.61,
+      11.2
+    ],
+    "R12.2": [
+      151.67,
+      104.61,
+      11.2
+    ],
+    "R13.1": [
+      154.21,
+      96.99,
+      11.2
+    ],
+    "R13.2": [
+      164.37,
+      96.99,
+      11.2
+    ],
+    "R14.1": [
+      166.91,
+      61.43,
+      11.2
+    ],
+    "R14.2": [
+      166.91,
+      71.59,
+      11.2
+    ],
+    "R15.1": [
+      166.91,
+      76.67,
+      11.2
+    ],
+    "R15.2": [
+      166.91,
+      86.83,
+      11.2
+    ],
+    "R16.1": [
+      177.07,
+      61.43,
+      11.2
+    ],
+    "R16.2": [
+      177.07,
+      71.59,
+      11.2
+    ],
+    "R17.1": [
+      177.07,
+      76.67,
+      11.2
+    ],
+    "R17.2": [
+      177.07,
+      86.83,
+      11.2
+    ],
+    "C7.1": [
+      149.13,
+      56.35,
+      11.2
+    ],
+    "C7.2": [
+      154.21,
+      56.35,
+      11.2
+    ],
+    "C8.1": [
+      146.59,
+      84.29,
+      11.2
+    ],
+    "C8.2": [
+      151.67,
+      84.29,
+      11.2
+    ],
+    "C9.1": [
+      159.29,
+      104.61,
+      11.2
+    ],
+    "C9.2": [
+      164.37,
+      104.61,
+      11.2
+    ],
+    "C10.1": [
+      174.53,
+      94.45,
+      11.2
+    ],
+    "C10.2": [
+      179.61,
+      94.45,
+      11.2
+    ],
+    "J6.1": [
+      101.55,
+      87.61,
+      15
+    ],
+    "J6.2": [
+      106.63,
+      87.61,
+      15
+    ],
+    "J6.3": [
+      111.71,
+      87.61,
+      15
+    ],
+    "J1.1": [
+      24,
+      36.8,
+      31
+    ],
+    "J1.2": [
+      24,
+      36.8,
+      25
+    ],
+    "S1.1": [
+      46.6,
+      16,
+      32.699999999999996
+    ],
+    "S1.2": [
+      46.6,
+      16,
+      28.000000000000004
+    ],
+    "S1.3": [
+      46.6,
+      16,
+      23.3
+    ],
+    "S1.4": [
+      51.4,
+      16,
+      32.699999999999996
+    ],
+    "S1.5": [
+      51.4,
+      16,
+      28.000000000000004
+    ],
+    "S1.6": [
+      51.4,
+      16,
+      23.3
+    ],
+    "J3.1": [
+      81,
+      25.1,
+      28
+    ],
+    "J3.2": [
+      71.387,
+      25.1,
+      22.45
+    ],
+    "J3.3": [
+      75.45,
+      25.1,
+      18.387
+    ],
+    "J3.4": [
+      81.0,
+      25.1,
+      16.9
+    ],
+    "J3.5": [
+      86.55,
+      25.1,
+      18.387
+    ],
+    "J4.1": [
+      114,
+      25.1,
+      28
+    ],
+    "J4.2": [
+      104.387,
+      25.1,
+      22.45
+    ],
+    "J4.3": [
+      108.45,
+      25.1,
+      18.387
+    ],
+    "J5.1": [
+      147,
+      25.1,
+      28
+    ],
+    "J5.2": [
+      137.387,
+      25.1,
+      22.45
+    ],
+    "J5.3": [
+      141.45,
+      25.1,
+      18.387
+    ],
+    "J5.4": [
+      147.0,
+      25.1,
+      16.9
+    ],
+    "J2.1": [
+      176,
+      36.8,
+      32
+    ],
+    "J2.2": [
+      176,
+      36.8,
+      28
+    ],
+    "J2.3": [
+      176,
+      36.8,
+      24
+    ],
+    "B1.RED": [
+      27,
+      129,
+      13
+    ],
+    "B1.BLACK": [
+      27,
+      141,
+      13
+    ],
+    "B2.RED": [
+      102,
+      129,
+      13
+    ],
+    "B2.BLACK": [
+      102,
+      141,
+      13
+    ],
+    "S2.2": [
+      171.6,
+      144,
+      32.7
+    ],
+    "S2.3": [
+      171.6,
+      144,
+      23.3
+    ],
+    "S2.5": [
+      176.4,
+      144,
+      32.7
+    ],
+    "S2.6": [
+      176.4,
+      144,
+      23.3
+    ],
+    "CHASSIS.1": [
+      177,
+      114,
+      5
+    ],
+    "MID.1": [
+      94,
+      115,
+      13
+    ]
+  },
+  "nets": {
+    "+9V": [
+      "C5.1",
+      "C7.1",
+      "C9.1",
+      "D1.3",
+      "J6.1",
+      "U1.8",
+      "U2.8",
+      "S2.3"
+    ],
+    "-9V": [
+      "C10.2",
+      "C6.2",
+      "C8.2",
+      "D2.1",
+      "J6.3",
+      "U1.4",
+      "U2.4",
+      "S2.6"
+    ],
+    "0V": [
+      "C10.1",
+      "C5.2",
+      "C6.1",
+      "C7.2",
+      "C8.1",
+      "C9.2",
+      "D3.3",
+      "D4.1",
+      "J1.2",
+      "J2.3",
+      "J3.1",
+      "J6.2",
+      "R10.2",
+      "R2.2",
+      "R9.2",
+      "U1.5",
+      "U2.5",
+      "B1.BLACK",
+      "B2.RED",
+      "MID.1",
+      "CHASSIS.1"
+    ],
+    "GAIN_FB": [
+      "J5.1",
+      "R10.1",
+      "R11.2",
+      "U2.2"
+    ],
+    "GAIN_IN": [
+      "C4.2",
+      "R9.1",
+      "U2.3"
+    ],
+    "G_10": [
+      "J5.3",
+      "R12.2"
+    ],
+    "G_20": [
+      "J5.4",
+      "R13.2"
+    ],
+    "INV_FB": [
+      "R14.2",
+      "R15.2",
+      "U2.6"
+    ],
+    "LINE_N": [
+      "J2.2",
+      "R17.2"
+    ],
+    "LINE_P": [
+      "J2.1",
+      "R16.2"
+    ],
+    "PZ": [
+      "J1.1",
+      "S1.2"
+    ],
+    "QC_10": [
+      "C2a.2",
+      "C2b.2",
+      "J4.2"
+    ],
+    "QC_48": [
+      "C3.2",
+      "J4.3"
+    ],
+    "Q_BUF": [
+      "C1.2",
+      "J4.1",
+      "R8.2",
+      "S1.6",
+      "U1.7"
+    ],
+    "Q_SEL": [
+      "R7.1",
+      "S1.3"
+    ],
+    "Q_SUM": [
+      "C1.1",
+      "C2a.1",
+      "C2b.1",
+      "C3.1",
+      "D3.1",
+      "D4.3",
+      "R7.2",
+      "R8.1",
+      "U1.6"
+    ],
+    "R_1M": [
+      "J3.2",
+      "R3b.2"
+    ],
+    "R_5M": [
+      "J3.3",
+      "R4.2"
+    ],
+    "R_10M": [
+      "J3.4",
+      "R5.2"
+    ],
+    "R_22M": [
+      "J3.5",
+      "R6b.2"
+    ],
+    "SEL_OUT": [
+      "C4.1",
+      "S1.5"
+    ],
+    "VGAIN": [
+      "J5.2",
+      "R11.1",
+      "R12.1",
+      "R13.1",
+      "R14.1",
+      "R16.1",
+      "U2.1"
+    ],
+    "VNEG": [
+      "R15.1",
+      "R17.1",
+      "U2.7"
+    ],
+    "V_BUF": [
+      "S1.4",
+      "U1.1",
+      "U1.2"
+    ],
+    "V_HIZ": [
+      "D1.1",
+      "D2.3",
+      "R1.2",
+      "R2.1",
+      "R3a.1",
+      "R4.1",
+      "R5.1",
+      "R6a.1",
+      "U1.3"
+    ],
+    "V_SEL": [
+      "R1.1",
+      "S1.1"
+    ],
+    "R3_SERIE": [
+      "R3a.2",
+      "R3b.1"
+    ],
+    "R6_SERIE": [
+      "R6a.2",
+      "R6b.1"
+    ],
+    "BAT_PLUS": [
+      "B1.RED",
+      "S2.2"
+    ],
+    "BAT_MINUS": [
+      "B2.BLACK",
+      "S2.5"
+    ]
+  },
+  "wire": [
+    {
+      "id": "W001",
+      "net": "+9V",
+      "a": "U1.8",
+      "b": "C5.1",
+      "pa": [
+        55.83,
+        44.43,
+        12.0
+      ],
+      "pb": [
+        50.75,
+        36.81,
+        11.2
+      ],
+      "kind": "pont isolé / soudé",
+      "external": false,
+      "directMm": 9.2,
+      "cutMm": 20,
+      "col": "#d05750",
+      "route": [
+        [
+          55.83,
+          44.43,
+          12.0
+        ],
+        [
+          50.75,
+          36.81,
+          11.2
+        ]
+      ],
+      "routeMm": 9.2,
+      "extensionMm": null
+    },
+    {
+      "id": "W002",
+      "net": "+9V",
+      "a": "U2.8",
+      "b": "C7.1",
+      "pa": [
+        154.21,
+        66.51,
+        12.0
+      ],
+      "pb": [
+        149.13,
+        56.35,
+        11.2
+      ],
+      "kind": "pont isolé / soudé",
+      "external": false,
+      "directMm": 11.4,
+      "cutMm": 20,
+      "col": "#d05750",
+      "route": [
+        [
+          154.21,
+          66.51,
+          12.0
+        ],
+        [
+          149.13,
+          56.35,
+          11.2
+        ]
+      ],
+      "routeMm": 11.4,
+      "extensionMm": null
+    },
+    {
+      "id": "W003",
+      "net": "+9V",
+      "a": "J6.1",
+      "b": "S2.3",
+      "pa": [
+        101.55,
+        87.61,
+        15
+      ],
+      "pb": [
+        171.6,
+        144,
+        23.3
+      ],
+      "kind": "faisceau / isolé",
+      "external": true,
+      "directMm": 90.3,
+      "cutMm": 160,
+      "col": "#d05750",
+      "route": [
+        [
+          101.55,
+          87.61,
+          15
+        ],
+        [
+          101.55,
+          87.61,
+          31
+        ],
+        [
+          171.6,
+          115,
+          31
+        ],
+        [
+          171.6,
+          115,
+          23.3
+        ],
+        [
+          171.6,
+          144,
+          23.3
+        ]
+      ],
+      "routeMm": 127.9,
+      "extensionMm": null
+    },
+    {
+      "id": "W004",
+      "net": "+9V",
+      "a": "C5.1",
+      "b": "D1.3",
+      "pa": [
+        50.75,
+        36.81,
+        11.2
+      ],
+      "pb": [
+        32.97,
+        44.43,
+        12.5
+      ],
+      "kind": "pont isolé / soudé",
+      "external": false,
+      "directMm": 19.4,
+      "cutMm": 30,
+      "col": "#d05750",
+      "route": [
+        [
+          50.75,
+          36.81,
+          11.2
+        ],
+        [
+          32.97,
+          44.43,
+          12.5
+        ]
+      ],
+      "routeMm": 19.4,
+      "extensionMm": null
+    },
+    {
+      "id": "W005",
+      "net": "+9V",
+      "a": "C9.1",
+      "b": "U2.8",
+      "pa": [
+        159.29,
+        104.61,
+        11.2
+      ],
+      "pb": [
+        154.21,
+        66.51,
+        12.0
+      ],
+      "kind": "pont isolé / soudé",
+      "external": false,
+      "directMm": 38.4,
+      "cutMm": 50,
+      "col": "#d05750",
+      "route": [
+        [
+          159.29,
+          104.61,
+          11.2
+        ],
+        [
+          154.21,
+          66.51,
+          12.0
+        ]
+      ],
+      "routeMm": 38.4,
+      "extensionMm": null
+    },
+    {
+      "id": "W006",
+      "net": "+9V",
+      "a": "C9.1",
+      "b": "S2.3",
+      "pa": [
+        159.29,
+        104.61,
+        11.2
+      ],
+      "pb": [
+        171.6,
+        144,
+        23.3
+      ],
+      "kind": "faisceau / isolé",
+      "external": true,
+      "directMm": 43.0,
+      "cutMm": 105,
+      "col": "#d05750",
+      "route": [
+        [
+          159.29,
+          104.61,
+          11.2
+        ],
+        [
+          159.29,
+          104.61,
+          31
+        ],
+        [
+          171.6,
+          115,
+          31
+        ],
+        [
+          171.6,
+          115,
+          23.3
+        ],
+        [
+          171.6,
+          144,
+          23.3
+        ]
+      ],
+      "routeMm": 72.6,
+      "extensionMm": null
+    },
+    {
+      "id": "W007",
+      "net": "+9V",
+      "a": "J6.1",
+      "b": "U1.8",
+      "pa": [
+        101.55,
+        87.61,
+        15
+      ],
+      "pb": [
+        55.83,
+        44.43,
+        12.0
+      ],
+      "kind": "pont isolé / soudé",
+      "external": false,
+      "directMm": 63.0,
+      "cutMm": 75,
+      "col": "#d05750",
+      "route": [
+        [
+          101.55,
+          87.61,
+          15
+        ],
+        [
+          55.83,
+          44.43,
+          12.0
+        ]
+      ],
+      "routeMm": 63.0,
+      "extensionMm": null
+    },
+    {
+      "id": "W008",
+      "net": "-9V",
+      "a": "U1.4",
+      "b": "C6.2",
+      "pa": [
+        48.21,
+        52.05,
+        12.0
+      ],
+      "pb": [
+        55.83,
+        59.67,
+        11.2
+      ],
+      "kind": "pont isolé / soudé",
+      "external": false,
+      "directMm": 10.8,
+      "cutMm": 20,
+      "col": "#6588ce",
+      "route": [
+        [
+          48.21,
+          52.05,
+          12.0
+        ],
+        [
+          55.83,
+          59.67,
+          11.2
+        ]
+      ],
+      "routeMm": 10.8,
+      "extensionMm": null
+    },
+    {
+      "id": "W009",
+      "net": "-9V",
+      "a": "U2.4",
+      "b": "C8.2",
+      "pa": [
+        146.59,
+        74.13,
+        12.0
+      ],
+      "pb": [
+        151.67,
+        84.29,
+        11.2
+      ],
+      "kind": "pont isolé / soudé",
+      "external": false,
+      "directMm": 11.4,
+      "cutMm": 20,
+      "col": "#6588ce",
+      "route": [
+        [
+          146.59,
+          74.13,
+          12.0
+        ],
+        [
+          151.67,
+          84.29,
+          11.2
+        ]
+      ],
+      "routeMm": 11.4,
+      "extensionMm": null
+    },
+    {
+      "id": "W010",
+      "net": "-9V",
+      "a": "J6.3",
+      "b": "S2.6",
+      "pa": [
+        111.71,
+        87.61,
+        15
+      ],
+      "pb": [
+        176.4,
+        144,
+        23.3
+      ],
+      "kind": "faisceau / isolé",
+      "external": true,
+      "directMm": 86.2,
+      "cutMm": 155,
+      "col": "#6588ce",
+      "route": [
+        [
+          111.71,
+          87.61,
+          15
+        ],
+        [
+          111.71,
+          87.61,
+          31
+        ],
+        [
+          176.4,
+          115,
+          31
+        ],
+        [
+          176.4,
+          115,
+          23.3
+        ],
+        [
+          176.4,
+          144,
+          23.3
+        ]
+      ],
+      "routeMm": 122.9,
+      "extensionMm": null
+    },
+    {
+      "id": "W011",
+      "net": "-9V",
+      "a": "D2.1",
+      "b": "U1.4",
+      "pa": [
+        27.89,
+        57.13,
+        12.5
+      ],
+      "pb": [
+        48.21,
+        52.05,
+        12.0
+      ],
+      "kind": "pont isolé / soudé",
+      "external": false,
+      "directMm": 21.0,
+      "cutMm": 30,
+      "col": "#6588ce",
+      "route": [
+        [
+          27.89,
+          57.13,
+          12.5
+        ],
+        [
+          48.21,
+          52.05,
+          12.0
+        ]
+      ],
+      "routeMm": 21.0,
+      "extensionMm": null
+    },
+    {
+      "id": "W012",
+      "net": "-9V",
+      "a": "C10.2",
+      "b": "C8.2",
+      "pa": [
+        179.61,
+        94.45,
+        11.2
+      ],
+      "pb": [
+        151.67,
+        84.29,
+        11.2
+      ],
+      "kind": "pont isolé / soudé",
+      "external": false,
+      "directMm": 29.7,
+      "cutMm": 40,
+      "col": "#6588ce",
+      "route": [
+        [
+          179.61,
+          94.45,
+          11.2
+        ],
+        [
+          151.67,
+          84.29,
+          11.2
+        ]
+      ],
+      "routeMm": 29.7,
+      "extensionMm": null
+    },
+    {
+      "id": "W013",
+      "net": "-9V",
+      "a": "J6.3",
+      "b": "U2.4",
+      "pa": [
+        111.71,
+        87.61,
+        15
+      ],
+      "pb": [
+        146.59,
+        74.13,
+        12.0
+      ],
+      "kind": "faisceau / isolé",
+      "external": true,
+      "directMm": 37.5,
+      "cutMm": 105,
+      "col": "#6588ce",
+      "route": [
+        [
+          111.71,
+          87.61,
+          15
+        ],
+        [
+          111.71,
+          87.61,
+          31
+        ],
+        [
+          146.59,
+          74.13,
+          31
+        ],
+        [
+          146.59,
+          74.13,
+          12.0
+        ]
+      ],
+      "routeMm": 72.4,
+      "extensionMm": null
+    },
+    {
+      "id": "W014",
+      "net": "-9V",
+      "a": "C6.2",
+      "b": "J6.3",
+      "pa": [
+        55.83,
+        59.67,
+        11.2
+      ],
+      "pb": [
+        111.71,
+        87.61,
+        15
+      ],
+      "kind": "pont isolé / soudé",
+      "external": false,
+      "directMm": 62.6,
+      "cutMm": 75,
+      "col": "#6588ce",
+      "route": [
+        [
+          55.83,
+          59.67,
+          11.2
+        ],
+        [
+          111.71,
+          87.61,
+          15
+        ]
+      ],
+      "routeMm": 62.6,
+      "extensionMm": null
+    },
+    {
+      "id": "W015",
+      "net": "0V",
+      "a": "J6.2",
+      "b": "CHASSIS.1",
+      "pa": [
+        106.63,
+        87.61,
+        15
+      ],
+      "pb": [
+        177,
+        114,
+        5
+      ],
+      "kind": "faisceau / isolé",
+      "external": true,
+      "directMm": 75.8,
+      "cutMm": 150,
+      "col": "#545f63",
+      "route": [
+        [
+          106.63,
+          87.61,
+          15
+        ],
+        [
+          106.63,
+          87.61,
+          31
+        ],
+        [
+          177,
+          114,
+          31
+        ],
+        [
+          177,
+          114,
+          5
+        ]
+      ],
+      "routeMm": 117.2,
+      "extensionMm": null
+    },
+    {
+      "id": "W016",
+      "net": "0V",
+      "a": "J6.2",
+      "b": "MID.1",
+      "pa": [
+        106.63,
+        87.61,
+        15
+      ],
+      "pb": [
+        94,
+        115,
+        13
+      ],
+      "kind": "faisceau / isolé",
+      "external": true,
+      "directMm": 30.2,
+      "cutMm": 95,
+      "col": "#545f63",
+      "route": [
+        [
+          106.63,
+          87.61,
+          15
+        ],
+        [
+          106.63,
+          87.61,
+          31
+        ],
+        [
+          94,
+          115,
+          31
+        ],
+        [
+          94,
+          115,
+          13
+        ]
+      ],
+      "routeMm": 64.2,
+      "extensionMm": null
+    },
+    {
+      "id": "W017",
+      "net": "0V",
+      "a": "J1.2",
+      "b": "C5.2",
+      "pa": [
+        24,
+        36.8,
+        25
+      ],
+      "pb": [
+        55.83,
+        36.81,
+        11.2
+      ],
+      "kind": "faisceau / isolé",
+      "external": true,
+      "directMm": 34.7,
+      "cutMm": 100,
+      "col": "#545f63",
+      "route": [
+        [
+          24,
+          36.8,
+          25
+        ],
+        [
+          24,
+          46,
+          25
+        ],
+        [
+          24,
+          46,
+          31
+        ],
+        [
+          55.83,
+          36.81,
+          31
+        ],
+        [
+          55.83,
+          36.81,
+          11.2
+        ]
+      ],
+      "routeMm": 68.1,
+      "extensionMm": null
+    },
+    {
+      "id": "W018",
+      "net": "0V",
+      "a": "MID.1",
+      "b": "B1.BLACK",
+      "pa": [
+        94,
+        115,
+        13
+      ],
+      "pb": [
+        27,
+        141,
+        13
+      ],
+      "kind": "faisceau / isolé",
+      "external": true,
+      "directMm": 71.9,
+      "cutMm": null,
+      "col": "#545f63",
+      "route": [
+        [
+          94,
+          115,
+          13
+        ],
+        [
+          94,
+          115,
+          31
+        ],
+        [
+          22,
+          115,
+          31
+        ],
+        [
+          22,
+          141,
+          13
+        ],
+        [
+          27,
+          141,
+          13
+        ]
+      ],
+      "routeMm": 126.6,
+      "extensionMm": 15
+    },
+    {
+      "id": "W019",
+      "net": "0V",
+      "a": "MID.1",
+      "b": "B2.RED",
+      "pa": [
+        94,
+        115,
+        13
+      ],
+      "pb": [
+        102,
+        129,
+        13
+      ],
+      "kind": "faisceau / isolé",
+      "external": true,
+      "directMm": 16.1,
+      "cutMm": null,
+      "col": "#545f63",
+      "route": [
+        [
+          94,
+          115,
+          13
+        ],
+        [
+          94,
+          115,
+          31
+        ],
+        [
+          97,
+          115,
+          31
+        ],
+        [
+          97,
+          129,
+          13
+        ],
+        [
+          102,
+          129,
+          13
+        ]
+      ],
+      "routeMm": 48.8,
+      "extensionMm": 0
+    },
+    {
+      "id": "W020",
+      "net": "0V",
+      "a": "C5.2",
+      "b": "C6.1",
+      "pa": [
+        55.83,
+        36.81,
+        11.2
+      ],
+      "pb": [
+        50.75,
+        59.67,
+        11.2
+      ],
+      "kind": "pont isolé / soudé",
+      "external": false,
+      "directMm": 23.4,
+      "cutMm": 35,
+      "col": "#545f63",
+      "route": [
+        [
+          55.83,
+          36.81,
+          11.2
+        ],
+        [
+          50.75,
+          59.67,
+          11.2
+        ]
+      ],
+      "routeMm": 23.4,
+      "extensionMm": null
+    },
+    {
+      "id": "W021",
+      "net": "0V",
+      "a": "C7.2",
+      "b": "C8.1",
+      "pa": [
+        154.21,
+        56.35,
+        11.2
+      ],
+      "pb": [
+        146.59,
+        84.29,
+        11.2
+      ],
+      "kind": "pont isolé / soudé",
+      "external": false,
+      "directMm": 29.0,
+      "cutMm": 40,
+      "col": "#545f63",
+      "route": [
+        [
+          154.21,
+          56.35,
+          11.2
+        ],
+        [
+          146.59,
+          84.29,
+          11.2
+        ]
+      ],
+      "routeMm": 29.0,
+      "extensionMm": null
+    },
+    {
+      "id": "W022",
+      "net": "0V",
+      "a": "C8.1",
+      "b": "R10.2",
+      "pa": [
+        146.59,
+        84.29,
+        11.2
+      ],
+      "pb": [
+        141.51,
+        89.37,
+        11.2
+      ],
+      "kind": "pont isolé / soudé",
+      "external": false,
+      "directMm": 7.2,
+      "cutMm": 20,
+      "col": "#545f63",
+      "route": [
+        [
+          146.59,
+          84.29,
+          11.2
+        ],
+        [
+          141.51,
+          89.37,
+          11.2
+        ]
+      ],
+      "routeMm": 7.2,
+      "extensionMm": null
+    },
+    {
+      "id": "W023",
+      "net": "0V",
+      "a": "C6.1",
+      "b": "U1.5",
+      "pa": [
+        50.75,
+        59.67,
+        11.2
+      ],
+      "pb": [
+        55.83,
+        52.05,
+        12.0
+      ],
+      "kind": "pont isolé / soudé",
+      "external": false,
+      "directMm": 9.2,
+      "cutMm": 20,
+      "col": "#545f63",
+      "route": [
+        [
+          50.75,
+          59.67,
+          11.2
+        ],
+        [
+          55.83,
+          52.05,
+          12.0
+        ]
+      ],
+      "routeMm": 9.2,
+      "extensionMm": null
+    },
+    {
+      "id": "W024",
+      "net": "0V",
+      "a": "C8.1",
+      "b": "U2.5",
+      "pa": [
+        146.59,
+        84.29,
+        11.2
+      ],
+      "pb": [
+        154.21,
+        74.13,
+        12.0
+      ],
+      "kind": "pont isolé / soudé",
+      "external": false,
+      "directMm": 12.7,
+      "cutMm": 25,
+      "col": "#545f63",
+      "route": [
+        [
+          146.59,
+          84.29,
+          11.2
+        ],
+        [
+          154.21,
+          74.13,
+          12.0
+        ]
+      ],
+      "routeMm": 12.7,
+      "extensionMm": null
+    },
+    {
+      "id": "W025",
+      "net": "0V",
+      "a": "C10.1",
+      "b": "C9.2",
+      "pa": [
+        174.53,
+        94.45,
+        11.2
+      ],
+      "pb": [
+        164.37,
+        104.61,
+        11.2
+      ],
+      "kind": "pont isolé / soudé",
+      "external": false,
+      "directMm": 14.4,
+      "cutMm": 25,
+      "col": "#545f63",
+      "route": [
+        [
+          174.53,
+          94.45,
+          11.2
+        ],
+        [
+          164.37,
+          104.61,
+          11.2
+        ]
+      ],
+      "routeMm": 14.4,
+      "extensionMm": null
+    },
+    {
+      "id": "W026",
+      "net": "0V",
+      "a": "R10.2",
+      "b": "R9.2",
+      "pa": [
+        141.51,
+        89.37,
+        11.2
+      ],
+      "pb": [
+        133.89,
+        76.67,
+        11.2
+      ],
+      "kind": "pont isolé / soudé",
+      "external": false,
+      "directMm": 14.8,
+      "cutMm": 25,
+      "col": "#545f63",
+      "route": [
+        [
+          141.51,
+          89.37,
+          11.2
+        ],
+        [
+          133.89,
+          76.67,
+          11.2
+        ]
+      ],
+      "routeMm": 14.8,
+      "extensionMm": null
+    },
+    {
+      "id": "W027",
+      "net": "0V",
+      "a": "C6.1",
+      "b": "R2.2",
+      "pa": [
+        50.75,
+        59.67,
+        11.2
+      ],
+      "pb": [
+        35.51,
+        57.13,
+        11.2
+      ],
+      "kind": "pont isolé / soudé",
+      "external": false,
+      "directMm": 15.5,
+      "cutMm": 25,
+      "col": "#545f63",
+      "route": [
+        [
+          50.75,
+          59.67,
+          11.2
+        ],
+        [
+          35.51,
+          57.13,
+          11.2
+        ]
+      ],
+      "routeMm": 15.5,
+      "extensionMm": null
+    },
+    {
+      "id": "W028",
+      "net": "0V",
+      "a": "D3.3",
+      "b": "D4.1",
+      "pa": [
+        76.15,
+        44.43,
+        12.5
+      ],
+      "pb": [
+        71.07,
+        59.67,
+        12.5
+      ],
+      "kind": "pont isolé / soudé",
+      "external": false,
+      "directMm": 16.1,
+      "cutMm": 25,
+      "col": "#545f63",
+      "route": [
+        [
+          76.15,
+          44.43,
+          12.5
+        ],
+        [
+          71.07,
+          59.67,
+          12.5
+        ]
+      ],
+      "routeMm": 16.1,
+      "extensionMm": null
+    },
+    {
+      "id": "W029",
+      "net": "0V",
+      "a": "D4.1",
+      "b": "U1.5",
+      "pa": [
+        71.07,
+        59.67,
+        12.5
+      ],
+      "pb": [
+        55.83,
+        52.05,
+        12.0
+      ],
+      "kind": "pont isolé / soudé",
+      "external": false,
+      "directMm": 17.0,
+      "cutMm": 25,
+      "col": "#545f63",
+      "route": [
+        [
+          71.07,
+          59.67,
+          12.5
+        ],
+        [
+          55.83,
+          52.05,
+          12.0
+        ]
+      ],
+      "routeMm": 17.0,
+      "extensionMm": null
+    },
+    {
+      "id": "W030",
+      "net": "0V",
+      "a": "C8.1",
+      "b": "C9.2",
+      "pa": [
+        146.59,
+        84.29,
+        11.2
+      ],
+      "pb": [
+        164.37,
+        104.61,
+        11.2
+      ],
+      "kind": "pont isolé / soudé",
+      "external": false,
+      "directMm": 27.0,
+      "cutMm": 35,
+      "col": "#545f63",
+      "route": [
+        [
+          146.59,
+          84.29,
+          11.2
+        ],
+        [
+          164.37,
+          104.61,
+          11.2
+        ]
+      ],
+      "routeMm": 27.0,
+      "extensionMm": null
+    },
+    {
+      "id": "W031",
+      "net": "0V",
+      "a": "C9.2",
+      "b": "CHASSIS.1",
+      "pa": [
+        164.37,
+        104.61,
+        11.2
+      ],
+      "pb": [
+        177,
+        114,
+        5
+      ],
+      "kind": "faisceau / isolé",
+      "external": true,
+      "directMm": 16.9,
+      "cutMm": 95,
+      "col": "#545f63",
+      "route": [
+        [
+          164.37,
+          104.61,
+          11.2
+        ],
+        [
+          164.37,
+          104.61,
+          31
+        ],
+        [
+          177,
+          114,
+          31
+        ],
+        [
+          177,
+          114,
+          5
+        ]
+      ],
+      "routeMm": 61.5,
+      "extensionMm": null
+    },
+    {
+      "id": "W032",
+      "net": "0V",
+      "a": "D3.3",
+      "b": "J3.1",
+      "pa": [
+        76.15,
+        44.43,
+        12.5
+      ],
+      "pb": [
+        81,
+        25.1,
+        28
+      ],
+      "kind": "faisceau / isolé",
+      "external": true,
+      "directMm": 25.2,
+      "cutMm": 80,
+      "col": "#545f63",
+      "route": [
+        [
+          76.15,
+          44.43,
+          12.5
+        ],
+        [
+          76.15,
+          44.43,
+          31
+        ],
+        [
+          81,
+          46,
+          31
+        ],
+        [
+          81,
+          46,
+          28
+        ],
+        [
+          81,
+          25.1,
+          28
+        ]
+      ],
+      "routeMm": 47.5,
+      "extensionMm": null
+    },
+    {
+      "id": "W033",
+      "net": "0V",
+      "a": "D4.1",
+      "b": "J6.2",
+      "pa": [
+        71.07,
+        59.67,
+        12.5
+      ],
+      "pb": [
+        106.63,
+        87.61,
+        15
+      ],
+      "kind": "pont isolé / soudé",
+      "external": false,
+      "directMm": 45.3,
+      "cutMm": 55,
+      "col": "#545f63",
+      "route": [
+        [
+          71.07,
+          59.67,
+          12.5
+        ],
+        [
+          106.63,
+          87.61,
+          15
+        ]
+      ],
+      "routeMm": 45.3,
+      "extensionMm": null
+    },
+    {
+      "id": "W034",
+      "net": "0V",
+      "a": "C7.2",
+      "b": "J2.3",
+      "pa": [
+        154.21,
+        56.35,
+        11.2
+      ],
+      "pb": [
+        176,
+        36.8,
+        24
+      ],
+      "kind": "faisceau / isolé",
+      "external": true,
+      "directMm": 32.0,
+      "cutMm": 95,
+      "col": "#545f63",
+      "route": [
+        [
+          154.21,
+          56.35,
+          11.2
+        ],
+        [
+          154.21,
+          56.35,
+          31
+        ],
+        [
+          176,
+          46,
+          31
+        ],
+        [
+          176,
+          46,
+          24
+        ],
+        [
+          176,
+          36.8,
+          24
+        ]
+      ],
+      "routeMm": 60.1,
+      "extensionMm": null
+    },
+    {
+      "id": "W035",
+      "net": "GAIN_FB",
+      "a": "U2.2",
+      "b": "R10.1",
+      "pa": [
+        146.59,
+        69.05,
+        12.0
+      ],
+      "pb": [
+        141.51,
+        79.21,
+        11.2
+      ],
+      "kind": "contre-réaction courte",
+      "external": false,
+      "directMm": 11.4,
+      "cutMm": null,
+      "col": "#9bafa3",
+      "route": [
+        [
+          146.59,
+          69.05,
+          12.0
+        ],
+        [
+          141.51,
+          79.21,
+          11.2
+        ]
+      ],
+      "routeMm": 11.4,
+      "extensionMm": null
+    },
+    {
+      "id": "W036",
+      "net": "GAIN_FB",
+      "a": "U2.2",
+      "b": "R11.2",
+      "pa": [
+        146.59,
+        69.05,
+        12.0
+      ],
+      "pb": [
+        151.67,
+        96.99,
+        11.2
+      ],
+      "kind": "contre-réaction courte",
+      "external": false,
+      "directMm": 28.4,
+      "cutMm": null,
+      "col": "#9bafa3",
+      "route": [
+        [
+          146.59,
+          69.05,
+          12.0
+        ],
+        [
+          151.67,
+          96.99,
+          11.2
+        ]
+      ],
+      "routeMm": 28.4,
+      "extensionMm": null
+    },
+    {
+      "id": "W037",
+      "net": "GAIN_FB",
+      "a": "J5.1",
+      "b": "U2.2",
+      "pa": [
+        147,
+        25.1,
+        28
+      ],
+      "pb": [
+        146.59,
+        69.05,
+        12.0
+      ],
+      "kind": "contre-réaction courte",
+      "external": true,
+      "directMm": 46.8,
+      "cutMm": null,
+      "col": "#9bafa3",
+      "route": [
+        [
+          147,
+          25.1,
+          28
+        ],
+        [
+          147,
+          46,
+          28
+        ],
+        [
+          147,
+          46,
+          31
+        ],
+        [
+          146.59,
+          69.05,
+          31
+        ],
+        [
+          146.59,
+          69.05,
+          12.0
+        ]
+      ],
+      "routeMm": 66.0,
+      "extensionMm": null
+    },
+    {
+      "id": "W038",
+      "net": "GAIN_IN",
+      "a": "C4.2",
+      "b": "R9.1",
+      "pa": [
+        138.97,
+        56.35,
+        11.2
+      ],
+      "pb": [
+        133.89,
+        66.51,
+        11.2
+      ],
+      "kind": "pont isolé / soudé",
+      "external": false,
+      "directMm": 11.4,
+      "cutMm": 20,
+      "col": "#9bafa3",
+      "route": [
+        [
+          138.97,
+          56.35,
+          11.2
+        ],
+        [
+          133.89,
+          66.51,
+          11.2
+        ]
+      ],
+      "routeMm": 11.4,
+      "extensionMm": null
+    },
+    {
+      "id": "W039",
+      "net": "GAIN_IN",
+      "a": "R9.1",
+      "b": "U2.3",
+      "pa": [
+        133.89,
+        66.51,
+        11.2
+      ],
+      "pb": [
+        146.59,
+        71.59,
+        12.0
+      ],
+      "kind": "pont isolé / soudé",
+      "external": false,
+      "directMm": 13.7,
+      "cutMm": 25,
+      "col": "#9bafa3",
+      "route": [
+        [
+          133.89,
+          66.51,
+          11.2
+        ],
+        [
+          146.59,
+          71.59,
+          12.0
+        ]
+      ],
+      "routeMm": 13.7,
+      "extensionMm": null
+    },
+    {
+      "id": "W040",
+      "net": "G_10",
+      "a": "J5.3",
+      "b": "R12.2",
+      "pa": [
+        141.45,
+        25.1,
+        18.387
+      ],
+      "pb": [
+        151.67,
+        104.61,
+        11.2
+      ],
+      "kind": "faisceau / isolé",
+      "external": true,
+      "directMm": 80.5,
+      "cutMm": 145,
+      "col": "#9bafa3",
+      "route": [
+        [
+          141.45,
+          25.1,
+          18.387
+        ],
+        [
+          141.45,
+          46,
+          18.387
+        ],
+        [
+          141.45,
+          46,
+          31
+        ],
+        [
+          151.67,
+          104.61,
+          31
+        ],
+        [
+          151.67,
+          104.61,
+          11.2
+        ]
+      ],
+      "routeMm": 112.8,
+      "extensionMm": null
+    },
+    {
+      "id": "W041",
+      "net": "G_20",
+      "a": "J5.4",
+      "b": "R13.2",
+      "pa": [
+        147.0,
+        25.1,
+        16.9
+      ],
+      "pb": [
+        164.37,
+        96.99,
+        11.2
+      ],
+      "kind": "faisceau / isolé",
+      "external": true,
+      "directMm": 74.2,
+      "cutMm": 140,
+      "col": "#9bafa3",
+      "route": [
+        [
+          147.0,
+          25.1,
+          16.9
+        ],
+        [
+          147.0,
+          46,
+          16.9
+        ],
+        [
+          147.0,
+          46,
+          31
+        ],
+        [
+          164.37,
+          96.99,
+          31
+        ],
+        [
+          164.37,
+          96.99,
+          11.2
+        ]
+      ],
+      "routeMm": 108.7,
+      "extensionMm": null
+    },
+    {
+      "id": "W042",
+      "net": "INV_FB",
+      "a": "U2.6",
+      "b": "R14.2",
+      "pa": [
+        154.21,
+        71.59,
+        12.0
+      ],
+      "pb": [
+        166.91,
+        71.59,
+        11.2
+      ],
+      "kind": "contre-réaction courte",
+      "external": false,
+      "directMm": 12.7,
+      "cutMm": null,
+      "col": "#9bafa3",
+      "route": [
+        [
+          154.21,
+          71.59,
+          12.0
+        ],
+        [
+          166.91,
+          71.59,
+          11.2
+        ]
+      ],
+      "routeMm": 12.7,
+      "extensionMm": null
+    },
+    {
+      "id": "W043",
+      "net": "INV_FB",
+      "a": "U2.6",
+      "b": "R15.2",
+      "pa": [
+        154.21,
+        71.59,
+        12.0
+      ],
+      "pb": [
+        166.91,
+        86.83,
+        11.2
+      ],
+      "kind": "contre-réaction courte",
+      "external": false,
+      "directMm": 19.9,
+      "cutMm": null,
+      "col": "#9bafa3",
+      "route": [
+        [
+          154.21,
+          71.59,
+          12.0
+        ],
+        [
+          166.91,
+          86.83,
+          11.2
+        ]
+      ],
+      "routeMm": 19.9,
+      "extensionMm": null
+    },
+    {
+      "id": "W044",
+      "net": "LINE_N",
+      "a": "J2.2",
+      "b": "R17.2",
+      "pa": [
+        176,
+        36.8,
+        28
+      ],
+      "pb": [
+        177.07,
+        86.83,
+        11.2
+      ],
+      "kind": "faisceau / isolé",
+      "external": true,
+      "directMm": 52.8,
+      "cutMm": 105,
+      "col": "#68a8bb",
+      "route": [
+        [
+          176,
+          36.8,
+          28
+        ],
+        [
+          176,
+          46,
+          28
+        ],
+        [
+          176,
+          46,
+          31
+        ],
+        [
+          177.07,
+          86.83,
+          31
+        ],
+        [
+          177.07,
+          86.83,
+          11.2
+        ]
+      ],
+      "routeMm": 72.8,
+      "extensionMm": null
+    },
+    {
+      "id": "W045",
+      "net": "LINE_P",
+      "a": "J2.1",
+      "b": "R16.2",
+      "pa": [
+        176,
+        36.8,
+        32
+      ],
+      "pb": [
+        177.07,
+        71.59,
+        11.2
+      ],
+      "kind": "faisceau / isolé",
+      "external": true,
+      "directMm": 40.5,
+      "cutMm": 90,
+      "col": "#7dcbaa",
+      "route": [
+        [
+          176,
+          36.8,
+          32
+        ],
+        [
+          176,
+          46,
+          32
+        ],
+        [
+          176,
+          46,
+          31
+        ],
+        [
+          177.07,
+          71.59,
+          31
+        ],
+        [
+          177.07,
+          71.59,
+          11.2
+        ]
+      ],
+      "routeMm": 55.6,
+      "extensionMm": null
+    },
+    {
+      "id": "W046",
+      "net": "PZ",
+      "a": "J1.1",
+      "b": "S1.2",
+      "pa": [
+        24,
+        36.8,
+        31
+      ],
+      "pb": [
+        46.6,
+        16,
+        28.000000000000004
+      ],
+      "kind": "faisceau / isolé",
+      "external": true,
+      "directMm": 30.9,
+      "cutMm": 65,
+      "col": "#e2bc79",
+      "route": [
+        [
+          24,
+          36.8,
+          31
+        ],
+        [
+          46.6,
+          16,
+          28.000000000000004
+        ]
+      ],
+      "routeMm": 30.9,
+      "extensionMm": null
+    },
+    {
+      "id": "W047",
+      "net": "QC_10",
+      "a": "C2a.2",
+      "b": "C2b.2",
+      "pa": [
+        65.99,
+        67.29,
+        11.2
+      ],
+      "pb": [
+        65.99,
+        69.83,
+        11.2
+      ],
+      "kind": "pont isolé / soudé",
+      "external": false,
+      "directMm": 2.5,
+      "cutMm": 15,
+      "col": "#9bafa3",
+      "route": [
+        [
+          65.99,
+          67.29,
+          11.2
+        ],
+        [
+          65.99,
+          69.83,
+          11.2
+        ]
+      ],
+      "routeMm": 2.5,
+      "extensionMm": null
+    },
+    {
+      "id": "W048",
+      "net": "QC_10",
+      "a": "C2a.2",
+      "b": "J4.2",
+      "pa": [
+        65.99,
+        67.29,
+        11.2
+      ],
+      "pb": [
+        104.387,
+        25.1,
+        22.45
+      ],
+      "kind": "faisceau / isolé",
+      "external": true,
+      "directMm": 58.1,
+      "cutMm": 125,
+      "col": "#9bafa3",
+      "route": [
+        [
+          65.99,
+          67.29,
+          11.2
+        ],
+        [
+          65.99,
+          67.29,
+          31
+        ],
+        [
+          104.387,
+          46,
+          31
+        ],
+        [
+          104.387,
+          46,
+          22.45
+        ],
+        [
+          104.387,
+          25.1,
+          22.45
+        ]
+      ],
+      "routeMm": 93.2,
+      "extensionMm": null
+    },
+    {
+      "id": "W049",
+      "net": "QC_48",
+      "a": "C3.2",
+      "b": "J4.3",
+      "pa": [
+        65.99,
+        74.91,
+        11.2
+      ],
+      "pb": [
+        108.45,
+        25.1,
+        18.387
+      ],
+      "kind": "faisceau / isolé",
+      "external": true,
+      "directMm": 65.8,
+      "cutMm": 135,
+      "col": "#9bafa3",
+      "route": [
+        [
+          65.99,
+          74.91,
+          11.2
+        ],
+        [
+          65.99,
+          74.91,
+          31
+        ],
+        [
+          108.45,
+          46,
+          31
+        ],
+        [
+          108.45,
+          46,
+          18.387
+        ],
+        [
+          108.45,
+          25.1,
+          18.387
+        ]
+      ],
+      "routeMm": 104.7,
+      "extensionMm": null
+    },
+    {
+      "id": "W050",
+      "net": "Q_BUF",
+      "a": "U1.7",
+      "b": "C1.2",
+      "pa": [
+        55.83,
+        46.97,
+        12.0
+      ],
+      "pb": [
+        65.99,
+        59.67,
+        11.2
+      ],
+      "kind": "pont isolé / soudé",
+      "external": false,
+      "directMm": 16.3,
+      "cutMm": 25,
+      "col": "#adba8e",
+      "route": [
+        [
+          55.83,
+          46.97,
+          12.0
+        ],
+        [
+          65.99,
+          59.67,
+          11.2
+        ]
+      ],
+      "routeMm": 16.3,
+      "extensionMm": null
+    },
+    {
+      "id": "W051",
+      "net": "Q_BUF",
+      "a": "U1.7",
+      "b": "R8.2",
+      "pa": [
+        55.83,
+        46.97,
+        12.0
+      ],
+      "pb": [
+        86.31,
+        82.53,
+        11.2
+      ],
+      "kind": "pont isolé / soudé",
+      "external": false,
+      "directMm": 46.8,
+      "cutMm": 55,
+      "col": "#adba8e",
+      "route": [
+        [
+          55.83,
+          46.97,
+          12.0
+        ],
+        [
+          86.31,
+          82.53,
+          11.2
+        ]
+      ],
+      "routeMm": 46.8,
+      "extensionMm": null
+    },
+    {
+      "id": "W052",
+      "net": "Q_BUF",
+      "a": "S1.6",
+      "b": "U1.7",
+      "pa": [
+        51.4,
+        16,
+        23.3
+      ],
+      "pb": [
+        55.83,
+        46.97,
+        12.0
+      ],
+      "kind": "faisceau / isolé",
+      "external": true,
+      "directMm": 33.3,
+      "cutMm": 95,
+      "col": "#adba8e",
+      "route": [
+        [
+          51.4,
+          16,
+          23.3
+        ],
+        [
+          51.4,
+          46,
+          23.3
+        ],
+        [
+          51.4,
+          46,
+          31
+        ],
+        [
+          55.83,
+          46.97,
+          31
+        ],
+        [
+          55.83,
+          46.97,
+          12.0
+        ]
+      ],
+      "routeMm": 61.2,
+      "extensionMm": null
+    },
+    {
+      "id": "W053",
+      "net": "Q_BUF",
+      "a": "J4.1",
+      "b": "S1.6",
+      "pa": [
+        114,
+        25.1,
+        28
+      ],
+      "pb": [
+        51.4,
+        16,
+        23.3
+      ],
+      "kind": "faisceau / isolé",
+      "external": true,
+      "directMm": 63.4,
+      "cutMm": 155,
+      "col": "#adba8e",
+      "route": [
+        [
+          114,
+          25.1,
+          28
+        ],
+        [
+          114,
+          46,
+          28
+        ],
+        [
+          114,
+          46,
+          31
+        ],
+        [
+          51.4,
+          46,
+          31
+        ],
+        [
+          51.4,
+          46,
+          23.3
+        ],
+        [
+          51.4,
+          16,
+          23.3
+        ]
+      ],
+      "routeMm": 124.2,
+      "extensionMm": null
+    },
+    {
+      "id": "W054",
+      "net": "Q_SEL",
+      "a": "R7.1",
+      "b": "S1.3",
+      "pa": [
+        63.45,
+        36.81,
+        11.2
+      ],
+      "pb": [
+        46.6,
+        16,
+        23.3
+      ],
+      "kind": "faisceau / isolé",
+      "external": true,
+      "directMm": 29.4,
+      "cutMm": 60,
+      "col": "#e2bc79",
+      "route": [
+        [
+          63.45,
+          36.81,
+          11.2
+        ],
+        [
+          46.6,
+          16,
+          23.3
+        ]
+      ],
+      "routeMm": 29.4,
+      "extensionMm": null
+    },
+    {
+      "id": "W055",
+      "net": "Q_SUM",
+      "a": "U1.6",
+      "b": "R7.2",
+      "pa": [
+        55.83,
+        49.51,
+        12.0
+      ],
+      "pb": [
+        63.45,
+        52.05,
+        11.2
+      ],
+      "kind": "haute Z / îlot PTFE",
+      "external": false,
+      "directMm": 8.1,
+      "cutMm": null,
+      "col": "#e2cb78",
+      "route": [
+        [
+          55.83,
+          49.51,
+          12.0
+        ],
+        [
+          63.45,
+          52.05,
+          11.2
+        ]
+      ],
+      "routeMm": 8.1,
+      "extensionMm": null
+    },
+    {
+      "id": "W056",
+      "net": "Q_SUM",
+      "a": "U1.6",
+      "b": "C1.1",
+      "pa": [
+        55.83,
+        49.51,
+        12.0
+      ],
+      "pb": [
+        60.91,
+        59.67,
+        11.2
+      ],
+      "kind": "haute Z / îlot PTFE",
+      "external": false,
+      "directMm": 11.4,
+      "cutMm": null,
+      "col": "#e2cb78",
+      "route": [
+        [
+          55.83,
+          49.51,
+          12.0
+        ],
+        [
+          60.91,
+          59.67,
+          11.2
+        ]
+      ],
+      "routeMm": 11.4,
+      "extensionMm": null
+    },
+    {
+      "id": "W057",
+      "net": "Q_SUM",
+      "a": "U1.6",
+      "b": "R8.1",
+      "pa": [
+        55.83,
+        49.51,
+        12.0
+      ],
+      "pb": [
+        60.91,
+        82.53,
+        11.2
+      ],
+      "kind": "haute Z / îlot PTFE",
+      "external": false,
+      "directMm": 33.4,
+      "cutMm": null,
+      "col": "#e2cb78",
+      "route": [
+        [
+          55.83,
+          49.51,
+          12.0
+        ],
+        [
+          60.91,
+          82.53,
+          11.2
+        ]
+      ],
+      "routeMm": 33.4,
+      "extensionMm": null
+    },
+    {
+      "id": "W058",
+      "net": "Q_SUM",
+      "a": "U1.6",
+      "b": "D3.1",
+      "pa": [
+        55.83,
+        49.51,
+        12.0
+      ],
+      "pb": [
+        71.07,
+        44.43,
+        12.5
+      ],
+      "kind": "haute Z / îlot PTFE",
+      "external": false,
+      "directMm": 16.1,
+      "cutMm": null,
+      "col": "#e2cb78",
+      "route": [
+        [
+          55.83,
+          49.51,
+          12.0
+        ],
+        [
+          71.07,
+          44.43,
+          12.5
+        ]
+      ],
+      "routeMm": 16.1,
+      "extensionMm": null
+    },
+    {
+      "id": "W059",
+      "net": "Q_SUM",
+      "a": "U1.6",
+      "b": "D4.3",
+      "pa": [
+        55.83,
+        49.51,
+        12.0
+      ],
+      "pb": [
+        76.15,
+        59.67,
+        12.5
+      ],
+      "kind": "haute Z / îlot PTFE",
+      "external": false,
+      "directMm": 22.7,
+      "cutMm": null,
+      "col": "#e2cb78",
+      "route": [
+        [
+          55.83,
+          49.51,
+          12.0
+        ],
+        [
+          76.15,
+          59.67,
+          12.5
+        ]
+      ],
+      "routeMm": 22.7,
+      "extensionMm": null
+    },
+    {
+      "id": "W060",
+      "net": "Q_SUM",
+      "a": "C2a.1",
+      "b": "C2b.1",
+      "pa": [
+        60.91,
+        67.29,
+        11.2
+      ],
+      "pb": [
+        60.91,
+        69.83,
+        11.2
+      ],
+      "kind": "haute Z / îlot PTFE",
+      "external": false,
+      "directMm": 2.5,
+      "cutMm": null,
+      "col": "#e2cb78",
+      "route": [
+        [
+          60.91,
+          67.29,
+          11.2
+        ],
+        [
+          60.91,
+          69.83,
+          11.2
+        ]
+      ],
+      "routeMm": 2.5,
+      "extensionMm": null
+    },
+    {
+      "id": "W061",
+      "net": "Q_SUM",
+      "a": "C2b.1",
+      "b": "C3.1",
+      "pa": [
+        60.91,
+        69.83,
+        11.2
+      ],
+      "pb": [
+        60.91,
+        74.91,
+        11.2
+      ],
+      "kind": "haute Z / îlot PTFE",
+      "external": false,
+      "directMm": 5.1,
+      "cutMm": null,
+      "col": "#e2cb78",
+      "route": [
+        [
+          60.91,
+          69.83,
+          11.2
+        ],
+        [
+          60.91,
+          74.91,
+          11.2
+        ]
+      ],
+      "routeMm": 5.1,
+      "extensionMm": null
+    },
+    {
+      "id": "W062",
+      "net": "Q_SUM",
+      "a": "C1.1",
+      "b": "C2a.1",
+      "pa": [
+        60.91,
+        59.67,
+        11.2
+      ],
+      "pb": [
+        60.91,
+        67.29,
+        11.2
+      ],
+      "kind": "haute Z / îlot PTFE",
+      "external": false,
+      "directMm": 7.6,
+      "cutMm": null,
+      "col": "#e2cb78",
+      "route": [
+        [
+          60.91,
+          59.67,
+          11.2
+        ],
+        [
+          60.91,
+          67.29,
+          11.2
+        ]
+      ],
+      "routeMm": 7.6,
+      "extensionMm": null
+    },
+    {
+      "id": "W063",
+      "net": "R_1M",
+      "a": "J3.2",
+      "b": "R3b.2",
+      "pa": [
+        71.387,
+        25.1,
+        22.45
+      ],
+      "pb": [
+        25.35,
+        77.45,
+        11.2
+      ],
+      "kind": "faisceau / isolé",
+      "external": true,
+      "directMm": 70.6,
+      "cutMm": 135,
+      "col": "#9bafa3",
+      "route": [
+        [
+          71.387,
+          25.1,
+          22.45
+        ],
+        [
+          71.387,
+          46,
+          22.45
+        ],
+        [
+          71.387,
+          46,
+          31
+        ],
+        [
+          25.35,
+          77.45,
+          31
+        ],
+        [
+          25.35,
+          77.45,
+          11.2
+        ]
+      ],
+      "routeMm": 105.0,
+      "extensionMm": null
+    },
+    {
+      "id": "W064",
+      "net": "R_5M",
+      "a": "J3.3",
+      "b": "R4.2",
+      "pa": [
+        75.45,
+        25.1,
+        18.387
+      ],
+      "pb": [
+        40.59,
+        67.29,
+        11.2
+      ],
+      "kind": "faisceau / isolé",
+      "external": true,
+      "directMm": 55.2,
+      "cutMm": 125,
+      "col": "#9bafa3",
+      "route": [
+        [
+          75.45,
+          25.1,
+          18.387
+        ],
+        [
+          75.45,
+          46,
+          18.387
+        ],
+        [
+          75.45,
+          46,
+          31
+        ],
+        [
+          40.59,
+          67.29,
+          31
+        ],
+        [
+          40.59,
+          67.29,
+          11.2
+        ]
+      ],
+      "routeMm": 94.2,
+      "extensionMm": null
+    },
+    {
+      "id": "W065",
+      "net": "R_10M",
+      "a": "J3.4",
+      "b": "R5.2",
+      "pa": [
+        81.0,
+        25.1,
+        16.9
+      ],
+      "pb": [
+        35.51,
+        72.37,
+        11.2
+      ],
+      "kind": "faisceau / isolé",
+      "external": true,
+      "directMm": 65.9,
+      "cutMm": 140,
+      "col": "#9bafa3",
+      "route": [
+        [
+          81.0,
+          25.1,
+          16.9
+        ],
+        [
+          81.0,
+          46,
+          16.9
+        ],
+        [
+          81.0,
+          46,
+          31
+        ],
+        [
+          35.51,
+          72.37,
+          31
+        ],
+        [
+          35.51,
+          72.37,
+          11.2
+        ]
+      ],
+      "routeMm": 107.4,
+      "extensionMm": null
+    },
+    {
+      "id": "W066",
+      "net": "R_22M",
+      "a": "J3.5",
+      "b": "R6b.2",
+      "pa": [
+        86.55,
+        25.1,
+        18.387
+      ],
+      "pb": [
+        43.13,
+        97.77,
+        11.2
+      ],
+      "kind": "faisceau / isolé",
+      "external": true,
+      "directMm": 85.0,
+      "cutMm": 155,
+      "col": "#9bafa3",
+      "route": [
+        [
+          86.55,
+          25.1,
+          18.387
+        ],
+        [
+          86.55,
+          46,
+          18.387
+        ],
+        [
+          86.55,
+          46,
+          31
+        ],
+        [
+          43.13,
+          97.77,
+          31
+        ],
+        [
+          43.13,
+          97.77,
+          11.2
+        ]
+      ],
+      "routeMm": 120.9,
+      "extensionMm": null
+    },
+    {
+      "id": "W067",
+      "net": "SEL_OUT",
+      "a": "C4.1",
+      "b": "S1.5",
+      "pa": [
+        133.89,
+        56.35,
+        11.2
+      ],
+      "pb": [
+        51.4,
+        16,
+        28.000000000000004
+      ],
+      "kind": "faisceau / isolé",
+      "external": true,
+      "directMm": 93.4,
+      "cutMm": 170,
+      "col": "#b0d7bc",
+      "route": [
+        [
+          133.89,
+          56.35,
+          11.2
+        ],
+        [
+          133.89,
+          56.35,
+          31
+        ],
+        [
+          51.4,
+          46,
+          31
+        ],
+        [
+          51.4,
+          46,
+          28.000000000000004
+        ],
+        [
+          51.4,
+          16,
+          28.000000000000004
+        ]
+      ],
+      "routeMm": 135.9,
+      "extensionMm": null
+    },
+    {
+      "id": "W068",
+      "net": "VGAIN",
+      "a": "R11.1",
+      "b": "R12.1",
+      "pa": [
+        141.51,
+        96.99,
+        11.2
+      ],
+      "pb": [
+        141.51,
+        104.61,
+        11.2
+      ],
+      "kind": "pont isolé / soudé",
+      "external": false,
+      "directMm": 7.6,
+      "cutMm": 20,
+      "col": "#9bafa3",
+      "route": [
+        [
+          141.51,
+          96.99,
+          11.2
+        ],
+        [
+          141.51,
+          104.61,
+          11.2
+        ]
+      ],
+      "routeMm": 7.6,
+      "extensionMm": null
+    },
+    {
+      "id": "W069",
+      "net": "VGAIN",
+      "a": "R14.1",
+      "b": "R16.1",
+      "pa": [
+        166.91,
+        61.43,
+        11.2
+      ],
+      "pb": [
+        177.07,
+        61.43,
+        11.2
+      ],
+      "kind": "pont isolé / soudé",
+      "external": false,
+      "directMm": 10.2,
+      "cutMm": 20,
+      "col": "#9bafa3",
+      "route": [
+        [
+          166.91,
+          61.43,
+          11.2
+        ],
+        [
+          177.07,
+          61.43,
+          11.2
+        ]
+      ],
+      "routeMm": 10.2,
+      "extensionMm": null
+    },
+    {
+      "id": "W070",
+      "net": "VGAIN",
+      "a": "R11.1",
+      "b": "R13.1",
+      "pa": [
+        141.51,
+        96.99,
+        11.2
+      ],
+      "pb": [
+        154.21,
+        96.99,
+        11.2
+      ],
+      "kind": "pont isolé / soudé",
+      "external": false,
+      "directMm": 12.7,
+      "cutMm": 25,
+      "col": "#9bafa3",
+      "route": [
+        [
+          141.51,
+          96.99,
+          11.2
+        ],
+        [
+          154.21,
+          96.99,
+          11.2
+        ]
+      ],
+      "routeMm": 12.7,
+      "extensionMm": null
+    },
+    {
+      "id": "W071",
+      "net": "VGAIN",
+      "a": "R14.1",
+      "b": "U2.1",
+      "pa": [
+        166.91,
+        61.43,
+        11.2
+      ],
+      "pb": [
+        146.59,
+        66.51,
+        12.0
+      ],
+      "kind": "pont isolé / soudé",
+      "external": false,
+      "directMm": 21.0,
+      "cutMm": 30,
+      "col": "#9bafa3",
+      "route": [
+        [
+          166.91,
+          61.43,
+          11.2
+        ],
+        [
+          146.59,
+          66.51,
+          12.0
+        ]
+      ],
+      "routeMm": 21.0,
+      "extensionMm": null
+    },
+    {
+      "id": "W072",
+      "net": "VGAIN",
+      "a": "R11.1",
+      "b": "U2.1",
+      "pa": [
+        141.51,
+        96.99,
+        11.2
+      ],
+      "pb": [
+        146.59,
+        66.51,
+        12.0
+      ],
+      "kind": "pont isolé / soudé",
+      "external": false,
+      "directMm": 30.9,
+      "cutMm": 40,
+      "col": "#9bafa3",
+      "route": [
+        [
+          141.51,
+          96.99,
+          11.2
+        ],
+        [
+          146.59,
+          66.51,
+          12.0
+        ]
+      ],
+      "routeMm": 30.9,
+      "extensionMm": null
+    },
+    {
+      "id": "W073",
+      "net": "VGAIN",
+      "a": "J5.2",
+      "b": "U2.1",
+      "pa": [
+        137.387,
+        25.1,
+        22.45
+      ],
+      "pb": [
+        146.59,
+        66.51,
+        12.0
+      ],
+      "kind": "faisceau / isolé",
+      "external": true,
+      "directMm": 43.7,
+      "cutMm": 105,
+      "col": "#9bafa3",
+      "route": [
+        [
+          137.387,
+          25.1,
+          22.45
+        ],
+        [
+          137.387,
+          46,
+          22.45
+        ],
+        [
+          137.387,
+          46,
+          31
+        ],
+        [
+          146.59,
+          66.51,
+          31
+        ],
+        [
+          146.59,
+          66.51,
+          12.0
+        ]
+      ],
+      "routeMm": 70.9,
+      "extensionMm": null
+    },
+    {
+      "id": "W074",
+      "net": "VNEG",
+      "a": "R15.1",
+      "b": "R17.1",
+      "pa": [
+        166.91,
+        76.67,
+        11.2
+      ],
+      "pb": [
+        177.07,
+        76.67,
+        11.2
+      ],
+      "kind": "pont isolé / soudé",
+      "external": false,
+      "directMm": 10.2,
+      "cutMm": 20,
+      "col": "#9bafa3",
+      "route": [
+        [
+          166.91,
+          76.67,
+          11.2
+        ],
+        [
+          177.07,
+          76.67,
+          11.2
+        ]
+      ],
+      "routeMm": 10.2,
+      "extensionMm": null
+    },
+    {
+      "id": "W075",
+      "net": "VNEG",
+      "a": "R15.1",
+      "b": "U2.7",
+      "pa": [
+        166.91,
+        76.67,
+        11.2
+      ],
+      "pb": [
+        154.21,
+        69.05,
+        12.0
+      ],
+      "kind": "pont isolé / soudé",
+      "external": false,
+      "directMm": 14.8,
+      "cutMm": 25,
+      "col": "#9bafa3",
+      "route": [
+        [
+          166.91,
+          76.67,
+          11.2
+        ],
+        [
+          154.21,
+          69.05,
+          12.0
+        ]
+      ],
+      "routeMm": 14.8,
+      "extensionMm": null
+    },
+    {
+      "id": "W076",
+      "net": "V_BUF",
+      "a": "U1.1",
+      "b": "U1.2",
+      "pa": [
+        48.21,
+        44.43,
+        12.0
+      ],
+      "pb": [
+        48.21,
+        46.97,
+        12.0
+      ],
+      "kind": "pont isolé / soudé",
+      "external": false,
+      "directMm": 2.5,
+      "cutMm": 15,
+      "col": "#bcbd8b",
+      "route": [
+        [
+          48.21,
+          44.43,
+          12.0
+        ],
+        [
+          48.21,
+          46.97,
+          12.0
+        ]
+      ],
+      "routeMm": 2.5,
+      "extensionMm": null
+    },
+    {
+      "id": "W077",
+      "net": "V_BUF",
+      "a": "S1.4",
+      "b": "U1.1",
+      "pa": [
+        51.4,
+        16,
+        32.699999999999996
+      ],
+      "pb": [
+        48.21,
+        44.43,
+        12.0
+      ],
+      "kind": "faisceau / isolé",
+      "external": true,
+      "directMm": 35.3,
+      "cutMm": 85,
+      "col": "#bcbd8b",
+      "route": [
+        [
+          51.4,
+          16,
+          32.699999999999996
+        ],
+        [
+          51.4,
+          46,
+          32.699999999999996
+        ],
+        [
+          51.4,
+          46,
+          31
+        ],
+        [
+          48.21,
+          44.43,
+          31
+        ],
+        [
+          48.21,
+          44.43,
+          12.0
+        ]
+      ],
+      "routeMm": 54.3,
+      "extensionMm": null
+    },
+    {
+      "id": "W078",
+      "net": "V_HIZ",
+      "a": "U1.3",
+      "b": "R1.2",
+      "pa": [
+        48.21,
+        49.51,
+        12.0
+      ],
+      "pb": [
+        40.59,
+        52.05,
+        11.2
+      ],
+      "kind": "haute Z / îlot PTFE",
+      "external": false,
+      "directMm": 8.1,
+      "cutMm": null,
+      "col": "#e2cb78",
+      "route": [
+        [
+          48.21,
+          49.51,
+          12.0
+        ],
+        [
+          40.59,
+          52.05,
+          11.2
+        ]
+      ],
+      "routeMm": 8.1,
+      "extensionMm": null
+    },
+    {
+      "id": "W079",
+      "net": "V_HIZ",
+      "a": "U1.3",
+      "b": "D1.1",
+      "pa": [
+        48.21,
+        49.51,
+        12.0
+      ],
+      "pb": [
+        27.89,
+        44.43,
+        12.5
+      ],
+      "kind": "haute Z / îlot PTFE",
+      "external": false,
+      "directMm": 21.0,
+      "cutMm": null,
+      "col": "#e2cb78",
+      "route": [
+        [
+          48.21,
+          49.51,
+          12.0
+        ],
+        [
+          27.89,
+          44.43,
+          12.5
+        ]
+      ],
+      "routeMm": 21.0,
+      "extensionMm": null
+    },
+    {
+      "id": "W080",
+      "net": "V_HIZ",
+      "a": "U1.3",
+      "b": "D2.3",
+      "pa": [
+        48.21,
+        49.51,
+        12.0
+      ],
+      "pb": [
+        32.97,
+        57.13,
+        12.5
+      ],
+      "kind": "haute Z / îlot PTFE",
+      "external": false,
+      "directMm": 17.0,
+      "cutMm": null,
+      "col": "#e2cb78",
+      "route": [
+        [
+          48.21,
+          49.51,
+          12.0
+        ],
+        [
+          32.97,
+          57.13,
+          12.5
+        ]
+      ],
+      "routeMm": 17.0,
+      "extensionMm": null
+    },
+    {
+      "id": "W081",
+      "net": "V_HIZ",
+      "a": "U1.3",
+      "b": "R2.1",
+      "pa": [
+        48.21,
+        49.51,
+        12.0
+      ],
+      "pb": [
+        45.67,
+        57.13,
+        11.2
+      ],
+      "kind": "haute Z / îlot PTFE",
+      "external": false,
+      "directMm": 8.1,
+      "cutMm": null,
+      "col": "#e2cb78",
+      "route": [
+        [
+          48.21,
+          49.51,
+          12.0
+        ],
+        [
+          45.67,
+          57.13,
+          11.2
+        ]
+      ],
+      "routeMm": 8.1,
+      "extensionMm": null
+    },
+    {
+      "id": "W082",
+      "net": "V_HIZ",
+      "a": "R2.1",
+      "b": "R3a.1",
+      "pa": [
+        45.67,
+        57.13,
+        11.2
+      ],
+      "pb": [
+        45.67,
+        62.21,
+        11.2
+      ],
+      "kind": "haute Z / îlot PTFE",
+      "external": false,
+      "directMm": 5.1,
+      "cutMm": null,
+      "col": "#e2cb78",
+      "route": [
+        [
+          45.67,
+          57.13,
+          11.2
+        ],
+        [
+          45.67,
+          62.21,
+          11.2
+        ]
+      ],
+      "routeMm": 5.1,
+      "extensionMm": null
+    },
+    {
+      "id": "W083",
+      "net": "V_HIZ",
+      "a": "R4.1",
+      "b": "R5.1",
+      "pa": [
+        45.67,
+        67.29,
+        11.2
+      ],
+      "pb": [
+        45.67,
+        72.37,
+        11.2
+      ],
+      "kind": "haute Z / îlot PTFE",
+      "external": false,
+      "directMm": 5.1,
+      "cutMm": null,
+      "col": "#e2cb78",
+      "route": [
+        [
+          45.67,
+          67.29,
+          11.2
+        ],
+        [
+          45.67,
+          72.37,
+          11.2
+        ]
+      ],
+      "routeMm": 5.1,
+      "extensionMm": null
+    },
+    {
+      "id": "W084",
+      "net": "V_HIZ",
+      "a": "R3a.1",
+      "b": "R4.1",
+      "pa": [
+        45.67,
+        62.21,
+        11.2
+      ],
+      "pb": [
+        45.67,
+        67.29,
+        11.2
+      ],
+      "kind": "haute Z / îlot PTFE",
+      "external": false,
+      "directMm": 5.1,
+      "cutMm": null,
+      "col": "#e2cb78",
+      "route": [
+        [
+          45.67,
+          62.21,
+          11.2
+        ],
+        [
+          45.67,
+          67.29,
+          11.2
+        ]
+      ],
+      "routeMm": 5.1,
+      "extensionMm": null
+    },
+    {
+      "id": "W085",
+      "net": "V_HIZ",
+      "a": "R4.1",
+      "b": "R6a.1",
+      "pa": [
+        45.67,
+        67.29,
+        11.2
+      ],
+      "pb": [
+        53.29,
+        67.29,
+        11.2
+      ],
+      "kind": "haute Z / îlot PTFE",
+      "external": false,
+      "directMm": 7.6,
+      "cutMm": null,
+      "col": "#e2cb78",
+      "route": [
+        [
+          45.67,
+          67.29,
+          11.2
+        ],
+        [
+          53.29,
+          67.29,
+          11.2
+        ]
+      ],
+      "routeMm": 7.6,
+      "extensionMm": null
+    },
+    {
+      "id": "W086",
+      "net": "V_SEL",
+      "a": "R1.1",
+      "b": "S1.1",
+      "pa": [
+        40.59,
+        36.81,
+        11.2
+      ],
+      "pb": [
+        46.6,
+        16,
+        32.699999999999996
+      ],
+      "kind": "faisceau / isolé",
+      "external": true,
+      "directMm": 30.5,
+      "cutMm": 65,
+      "col": "#e2bc79",
+      "route": [
+        [
+          40.59,
+          36.81,
+          11.2
+        ],
+        [
+          46.6,
+          16,
+          32.699999999999996
+        ]
+      ],
+      "routeMm": 30.5,
+      "extensionMm": null
+    },
+    {
+      "id": "W087",
+      "net": "R3_SERIE",
+      "a": "R3a.2",
+      "b": "R3b.1",
+      "pa": [
+        35.51,
+        62.21,
+        11.2
+      ],
+      "pb": [
+        35.51,
+        77.45,
+        11.2
+      ],
+      "kind": "pont isolé / soudé",
+      "external": false,
+      "directMm": 15.2,
+      "cutMm": 25,
+      "col": "#9bafa3",
+      "route": [
+        [
+          35.51,
+          62.21,
+          11.2
+        ],
+        [
+          35.51,
+          77.45,
+          11.2
+        ]
+      ],
+      "routeMm": 15.2,
+      "extensionMm": null
+    },
+    {
+      "id": "W088",
+      "net": "R6_SERIE",
+      "a": "R6a.2",
+      "b": "R6b.1",
+      "pa": [
+        53.29,
+        92.69,
+        11.2
+      ],
+      "pb": [
+        53.29,
+        97.77,
+        11.2
+      ],
+      "kind": "pont isolé / soudé",
+      "external": false,
+      "directMm": 5.1,
+      "cutMm": 15,
+      "col": "#9bafa3",
+      "route": [
+        [
+          53.29,
+          92.69,
+          11.2
+        ],
+        [
+          53.29,
+          97.77,
+          11.2
+        ]
+      ],
+      "routeMm": 5.1,
+      "extensionMm": null
+    },
+    {
+      "id": "W089",
+      "net": "BAT_PLUS",
+      "a": "B1.RED",
+      "b": "S2.2",
+      "pa": [
+        27,
+        129,
+        13
+      ],
+      "pb": [
+        171.6,
+        144,
+        32.7
+      ],
+      "kind": "faisceau / isolé",
+      "external": true,
+      "directMm": 146.7,
+      "cutMm": null,
+      "col": "#ec786a",
+      "route": [
+        [
+          27,
+          129,
+          13
+        ],
+        [
+          22,
+          129,
+          13
+        ],
+        [
+          22,
+          115,
+          31
+        ],
+        [
+          171.6,
+          115,
+          31
+        ],
+        [
+          171.6,
+          115,
+          32.7
+        ],
+        [
+          171.6,
+          144,
+          32.7
+        ]
+      ],
+      "routeMm": 208.1,
+      "extensionMm": 95
+    },
+    {
+      "id": "W090",
+      "net": "BAT_MINUS",
+      "a": "B2.BLACK",
+      "b": "S2.5",
+      "pa": [
+        102,
+        141,
+        13
+      ],
+      "pb": [
+        176.4,
+        144,
+        32.7
+      ],
+      "kind": "faisceau / isolé",
+      "external": true,
+      "directMm": 77.0,
+      "cutMm": null,
+      "col": "#465b8a",
+      "route": [
+        [
+          102,
+          141,
+          13
+        ],
+        [
+          97,
+          141,
+          13
+        ],
+        [
+          97,
+          115,
+          31
+        ],
+        [
+          176.4,
+          115,
+          31
+        ],
+        [
+          176.4,
+          115,
+          32.7
+        ],
+        [
+          176.4,
+          144,
+          32.7
+        ]
+      ],
+      "routeMm": 146.7,
+      "extensionMm": 35
+    }
+  ],
+  "drills": {
+    "Face avant": {
+      "w": 200,
+      "h": 51,
+      "axis": "vue extérieure : origine bas gauche",
+      "holes": [
+        {
+          "x": 24,
+          "y": 26,
+          "d": 9.6,
+          "name": "J1"
+        },
+        {
+          "x": 49,
+          "y": 26,
+          "d": 6.5,
+          "name": "S1"
+        },
+        {
+          "x": 81,
+          "y": 26,
+          "d": 10,
+          "name": "J3"
+        },
+        {
+          "x": 114,
+          "y": 26,
+          "d": 10,
+          "name": "J4"
+        },
+        {
+          "x": 147,
+          "y": 26,
+          "d": 10,
+          "name": "J5"
+        },
+        {
+          "x": 176,
+          "y": 26,
+          "d": 9.6,
+          "name": "J2"
+        },
+        {
+          "x": 81,
+          "y": 16.5,
+          "d": 3.2,
+          "name": "J3 ergot*"
+        },
+        {
+          "x": 114,
+          "y": 16.5,
+          "d": 3.2,
+          "name": "J4 ergot*"
+        },
+        {
+          "x": 147,
+          "y": 16.5,
+          "d": 3.2,
+          "name": "J5 ergot*"
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "d": 3.2,
+          "name": "M3"
+        },
+        {
+          "x": 8,
+          "y": 46,
+          "d": 3.2,
+          "name": "M3"
+        },
+        {
+          "x": 192,
+          "y": 5,
+          "d": 3.2,
+          "name": "M3"
+        },
+        {
+          "x": 192,
+          "y": 46,
+          "d": 3.2,
+          "name": "M3"
+        }
+      ]
+    },
+    "Face arrière": {
+      "w": 200,
+      "h": 51,
+      "axis": "vue extérieure : origine bas gauche",
+      "holes": [
+        {
+          "x": 26,
+          "y": 26,
+          "d": 6.5,
+          "name": "S2"
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "d": 3.2,
+          "name": "M3"
+        },
+        {
+          "x": 8,
+          "y": 46,
+          "d": 3.2,
+          "name": "M3"
+        },
+        {
+          "x": 192,
+          "y": 5,
+          "d": 3.2,
+          "name": "M3"
+        },
+        {
+          "x": 192,
+          "y": 46,
+          "d": 3.2,
+          "name": "M3"
+        }
+      ]
+    },
+    "Flanc gauche": {
+      "w": 156,
+      "h": 51,
+      "axis": "vue intérieure, avant à gauche",
+      "holes": [
+        {
+          "x": 18,
+          "y": 8,
+          "d": 3.2,
+          "name": "M3 rail"
+        },
+        {
+          "x": 18,
+          "y": 43,
+          "d": 3.2,
+          "name": "M3 rail"
+        },
+        {
+          "x": 78,
+          "y": 8,
+          "d": 3.2,
+          "name": "M3 rail"
+        },
+        {
+          "x": 78,
+          "y": 43,
+          "d": 3.2,
+          "name": "M3 rail"
+        },
+        {
+          "x": 138,
+          "y": 8,
+          "d": 3.2,
+          "name": "M3 rail"
+        },
+        {
+          "x": 138,
+          "y": 43,
+          "d": 3.2,
+          "name": "M3 rail"
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "d": 3.2,
+          "name": "M3 angle"
+        },
+        {
+          "x": 6,
+          "y": 46,
+          "d": 3.2,
+          "name": "M3 angle"
+        },
+        {
+          "x": 150,
+          "y": 5,
+          "d": 3.2,
+          "name": "M3 angle"
+        },
+        {
+          "x": 150,
+          "y": 46,
+          "d": 3.2,
+          "name": "M3 angle"
+        }
+      ]
+    },
+    "Flanc droit": {
+      "w": 156,
+      "h": 51,
+      "axis": "vue intérieure, avant à gauche",
+      "holes": [
+        {
+          "x": 18,
+          "y": 8,
+          "d": 3.2,
+          "name": "M3 rail"
+        },
+        {
+          "x": 18,
+          "y": 43,
+          "d": 3.2,
+          "name": "M3 rail"
+        },
+        {
+          "x": 78,
+          "y": 8,
+          "d": 3.2,
+          "name": "M3 rail"
+        },
+        {
+          "x": 78,
+          "y": 43,
+          "d": 3.2,
+          "name": "M3 rail"
+        },
+        {
+          "x": 138,
+          "y": 8,
+          "d": 3.2,
+          "name": "M3 rail"
+        },
+        {
+          "x": 138,
+          "y": 43,
+          "d": 3.2,
+          "name": "M3 rail"
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "d": 3.2,
+          "name": "M3 angle"
+        },
+        {
+          "x": 6,
+          "y": 46,
+          "d": 3.2,
+          "name": "M3 angle"
+        },
+        {
+          "x": 150,
+          "y": 5,
+          "d": 3.2,
+          "name": "M3 angle"
+        },
+        {
+          "x": 150,
+          "y": 46,
+          "d": 3.2,
+          "name": "M3 angle"
+        }
+      ]
+    },
+    "Fond": {
+      "w": 200,
+      "h": 160,
+      "axis": "vue du dessus, avant en haut",
+      "holes": [
+        {
+          "x": 10,
+          "y": 20,
+          "d": 3.2,
+          "name": "M3 rail"
+        },
+        {
+          "x": 10,
+          "y": 80,
+          "d": 3.2,
+          "name": "M3 rail"
+        },
+        {
+          "x": 10,
+          "y": 140,
+          "d": 3.2,
+          "name": "M3 rail"
+        },
+        {
+          "x": 190,
+          "y": 20,
+          "d": 3.2,
+          "name": "M3 rail"
+        },
+        {
+          "x": 190,
+          "y": 80,
+          "d": 3.2,
+          "name": "M3 rail"
+        },
+        {
+          "x": 190,
+          "y": 140,
+          "d": 3.2,
+          "name": "M3 rail"
+        },
+        {
+          "x": 26,
+          "y": 37,
+          "d": 3.2,
+          "name": "Carte A"
+        },
+        {
+          "x": 26,
+          "y": 104,
+          "d": 3.2,
+          "name": "Carte A"
+        },
+        {
+          "x": 113,
+          "y": 39,
+          "d": 3.2,
+          "name": "Carte A"
+        },
+        {
+          "x": 113,
+          "y": 104,
+          "d": 3.2,
+          "name": "Carte A"
+        },
+        {
+          "x": 129,
+          "y": 56,
+          "d": 3.2,
+          "name": "Carte B"
+        },
+        {
+          "x": 132,
+          "y": 104,
+          "d": 3.2,
+          "name": "Carte B"
+        },
+        {
+          "x": 178,
+          "y": 56,
+          "d": 3.2,
+          "name": "Carte B"
+        },
+        {
+          "x": 178,
+          "y": 104,
+          "d": 3.2,
+          "name": "Carte B"
+        },
+        {
+          "x": 55.5,
+          "y": 124,
+          "d": 2.5,
+          "name": "B1"
+        },
+        {
+          "x": 41.5,
+          "y": 146,
+          "d": 2.5,
+          "name": "B1"
+        },
+        {
+          "x": 69.5,
+          "y": 146,
+          "d": 2.5,
+          "name": "B1"
+        },
+        {
+          "x": 130.5,
+          "y": 124,
+          "d": 2.5,
+          "name": "B2"
+        },
+        {
+          "x": 116.5,
+          "y": 146,
+          "d": 2.5,
+          "name": "B2"
+        },
+        {
+          "x": 144.5,
+          "y": 146,
+          "d": 2.5,
+          "name": "B2"
+        },
+        {
+          "x": 177,
+          "y": 114,
+          "d": 3.2,
+          "name": "Masse"
+        }
+      ]
+    },
+    "Couvercle": {
+      "w": 200,
+      "h": 160,
+      "axis": "vue du dessus, avant en haut",
+      "holes": [
+        {
+          "x": 10,
+          "y": 20,
+          "d": 3.2,
+          "name": "M3 rail"
+        },
+        {
+          "x": 10,
+          "y": 80,
+          "d": 3.2,
+          "name": "M3 rail"
+        },
+        {
+          "x": 10,
+          "y": 140,
+          "d": 3.2,
+          "name": "M3 rail"
+        },
+        {
+          "x": 190,
+          "y": 20,
+          "d": 3.2,
+          "name": "M3 rail"
+        },
+        {
+          "x": 190,
+          "y": 80,
+          "d": 3.2,
+          "name": "M3 rail"
+        },
+        {
+          "x": 190,
+          "y": 140,
+          "d": 3.2,
+          "name": "M3 rail"
+        }
+      ]
+    },
+    "Rail - aile horizontale (4x)": {
+      "w": 130,
+      "h": 15,
+      "axis": "origine : extrémité avant / côté extérieur",
+      "holes": [
+        {
+          "x": 5,
+          "y": 8,
+          "d": 2.5,
+          "name": "Taraud M3"
+        },
+        {
+          "x": 65,
+          "y": 8,
+          "d": 2.5,
+          "name": "Taraud M3"
+        },
+        {
+          "x": 125,
+          "y": 8,
+          "d": 2.5,
+          "name": "Taraud M3"
+        }
+      ]
+    },
+    "Rail - aile verticale (4x)": {
+      "w": 130,
+      "h": 15,
+      "axis": "origine : extrémité avant / face fond ou couvercle",
+      "holes": [
+        {
+          "x": 5,
+          "y": 8,
+          "d": 2.5,
+          "name": "Taraud M3"
+        },
+        {
+          "x": 65,
+          "y": 8,
+          "d": 2.5,
+          "name": "Taraud M3"
+        },
+        {
+          "x": 125,
+          "y": 8,
+          "d": 2.5,
+          "name": "Taraud M3"
+        }
+      ]
+    },
+    "Cleat - chaque aile (8x)": {
+      "w": 12,
+      "h": 10,
+      "axis": "origine : angle extérieur / extrémité basse",
+      "holes": [
+        {
+          "x": 6,
+          "y": 5,
+          "d": 2.5,
+          "name": "Taraud M3"
+        }
+      ]
+    },
+    "Carte A": {
+      "w": 101,
+      "h": 77,
+      "axis": "vue du dessus, avant en haut",
+      "holes": [
+        {
+          "x": 7,
+          "y": 4,
+          "d": 3.2,
+          "name": "M3"
+        },
+        {
+          "x": 7,
+          "y": 71,
+          "d": 3.2,
+          "name": "M3"
+        },
+        {
+          "x": 94,
+          "y": 6,
+          "d": 3.2,
+          "name": "M3"
+        },
+        {
+          "x": 94,
+          "y": 71,
+          "d": 3.2,
+          "name": "M3"
+        }
+      ]
+    },
+    "Carte B": {
+      "w": 60,
+      "h": 60,
+      "axis": "vue du dessus, avant en haut",
+      "holes": [
+        {
+          "x": 4,
+          "y": 6,
+          "d": 3.2,
+          "name": "M3"
+        },
+        {
+          "x": 7,
+          "y": 54,
+          "d": 3.2,
+          "name": "M3"
+        },
+        {
+          "x": 53,
+          "y": 6,
+          "d": 3.2,
+          "name": "M3"
+        },
+        {
+          "x": 53,
+          "y": 54,
+          "d": 3.2,
+          "name": "M3"
+        }
+      ]
+    }
+  },
+  "bom": [
+    {
+      "qty": 1,
+      "ref": "U1",
+      "mpn": "TI OPA1656ID",
+      "description": "OPA1656ID",
+      "source": "https://www.mouser.fr/c/?q=TI%20OPA1656ID",
+      "notes": "SOIC-8 côté dessus ; vérifier pin 1 ; fils courts soudés sans support enfichable."
+    },
+    {
+      "qty": 1,
+      "ref": "R1",
+      "mpn": "Vishay PR02 1 kΩ 1%",
+      "description": "1 kΩ",
+      "source": "https://www.mouser.fr/c/?q=Vishay%20PR02%201%20k%CE%A9%201%25",
+      "notes": "V_SEL à l’avant, V_HIZ côté U1."
+    },
+    {
+      "qty": 1,
+      "ref": "R7",
+      "mpn": "Vishay PR02 47 Ω 1%",
+      "description": "47 Ω",
+      "source": "https://www.mouser.fr/c/?q=Vishay%20PR02%2047%20%CE%A9%201%25",
+      "notes": "Q_SEL à l’avant, Q_SUM côté U1 ; tenue impulsionnelle à qualifier."
+    },
+    {
+      "qty": 1,
+      "ref": "R2",
+      "mpn": "TE RGP0207CHJ100M",
+      "description": "100 MΩ",
+      "source": "https://www.mouser.fr/c/?q=TE%20RGP0207CHJ100M",
+      "notes": "5% constructeur ; mesure de fuite."
+    },
+    {
+      "qty": 1,
+      "ref": "R3a",
+      "mpn": "film métal 1%, axial 0207",
+      "description": "1 MΩ",
+      "source": "https://www.mouser.fr/c/?q=film%20m%C3%A9tal%201%25%2C%20axial%200207",
+      "notes": ""
+    },
+    {
+      "qty": 1,
+      "ref": "R3b",
+      "mpn": "film métal 1%, axial 0207",
+      "description": "10 kΩ",
+      "source": "https://www.mouser.fr/c/?q=film%20m%C3%A9tal%201%25%2C%20axial%200207",
+      "notes": ""
+    },
+    {
+      "qty": 1,
+      "ref": "R4",
+      "mpn": "Yageo RC1206FR-075M23L",
+      "description": "5,23 MΩ",
+      "source": "https://www.mouser.fr/c/?q=Yageo%20RC1206FR-075M23L",
+      "notes": "Souder aux deux fils formés ou petit adaptateur 1206 ; pas sur piste commune."
+    },
+    {
+      "qty": 1,
+      "ref": "R5",
+      "mpn": "KOA RK1/4DCT52R1105F",
+      "description": "11 MΩ",
+      "source": "https://www.mouser.fr/c/?q=KOA%20RK1/4DCT52R1105F",
+      "notes": ""
+    },
+    {
+      "qty": 1,
+      "ref": "R6a",
+      "mpn": "Vishay VR68000002705JAC00",
+      "description": "27 MΩ",
+      "source": "https://www.mouser.fr/c/?q=Vishay%20VR68000002705JAC00",
+      "notes": ""
+    },
+    {
+      "qty": 1,
+      "ref": "R6b",
+      "mpn": "film métal 1%, axial 0207",
+      "description": "1 MΩ",
+      "source": "https://www.mouser.fr/c/?q=film%20m%C3%A9tal%201%25%2C%20axial%200207",
+      "notes": ""
+    },
+    {
+      "qty": 1,
+      "ref": "D1",
+      "mpn": "Nexperia BAS116,215",
+      "description": "BAS116",
+      "source": "https://www.mouser.fr/c/?q=Nexperia%20BAS116%2C215",
+      "notes": "A=1, K=3, NC=2. Vérifier la correspondance des pastilles de l’adaptateur."
+    },
+    {
+      "qty": 1,
+      "ref": "D2",
+      "mpn": "Nexperia BAS116,215",
+      "description": "BAS116",
+      "source": "https://www.mouser.fr/c/?q=Nexperia%20BAS116%2C215",
+      "notes": "A=1, K=3, NC=2. Vérifier la correspondance des pastilles de l’adaptateur."
+    },
+    {
+      "qty": 1,
+      "ref": "D3",
+      "mpn": "Nexperia BAS116,215",
+      "description": "BAS116",
+      "source": "https://www.mouser.fr/c/?q=Nexperia%20BAS116%2C215",
+      "notes": "A=1, K=3, NC=2. Vérifier la correspondance des pastilles de l’adaptateur."
+    },
+    {
+      "qty": 1,
+      "ref": "D4",
+      "mpn": "Nexperia BAS116,215",
+      "description": "BAS116",
+      "source": "https://www.mouser.fr/c/?q=Nexperia%20BAS116%2C215",
+      "notes": "A=1, K=3, NC=2. Vérifier la correspondance des pastilles de l’adaptateur."
+    },
+    {
+      "qty": 1,
+      "ref": "C1",
+      "mpn": "C0G radial 50 V, 5%, pas 5,08",
+      "description": "1 nF",
+      "source": "https://www.mouser.fr/c/?q=C0G%20radial%2050%20V%2C%205%25%2C%20pas%205%2C08",
+      "notes": ""
+    },
+    {
+      "qty": 1,
+      "ref": "C2a",
+      "mpn": "KEMET C1206C822J5GACTU",
+      "description": "8,2 nF",
+      "source": "https://www.mouser.fr/c/?q=KEMET%20C1206C822J5GACTU",
+      "notes": "C0G 50 V ; en parallèle avec C2b"
+    },
+    {
+      "qty": 1,
+      "ref": "C2b",
+      "mpn": "KEMET C1206C911J5GACTU",
+      "description": "910 pF",
+      "source": "https://www.mouser.fr/c/?q=KEMET%20C1206C911J5GACTU",
+      "notes": "C0G 50 V ; total 9,11 nF"
+    },
+    {
+      "qty": 1,
+      "ref": "C3",
+      "mpn": "WIMA MKS2 47 nF 63 V 5%",
+      "description": "47 nF",
+      "source": "https://www.mouser.fr/c/?q=WIMA%20MKS2%2047%20nF%2063%20V%205%25",
+      "notes": "film radial, pas 5 mm"
+    },
+    {
+      "qty": 1,
+      "ref": "R8",
+      "mpn": "Vishay VR68000004705JAC00",
+      "description": "47 MΩ",
+      "source": "https://www.mouser.fr/c/?q=Vishay%20VR68000004705JAC00",
+      "notes": ""
+    },
+    {
+      "qty": 1,
+      "ref": "C5",
+      "mpn": "X7R radial 50 V",
+      "description": "100 nF",
+      "source": "https://www.mouser.fr/c/?q=X7R%20radial%2050%20V",
+      "notes": "près de U1.8 ; réduire fils au minimum"
+    },
+    {
+      "qty": 1,
+      "ref": "C6",
+      "mpn": "X7R radial 50 V",
+      "description": "100 nF",
+      "source": "https://www.mouser.fr/c/?q=X7R%20radial%2050%20V",
+      "notes": "près de U1.4 ; réduire fils au minimum"
+    },
+    {
+      "qty": 1,
+      "ref": "U2",
+      "mpn": "TI OPA1656ID",
+      "description": "OPA1656ID",
+      "source": "https://www.mouser.fr/c/?q=TI%20OPA1656ID",
+      "notes": "SOIC-8 côté dessus ; vérifier pin 1 ; fils courts soudés sans support enfichable."
+    },
+    {
+      "qty": 1,
+      "ref": "C4",
+      "mpn": "WIMA MKS2C042201K00KSSD",
+      "description": "2,2 µF",
+      "source": "https://www.mouser.fr/c/?q=WIMA%20MKS2C042201K00KSSD",
+      "notes": ""
+    },
+    {
+      "qty": 1,
+      "ref": "R9",
+      "mpn": "film métal 1%, axial 0207",
+      "description": "1 MΩ",
+      "source": "https://www.mouser.fr/c/?q=film%20m%C3%A9tal%201%25%2C%20axial%200207",
+      "notes": ""
+    },
+    {
+      "qty": 1,
+      "ref": "R10",
+      "mpn": "film métal 1%, axial 0207",
+      "description": "1 kΩ",
+      "source": "https://www.mouser.fr/c/?q=film%20m%C3%A9tal%201%25%2C%20axial%200207",
+      "notes": ""
+    },
+    {
+      "qty": 1,
+      "ref": "R11",
+      "mpn": "film métal 1%, axial 0207",
+      "description": "30,1 kΩ",
+      "source": "https://www.mouser.fr/c/?q=film%20m%C3%A9tal%201%25%2C%20axial%200207",
+      "notes": ""
+    },
+    {
+      "qty": 1,
+      "ref": "R12",
+      "mpn": "film métal 1%, axial 0207",
+      "description": "2,32 kΩ",
+      "source": "https://www.mouser.fr/c/?q=film%20m%C3%A9tal%201%25%2C%20axial%200207",
+      "notes": ""
+    },
+    {
+      "qty": 1,
+      "ref": "R13",
+      "mpn": "film métal 1%, axial 0207",
+      "description": "13 kΩ",
+      "source": "https://www.mouser.fr/c/?q=film%20m%C3%A9tal%201%25%2C%20axial%200207",
+      "notes": ""
+    },
+    {
+      "qty": 1,
+      "ref": "R14",
+      "mpn": "film métal 0,1%, axial 0207 appairé",
+      "description": "10 kΩ",
+      "source": "https://www.mouser.fr/c/?q=film%20m%C3%A9tal%200%2C1%25%2C%20axial%200207%20appair%C3%A9",
+      "notes": ""
+    },
+    {
+      "qty": 1,
+      "ref": "R15",
+      "mpn": "film métal 0,1%, axial 0207 appairé",
+      "description": "10 kΩ",
+      "source": "https://www.mouser.fr/c/?q=film%20m%C3%A9tal%200%2C1%25%2C%20axial%200207%20appair%C3%A9",
+      "notes": ""
+    },
+    {
+      "qty": 1,
+      "ref": "R16",
+      "mpn": "film métal 0,1%, axial 0207 appairé",
+      "description": "100 Ω",
+      "source": "https://www.mouser.fr/c/?q=film%20m%C3%A9tal%200%2C1%25%2C%20axial%200207%20appair%C3%A9",
+      "notes": ""
+    },
+    {
+      "qty": 1,
+      "ref": "R17",
+      "mpn": "film métal 0,1%, axial 0207 appairé",
+      "description": "100 Ω",
+      "source": "https://www.mouser.fr/c/?q=film%20m%C3%A9tal%200%2C1%25%2C%20axial%200207%20appair%C3%A9",
+      "notes": ""
+    },
+    {
+      "qty": 1,
+      "ref": "C7",
+      "mpn": "X7R radial 50 V",
+      "description": "100 nF",
+      "source": "https://www.mouser.fr/c/?q=X7R%20radial%2050%20V",
+      "notes": ""
+    },
+    {
+      "qty": 1,
+      "ref": "C8",
+      "mpn": "X7R radial 50 V",
+      "description": "100 nF",
+      "source": "https://www.mouser.fr/c/?q=X7R%20radial%2050%20V",
+      "notes": ""
+    },
+    {
+      "qty": 1,
+      "ref": "C9",
+      "mpn": "Nichicon UES1E470MPM",
+      "description": "47 µF",
+      "source": "https://www.mouser.fr/c/?q=Nichicon%20UES1E470MPM",
+      "notes": "Ø10 × 12,5 mm ; pas 5 mm"
+    },
+    {
+      "qty": 1,
+      "ref": "C10",
+      "mpn": "Nichicon UES1E470MPM",
+      "description": "47 µF",
+      "source": "https://www.mouser.fr/c/?q=Nichicon%20UES1E470MPM",
+      "notes": "non polarisé ; pas 5 mm"
+    },
+    {
+      "qty": 1,
+      "ref": "J6",
+      "mpn": "Phoenix Contact 1715734 MKDS 1,5/3-5,08",
+      "description": "±9 V / 0 V",
+      "source": "https://www.mouser.fr/c/?q=Phoenix%20Contact%201715734%20MKDS%201%2C5/3-5%2C08",
+      "notes": "non détrompé : clé de câblage/repères impératifs ; 1=+9 V 2=0 V 3=-9 V"
+    },
+    {
+      "qty": 1,
+      "ref": "J1",
+      "mpn": "Switchcraft N112AX",
+      "description": "IN · TS",
+      "source": "https://www.mouser.fr/c/?q=Switchcraft%20N112AX",
+      "notes": "Identifier les contacts à l’ohmmètre"
+    },
+    {
+      "qty": 1,
+      "ref": "S1",
+      "mpn": "NKK MN22SS1G01",
+      "description": "MODE",
+      "source": "https://www.mouser.fr/c/?q=NKK%20MN22SS1G01",
+      "notes": "Identifier les contacts à l’ohmmètre"
+    },
+    {
+      "qty": 1,
+      "ref": "J3",
+      "mpn": "Lorlin CK1029",
+      "description": "RIN",
+      "source": "https://www.mouser.fr/c/?q=Lorlin%20CK1029",
+      "notes": "CK1029 : régler butée ; contrôler l’ergot"
+    },
+    {
+      "qty": 1,
+      "ref": "J4",
+      "mpn": "Lorlin CK1029",
+      "description": "CF",
+      "source": "https://www.mouser.fr/c/?q=Lorlin%20CK1029",
+      "notes": "CK1029 : régler butée ; contrôler l’ergot"
+    },
+    {
+      "qty": 1,
+      "ref": "J5",
+      "mpn": "Lorlin CK1029",
+      "description": "GAIN",
+      "source": "https://www.mouser.fr/c/?q=Lorlin%20CK1029",
+      "notes": "CK1029 : régler butée ; contrôler l’ergot"
+    },
+    {
+      "qty": 1,
+      "ref": "J2",
+      "mpn": "Switchcraft N112BX",
+      "description": "OUT · TRS",
+      "source": "https://www.mouser.fr/c/?q=Switchcraft%20N112BX",
+      "notes": "Identifier les contacts à l’ohmmètre"
+    },
+    {
+      "qty": 1,
+      "ref": "S2",
+      "mpn": "NKK MN21SS1W01",
+      "description": "POWER",
+      "source": "https://www.mouser.fr/c/?q=NKK%20MN21SS1W01",
+      "notes": "Identifier les contacts à l’ohmmètre"
+    },
+    {
+      "qty": 2,
+      "ref": "U1 U2",
+      "mpn": "Adafruit 1212",
+      "description": "Adaptateur SOIC-8 vers DIP",
+      "source": "https://www.adafruit.com/product/1212",
+      "notes": ""
+    },
+    {
+      "qty": 4,
+      "ref": "D1–D4",
+      "mpn": "Adafruit 1230",
+      "description": "Adaptateur SOT-23",
+      "source": "https://www.adafruit.com/product/1230",
+      "notes": "Enveloppe 10 × 12 mm à confirmer"
+    },
+    {
+      "qty": 3,
+      "ref": "J3 J4 J5",
+      "mpn": "Retroamplis K-0333",
+      "description": "Bouton Ø20 ; alésage 6 mm à vis",
+      "source": "",
+      "notes": "Vérifier profondeur de l’alésage avant recoupe des axes"
+    },
+    {
+      "qty": 2,
+      "ref": "B1 B2",
+      "mpn": "Takachi BH-9V-3A",
+      "description": "Porte-pile 9 V avec fils",
+      "source": "https://www.takachi-enclosure.com/",
+      "notes": "54 × 30 × 20,7 ; positions 3 trous selon dessin fabricant"
+    },
+    {
+      "qty": 2,
+      "ref": "B1 B2",
+      "mpn": "IEC 6LR61",
+      "description": "Pile alcaline 9 V",
+      "source": "",
+      "notes": "Même marque/lot"
+    },
+    {
+      "qty": 1,
+      "ref": "A",
+      "mpn": "FR4 2,54 mm pastilles isolées",
+      "description": "Plaque 160 × 100 mm à découper 101 × 77 × 1,6 mm",
+      "source": "",
+      "notes": "Aucune bande conductrice"
+    },
+    {
+      "qty": 1,
+      "ref": "B",
+      "mpn": "FR4 2,54 mm pastilles isolées",
+      "description": "Plaque 100 × 100 mm à découper 60 × 60 × 1,6 mm",
+      "source": "",
+      "notes": ""
+    },
+    {
+      "qty": 2,
+      "ref": "Fond, couvercle",
+      "mpn": "Aluminium 2 mm",
+      "description": "200 × 160",
+      "source": "",
+      "notes": "Ébavurer"
+    },
+    {
+      "qty": 2,
+      "ref": "Avant, arrière",
+      "mpn": "Aluminium 2 mm",
+      "description": "200 × 51",
+      "source": "",
+      "notes": ""
+    },
+    {
+      "qty": 2,
+      "ref": "Flancs",
+      "mpn": "Aluminium 2 mm",
+      "description": "156 × 51",
+      "source": "",
+      "notes": ""
+    },
+    {
+      "qty": 4,
+      "ref": "Rails",
+      "mpn": "Cornière alu L15×15×3",
+      "description": "longueur 130 mm",
+      "source": "",
+      "notes": "Tarauds M3"
+    },
+    {
+      "qty": 8,
+      "ref": "Angles",
+      "mpn": "Cornière alu L12×12×3",
+      "description": "longueur 10 mm",
+      "source": "",
+      "notes": "Tarauds M3"
+    },
+    {
+      "qty": 44,
+      "ref": "Panneaux",
+      "mpn": "M3 × 5 tête basse",
+      "description": "Vis panneau",
+      "source": "",
+      "notes": "40 positions + 4 de réserve ; vérifier engagement dans 3 mm"
+    },
+    {
+      "qty": 8,
+      "ref": "A/B",
+      "mpn": "Entretoise M3 F/F 6 mm",
+      "description": "Entretoise métallique",
+      "source": "",
+      "notes": "Isoler carte si nécessaire"
+    },
+    {
+      "qty": 18,
+      "ref": "A/B + masse",
+      "mpn": "M3 × 5",
+      "description": "Vis, rondelles et écrou frein masse",
+      "source": "",
+      "notes": "Vérifier profondeur des filets"
+    },
+    {
+      "qty": 6,
+      "ref": "B1/B2",
+      "mpn": "M2 × 8 tête basse",
+      "description": "Vis et écrous M2",
+      "source": "",
+      "notes": "Tête compatible logement Ø4,4 mm ; vérifier longueur réelle"
+    },
+    {
+      "qty": 1,
+      "ref": "CHASSIS",
+      "mpn": "Cosse à œil M3",
+      "description": "Rondelle éventail + écrou",
+      "source": "",
+      "notes": "Retirer anodisation au contact"
+    },
+    {
+      "qty": 4,
+      "ref": "Fond",
+      "mpn": "Patins adhésifs Ø12",
+      "description": "Pieds",
+      "source": "",
+      "notes": "Éviter têtes de vis"
+    },
+    {
+      "qty": 1,
+      "ref": "Faisceau",
+      "mpn": "AWG26 souple multibrin",
+      "description": "5 m couleurs assorties",
+      "source": "",
+      "notes": "Ø extérieur cible ≤1,3 mm"
+    },
+    {
+      "qty": 1,
+      "ref": "Blindage",
+      "mpn": "Câble coaxial miniature",
+      "description": "0,5 m faible capacité",
+      "source": "",
+      "notes": "Entrée ; tester capacitance"
+    },
+    {
+      "qty": 1,
+      "ref": "Îlots",
+      "mpn": "PTFE, entretoises / fil rigide",
+      "description": "Supports isolants haute Z",
+      "source": "",
+      "notes": "Soudure en l’air ; nettoyage flux"
+    },
+    {
+      "qty": 1,
+      "ref": "Faisceau",
+      "mpn": "Gaine thermo + colliers",
+      "description": "Assortiment",
+      "source": "",
+      "notes": "Soulagement mécanique ; rallonges porte-piles (B1 rouge, B1 noir et B2 noir) ; pas sur haute Z"
+    },
+    {
+      "qty": 1,
+      "ref": "Montage",
+      "mpn": "Soudure électronique + nettoyant",
+      "description": "Consommables",
+      "source": "",
+      "notes": "Flux non conducteur, nettoyage et séchage"
+    }
+  ],
+  "checks": {
+    "originalNets": 26,
+    "nets": 30,
+    "pins": 120,
+    "connections": 90,
+    "collisions": 0,
+    "externalCount": 33,
+    "externalObstacles": [],
+    "controlPart": [
+      3.482082710103249,
+      "J3",
+      "R7"
+    ],
+    "controlControl": [
+      3.0,
+      "J3",
+      "J4"
+    ],
+    "maxHeight": 23.4
+  }
+};const [W,D,H]=data.dim;
+const $=id=>document.getElementById(id);let meshes=[],anchors=[],gl,program,attr,uniforms;
+const V=(a,b,c)=>[a,b,c], add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map((v,i)=>v-b[i]),mul=(a,n)=>a.map(v=>v*n),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>mul(a,1/(Math.hypot(...a)||1));
+function rgb(c){return c.match(/\w\w/g).map(x=>parseInt(x,16)/255)}
+function mesh(group,col){const m={group,col:rgb(col),verts:[]};meshes.push(m);return m}
+function tri(m,a,b,c){const n=unit(cross(sub(b,a),sub(c,a)));for(const p of [a,b,c])m.verts.push(...p,...n)}
+function quad(m,a,b,c,d){tri(m,a,b,c);tri(m,a,c,d)}
+function box(x,y,z,w,d,h,col,group='base'){
+ const m=mesh(group,col),p=[[x,y,z],[x+w,y,z],[x+w,y+d,z],[x,y+d,z],[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]];
+ for(const f of [[0,3,2,1],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]])quad(m,...f.map(i=>p[i]));return m
+}
+function tube(a,b,r,col,group='base',n=24,r2=r,caps=true){const m=mesh(group,col),axis=unit(sub(b,a)),u=unit(cross(axis,Math.abs(axis[2])<.9?[0,0,1]:[0,1,0])),v=cross(axis,u);
+ let A=[],B=[];for(let i=0;i<n;i++){let t=i*2*Math.PI/n,k=add(mul(u,Math.cos(t)),mul(v,Math.sin(t)));A.push(add(a,mul(k,r)));B.push(add(b,mul(k,r2)))}for(let i=0;i<n;i++){let j=(i+1)%n;quad(m,A[i],A[j],B[j],B[i]);if(caps){tri(m,a,A[j],A[i]);tri(m,b,B[i],B[j])}}return m}
+function ring(a,b,r,inner,col,group){let m=mesh(group,col),axis=unit(sub(b,a)),u=unit(cross(axis,Math.abs(axis[2])<.9?[0,0,1]:[0,1,0])),v=cross(axis,u);for(let i=0;i<32;i++){let t=i*Math.PI/16,s=(i+1)*Math.PI/16,rad=t=>add(mul(u,Math.cos(t)),mul(v,Math.sin(t))),p=rad(t),q=rad(s);let ao=add(a,mul(p,r)),bo=add(a,mul(q,r)),co=add(b,mul(q,r)),do_=add(b,mul(p,r)),ai=add(a,mul(p,inner)),bi=add(a,mul(q,inner)),ci=add(b,mul(q,inner)),di=add(b,mul(p,inner));quad(m,ao,bo,co,do_);quad(m,ai,di,ci,bi);quad(m,ao,ai,bi,bo);quad(m,do_,co,ci,di)}}
+function label(t,p,g='base',color='#eff4f0'){anchors.push({t,p,g,color})}
+
+const aluminum='#9fa8a7', dark='#343b3c', metal='#c5cbca', copper='#c6a45e';
+box(0,0,0,200,160,2,aluminum);box(0,0,53,200,160,2,aluminum,'lid');
+box(0,0,2,200,2,51,aluminum,'front');box(0,158,2,200,2,51,aluminum,'rear');box(0,2,2,2,156,51,aluminum,'left');box(198,2,2,2,156,51,aluminum,'right');
+for(const x of [2,183]){box(x,15,2,15,130,3,metal);box(x===2?2:195,15,2,3,130,15,metal);box(x,15,50,15,130,3,metal,'lid');box(x===2?2:195,15,38,3,130,15,metal,'lid')}
+for(const x of [2,186])for(const y of [2,146])for(const z of [2,43]){box(x,y===2?2:155,z,12,3,10,metal);box(x===2?2:195,y,z,3,12,10,metal)}
+for(const c of [...data.controls,data.power]){
+ const rear=c.id==='S2',g=rear?'rear':'front',x=c.x,z=c.z,face=rear?160:0,sg=rear?-1:1,pt=(d)=>[x,face+d*sg,z];
+ // Exterior hardware and real envelope; jack sockets rendered as dark bore.
+ if(c.kind==='rotary'){tube(pt(2),pt(23.1),13.75,'#454e49',g,40);tube(pt(-13.5),pt(2),3,metal,g);tube(pt(-17.5),pt(-.9),10,'#252b2a',g,40);box(x-1,face-17.8,z+4,2,0.5,4,'#c7d4be',g);ring(pt(-.9),pt(-.1),7,3.2,metal,g);for(let i=0;i<12;i++){let a=i*Math.PI/6;let xx=x+11.1*Math.sin(a),zz=z-11.1*Math.cos(a);box(xx-1.1,21,zz-.9,2.2,5,1.8,copper,g)}}
+ else if(c.kind==='jack'){box(x-c.width/2,2,z-c.bodyH/2,c.width,c.depth-2,c.bodyH,'#252c2a',g);ring(pt(-2.6),pt(.05),7.4,3.25,'#d0d5d4',g);tube(pt(-2.7),pt(-2.65),3.22,'#171c1b',g);ring(pt(-2.9),pt(-2.4),5.2,3.3,'#454b47',g)}
+ else {box(x-c.width/2,rear?D-2-9.4:2,z-c.bodyH/2,c.width,9.4,c.bodyH,'#242b27',g);ring(pt(-1.5),pt(.2),5.2,2.5,metal,g);tube(pt(-2),[x+1,face-12*sg,z+4],1.7,metal,g)}
+ for(const [k,p] of Object.entries(data.pins))if(k.startsWith(c.id+'.'))box(p[0]-.9,p[1]-1.5,p[2]-.7,1.8,3,1.4,copper,g)
+ label(c.name,[x,face-3*sg,z+15],g);
+}
+for(const b of data.boards){box(b.x,b.y,8,b.w,b.d,1.6,b.col);
+ for(const [x,y] of b.holes){tube([x,y,2],[x,y,8],2.7,metal);tube([x,y,9.6],[x,y,10.6],2.7,metal)}
+ for(let i=0;i<Math.floor((b.w-7.62)/2.54)+1;i++)for(let j=0;j<Math.floor((b.d-7.62)/2.54)+1;j++){let x=b.x+3.81+i*2.54,y=b.y+3.81+j*2.54;tube([x,y,9.61],[x,y,9.65],.68,'#a59b60','base',8)}
+ label('CARTE '+b.id,[b.x+b.w/2,b.y+b.d/2,23],'base')
+}
+for(const p of data.parts){
+ let [x,y,z]=p.center,[w,d,h]=p.dim,kind=p.kind;let col=kind==='ic'?'#222b28':kind==='diode'?'#253f36':kind==='chip'?'#ab9a7f':kind==='terminal'?'#41685e':kind==='electro'?'#293632':kind==='resistor'?'#c5b7a0':'#b77b57';
+ if(kind==='resistor'){let long=w>d;let a=long?[x-w/2,y,z]:[x,y-d/2,z],b=long?[x+w/2,y,z]:[x,y+d/2,z];tube(a,b,h/2,col);for(let t of [.18,.27,.39,.79]){let u=add(a,mul(sub(b,a),t)),v=add(a,mul(sub(b,a),t+.065));tube(u,v,h/2+.03,t===.79?'#8f5933':'#4c443a')}}else if(kind==='electro'){tube([x,y,z-h/2],[x,y,z+h/2],w/2,col);tube([x,y,z+h/2],[x,y,z+h/2+.1],w/2*.9,metal)}else{box(x-w/2,y-d/2,z-h/2,w,d,h,col);if(kind==='ic')box(x-2,y-3,z+h/2,4,6,.25,'#131816');if(kind==='terminal'){for(const dx of [-5.08,0,5.08])tube([x+dx,y,z+h/2],[x+dx,y,z+h/2+.35],1.65,metal)}}
+ for(const pt of Object.values(p.pins)){tube([pt[0],pt[1],9.65],pt,.34,copper,'base',8)}
+}
+for(const b of data.holders){let {x,y,w,d,h}=b;box(x,y,2,w,d,2,'#242927');box(x,y,4,w,1.7,h-2,'#242927');box(x,y+d-1.7,4,w,1.7,h-2,'#242927');box(x,y,4,2,d,h-2,'#242927');box(x+w-2,y,4,2,d,h-2,'#242927');box(x+3,y+1.9,4,48.5,26.2,17.5,'#b5a377');box(x+9,y+2,4.1,32,26,17.5,'#74684a');label(b.id+' · 9 V',[x+w/2,y+d/2,23])}
+tube([177,114,2],[177,114,5],2.8,metal);label('0 V / châssis',[177,114,6]);
+for(const v of data.wire){const group=(v.external?'e:':'i:')+v.net;for(let i=1;i<v.route.length;i++){let a=v.route[i-1],b=v.route[i];if(Math.hypot(...sub(a,b))>.001)tube(a,b,v.external?.60:.30,v.col,group,8)}}
+const cv=$('canvas'),lc=$('labels'),ctx=lc.getContext('2d');let az=-1.0,el=.68,zoom=1,exp=28,drag=null,screen={w:1,h:1},cam={};
+gl=cv.getContext('webgl',{antialias:true,alpha:true,preserveDrawingBuffer:true});
+if(!gl){$('canvas').style.display='none';$('labels').style.display='none';const p=document.createElement('p');p.style.cssText='position:absolute;top:80px;left:25px';p.textContent='WebGL indisponible. Le dossier Fabrication reste accessible.';document.querySelector('.stage').appendChild(p)}
+function shader(type,source){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s}
+let batches=[];
+if(gl){program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,`
+attribute vec3 aPos,aNormal,aColor;uniform vec3 uRight,uUp,uForward,uCenter,uOffset;uniform vec2 uScale;varying vec3 vColor;void main(){vec3 p=aPos+uOffset-uCenter;gl_Position=vec4(dot(p,uRight)*uScale.x,dot(p,uUp)*uScale.y,-dot(p,uForward)/500.,1.);float l=0.56+0.38*abs(dot(normalize(aNormal),normalize(vec3(-.4,-.7,1.3))));vColor=aColor*l;}`));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,`precision mediump float;varying vec3 vColor;void main(){gl_FragColor=vec4(vColor,1.);}`));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);attr={};uniforms={};for(const k of ['aPos','aNormal','aColor'])attr[k]=gl.getAttribLocation(program,k);for(const k of ['uRight','uUp','uForward','uCenter','uOffset','uScale'])uniforms[k]=gl.getUniformLocation(program,k);
+ let groups={};for(const m of meshes){const out=groups[m.group]||(groups[m.group]=[]);for(let i=0;i<m.verts.length;i+=6)out.push(...m.verts.slice(i,i+6),...m.col)}for(const [group,verts] of Object.entries(groups)){let buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.STATIC_DRAW);batches.push({group,buffer,count:verts.length/9})}gl.clearColor(0,0,0,0);gl.enable(gl.DEPTH_TEST)}
+function offsets(){const f=Math.max(0,(exp-42)/58);return{base:[0,0,0],lid:[0,0,exp*1.65],front:[0,-f*42,0],rear:[0,f*42,0],left:[-f*35,0,0],right:[f*35,0,0],wire:[0,0,0]}}
+function groupVisible(g){
+ if(g.startsWith('e:')||g.startsWith('i:')){let n=g.slice(2),f=$('net').value;return $('wires').checked&&exp<=42&&(!f||f===n)&&(g[0]==='e'||$('inside').checked||!!f)}
+ return !(g==='lid'&&!$('lid').checked||['front','rear','left','right'].includes(g)&&!$('walls').checked)
+}
+function resize(){const r=cv.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);if(!r.width)return;screen={w:r.width,h:r.height};const w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);if(cv.width!==w||cv.height!==h){cv.width=lc.width=w;cv.height=lc.height=h}ctx.setTransform(dpr,0,0,dpr,0,0)}
+function project(p){const v=sub(p,cam.center);return [screen.w/2+dot(v,cam.right)*cam.scale,screen.h/2-dot(v,cam.up)*cam.scale]}
+function draw(){if(!gl)return;resize();const forward=[Math.cos(el)*Math.cos(az),Math.cos(el)*Math.sin(az),Math.sin(el)],right=unit(cross([0,0,1],forward)),up=cross(forward,right),lift=$('lid').checked?exp*1.65:0;const scale=Math.min(screen.w/(290+exp*.65),screen.h/(245+lift*.75))*zoom;cam={forward,right,up,center:[100,80,27.5+lift*.37],scale};
+ gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);for(const [k,v] of [['uRight',right],['uUp',up],['uForward',forward],['uCenter',cam.center]])gl.uniform3fv(uniforms[k],v);gl.uniform2fv(uniforms.uScale,[2*scale/screen.w,2*scale/screen.h]);let off=offsets();
+ for(const b of batches){if(!groupVisible(b.group))continue;gl.uniform3fv(uniforms.uOffset,off[b.group]||[0,0,0]);gl.bindBuffer(gl.ARRAY_BUFFER,b.buffer);for(const [i,k] of ['aPos','aNormal','aColor'].entries()){gl.enableVertexAttribArray(attr[k]);gl.vertexAttribPointer(attr[k],3,gl.FLOAT,false,36,i*12)}gl.drawArrays(gl.TRIANGLES,0,b.count)}
+ ctx.clearRect(0,0,screen.w,screen.h);if(!$('tags').checked)return;
+ const hits=[];ctx.font='11px Helvetica Neue, Arial';for(const a of anchors){if(!groupVisible(a.g))continue;if(a.g==='front'&&forward[1]>.1||a.g==='rear'&&forward[1]<-.1)continue;if(a.g==='base'&&(el<.13||$('lid').checked&&exp<10))continue;const p=project(add(a.p,off[a.g]||[0,0,0]));let w=ctx.measureText(a.t).width+14,x=p[0]-w/2,y=p[1]-21;while(hits.some(h=>x<h.x+h.w+3&&x+w>h.x-3&&y<h.y+19&&y+19>h.y))y-=21;if(y<70||x<3||x+w>screen.w-3)continue;
+ ctx.strokeStyle='#c7d2ca80';ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(p[0],y+19);ctx.stroke();ctx.fillStyle='#192022e8';ctx.fillRect(x,y,w,19);ctx.fillStyle=a.color;ctx.fillText(a.t,x+7,y+13);hits.push({x,y,w})}
+}
+
+const rows=(heads,items)=>'<table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+items.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+for(const name of Object.keys(data.nets)){$('net').insertAdjacentHTML('beforeend','<option>'+E(name)+'</option>')}
+const mappings=[['J1 / TS','1 = pointe ; 2 = masse ; contacts de coupure non utilisés'],['J2 / TRS','1 = pointe (+) ; 2 = anneau (−) ; 3 = masse ; contacts de coupure non utilisés'],['S1 / DPDT','Mode tension : 1–2 et 4–5 ; charge : 2–3 et 5–6. Confirmer les deux pôles.'],['J3 / RIN','1 = commun A ; positions 1 à 4 → bornes 2 à 5 ; position 5 ouverte : 100 MΩ'],['J4 / CF','1 = commun A ; position 1 → 2 (10,11 nF) ; 2 → 3 (48 nF) ; 3 ouverte (1 nF)'],['J5 / GAIN','1 = commun A ; pos. 1 → 2 (0 dB) ; pos. 2 → 3 (10 dB) ; pos. 3 → 4 (20 dB) ; pos. 4 ouverte (30 dB)'],['S2 / DPST','B1 rouge → 2, 3 → J6.1 ; B2 noir → 5, 6 → J6.3. Vérifier paires.'],['J6 / alimentation','1 = +9 V ; 2 = 0 V (B1 noir + B2 rouge et châssis) ; 3 = −9 V.']];
+$('mapping').innerHTML=rows(['Organe','Bornes / positions'],mappings);
+$('drilltable').innerHTML=rows(['Panneau','Cotes (mm)','Origine','Perçages (x, y/Z, Ø en mm)'],Object.entries(data.drills).map(([k,v])=>[E(k),v.w+' × '+v.h,E(v.axis),v.holes.map(h=>E(h.name)+' : '+h.x+', '+h.y+', Ø'+h.d).join('<br>')]));
+$('parttable').innerHTML=rows(['Repère','Carte','Référence','Centre XYZ (mm)','Enveloppe XYZ','Bornes XYZ'],data.parts.map(p=>[p.ref,p.board,E(p.mpn),p.center.map(n=>n.toFixed(2)).join(' / '),p.dim.join(' × '),Object.entries(p.pins).map(([k,p])=>k+': '+p.join(' / ')).join('<br>')]));
+function refreshWire(){let f=$('filter').value.toLowerCase();$('wiretable').innerHTML=rows(['Liaison','Réseau','Depuis','Vers','Distance / route','Coupe indicative','Type'],data.wire.filter(v=>[v.id,v.net,v.a,v.b].join(' ').toLowerCase().includes(f)).map(v=>[v.id,'<button data-net="'+E(v.net)+'">'+E(v.net)+'</button>',E(v.a),E(v.b),v.directMm+' / '+v.routeMm+' mm',v.cutMm===null?(v.extensionMm?'Rallonge +'+v.extensionMm+' mm':'Ajuster'):v.cutMm+' mm',E(v.kind)]))}
+refreshWire();$('filter').oninput=refreshWire;
+$('bomtable').innerHTML=rows(['Qté','Repère','Référence / spécification','Description','Source / note'],data.bom.map(b=>[b.qty,E(b.ref),E(b.mpn),E(b.description),(b.source?'<a target="_blank" rel="noopener" href="'+E(b.source)+'">Chercher</a> · ':'')+E(b.notes)]));
+const s=$('planSvg');function sr(x,y,w,h,fill,stroke='#bbc9b8',dash=''){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width=".35" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>'}function st(x,y,t,size=2.8){return '<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="#dbe4d7" text-anchor="middle">'+E(t)+'</text>'}
+let sv=sr(0,0,200,160,'#292f2b')+sr(2,2,196,156,'none')+st(100,-3,'AVANT',3.3)+st(100,166,'ARRIÈRE',3.3);
+for(const c of data.controls){sv+=sr(c.x-c.keepW/2,2,c.keepW,c.keepD,'#383c2c','#cdbb78','2 1')+st(c.x,7,c.id)}
+for(const b of data.boards){sv+=sr(b.x,b.y,b.w,b.d,b.col)+st(b.x+b.w/2,b.y-1,b.id)}
+for(const q of data.holders){sv+=sr(q.x,q.y,q.w,q.d,'#615943')+st(q.x+q.w/2,q.y+15,q.id,3.8)}
+for(const p of data.parts){const [x,y]=p.center,[w,d]=p.dim;sv+=sr(x-w/2,y-d/2,w,d,'#293b31')+st(x,y+0.9,p.ref,2.1)}
+for(const q of data.drills.Fond.holes)sv+='<circle cx="'+q.x+'" cy="'+q.y+'" r="'+q.d/2+'" fill="none" stroke="#f0aaa0" stroke-width=".35"/>';
+s.innerHTML=sv;
+function tab(name){$('three').classList.toggle('hidden',name!=='3d');for(const n of ['plan','wiring','bom'])$(n).classList.toggle('active',n===name);document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===name));if(name==='3d')draw()}
+document.querySelectorAll('[data-tab]').forEach(x=>x.onclick=()=>tab(x.dataset.tab));
+$('wiretable').onclick=e=>{const b=e.target.closest('[data-net]');if(!b)return;$('net').value=b.dataset.net;$('wires').checked=true;exp=28;$('explode').value=exp;tab('3d');netInfo()};
+function netInfo(){let n=$('net').value;$('netinfo').textContent=n?data.nets[n].join(' · '):'Routes de principe ; longueurs à ajuster au montage.';draw()}
+$('net').onchange=netInfo;
+for(const k of ['lid','walls','tags','wires','inside'])$(k).onchange=draw;
+$('explode').oninput=()=>{exp=+$('explode').value;draw()};
+function view(a,e){az=a;el=e;draw()}$('iso').onclick=()=>view(-1,.68);$('top').onclick=()=>view(-Math.PI/2,Math.PI/2-.001);$('frontview').onclick=()=>view(-Math.PI/2,0);$('rearview').onclick=()=>view(Math.PI/2,0);
+$('reset').onclick=()=>{exp=28;zoom=1;$('explode').value=28;$('net').value='';$('lid').checked=true;view(-1,.68);netInfo()};
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;az+=(e.clientX-drag[0])*.009;el=Math.max(-1.55,Math.min(1.55,el+(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];draw()});
+cv.addEventListener('pointerup',()=>drag=null);cv.addEventListener('pointercancel',()=>drag=null);cv.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.5,Math.min(3,zoom*Math.exp(-e.deltaY*.001)));draw()},{passive:false});
+window.addEventListener('resize',draw);let last=0;function frame(t){if($('spin').checked&&t-last>25&&!$('three').classList.contains('hidden')){az+=.008;draw();last=t}requestAnimationFrame(frame)}requestAnimationFrame(frame);draw();
+</script></body></html>

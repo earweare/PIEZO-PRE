@@ -1,0 +1,46 @@
+Quantité;Composant;Référence;Lien;Note
+4;Amplificateur FET;OPA1655DR;https://www.ti.com/product/OPA1655;4 amplificateurs indépendants
+2;LDO positif;LT3045EMSE#PBF;https://www.mouser.fr/fr/ProductDetail/Analog-Devices/LT3045EMSEPBF;MSOP12 EP GND
+2;LDO négatif;LT3094EMSE#PBF;https://www.mouser.fr/fr/ProductDetail/Analog-Devices/LT3094EMSEPBF;MSOP12 EP VIN
+16;MLCC X7R 22µF 50V 1210;C3225X7R1H226M250AC;https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1H226M250AC;CIN/COUT/CSET, capacité sous bias à confirmer
+4;R série 4.7Ω 1206 0.25W;thin film;;
+4;R SET 120k 0.1% 1206;thin film;;"±12 V fixe P2"
+2;R ILIM 1.50k 1% 1206;thin film;;
+2;R ILIM 37.4k 1% 1206;thin film;;
+1;Chargeur BQ24074;Adafruit 4755;https://www.gotronic.fr/art-chargeur-d-accu-lipo-3-7-vcc-ada4755-33478.htm;charge 500mA + NTC 10k compatible
+1;Convertisseur ±6–15V;Adafruit 6280;https://www.adafruit.com/product/6280;±15 V BRUTS, ±12 V régulés
+1;LiPo protégée 2500mAh;Adafruit 328;https://www.adafruit.com/product/328;50x60x7.3
+1;NTC compatible BQ24074;10k;;vérifier courbe NTC et guide
+1;Fusible pack + support isolé;1A temporisé;;valider courant inrush/limites pack
+2;Jack TS isolé;Cliff CL1299A;https://www.cliffuk.co.uk/products/jacksockets/JackSocketsGold.pdf;Ø11.2 panneau, vérifier corps exact
+2;Jack TRS isolé;Cliff CL1323A;https://www.cliffuk.co.uk/products/jacksockets/JackSocketsGold.pdf;idem
+1;Coffret aluminium + cloisons;168x104x46 (réservation);;Aucun modèle commercial validé
+1;Faisceau coax/paire blindée/triplets torsadés;24/26AWG;;prises verrouillées / retenue mécanique
+1;Bloc USB 5V 2A certifié et câble USB-C;5V;;ne pas intégrer secteur dans boîtier
+1;PCB 4 couches;120×52×1,6mm;;Ne pas lancer commande avant revue HF
+8;BAS116 faible fuite;BAS116,215;https://www.mouser.fr/ProductDetail/Nexperia/BAS116215;4 montées en V + 4 DNP pour Q
+2;470n film 63V;WIMA MKS2 470n 63V 5mm;;Vérifier boîtier 7,2×3,5 avant achat
+8;100nF 50V X7R 0805;;;Découplage
+4;4,7uF 50V 1206;;;Option bulk
+2;10nF 50V 1206 C0G;;;"Option Q ; DNP pour V"
+1;Résistances 1206 signal;;;"Voir pcb/BOM.csv par référence; film mince 0,1% pour gain et 100Ω sortie; hautes valeurs vérifier bruit/fuite"
+1;Headers 2,54 / connecteurs définitifs;;;"BOM détaillée ; retenir les faisceaux"
+2;TVS entrée très basse C;PESD15VY1BSF;https://www.nexperia.com/product/PESD15VY1BSF;DSN0603, assemblage reflow recommandé
+2 option;TVS alternative (non montée);PESD15VL1BA;https://www.nexperia.com/product/PESD15VL1BA;Ne monter qu’une TVS par canal
+4;Zener 15V;BZT52H-C15;https://www.nexperia.com/product/BZT52H-C15;Vérifier polarité
+4;R décharge 47k 1206;;;Rails
+4 chacun;Diviseurs PG 348k / 10k;;;BOM PCB
+1;Superviseur UVLO;TPS3808G01DBVR;https://www.ti.com/product/TPS3808;Auxiliaire
+1;LDO 3V;TPS7A2030PDBVR;https://www.ti.com/product/TPS7A20;Auxiliaire
+1;Bascule D;SN74LVC1G74DCTR;https://www.ti.com/product/SN74LVC1G74;Auxiliaire
+1;Load switch;TPS22918DBVR;https://www.ti.com/product/TPS22918;Auxiliaire
+7;Buffer Schmitt;SN74LVC1G17DBVR;https://www.ti.com/product/SN74LVC1G17;Auxiliaire
+5;AND;SN74LVC1G08DBVR;https://www.ti.com/product/SN74LVC1G08;Auxiliaire
+2;Relais DPDT 3V;G6K-2P DC3;https://components.omron.com/;Vérifier exact brochage et micro-signal
+1;MOSFET logique;AO3400A;;Auxiliaire
+2;Schottky bobines;1N5819;;Auxiliaire
+2;Schottky RC;BAT54;;Auxiliaire
+1;Interrupteur 2 pôles 3 positions;BAT OFF-CHARGE EXT;;Coupure avant établissement ≥1A DC
+2;Boutons NO;ARM/STOP;;Bouton poussoir momentané
+1;USB-C sink 5V;2 × Rd 5.1k;;Entrée externe indépendante
+1;Assortiment passifs auxiliaire;Voir AUXILIARY.md;;Inclut découplages, RC et diviseurs

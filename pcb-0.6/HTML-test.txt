@@ -1,0 +1,1 @@
+Firefox headless : ouverture, métriques, contrôles A/B, Cp, vues, éclaté, blindage, câbles et reset : OK / aucune exception JS.

@@ -1,0 +1,1757 @@
+{
+  "size_mm": [
+    120,
+    52
+  ],
+  "parts": [
+    [
+      "J101",
+      "PIEZO TS A",
+      "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+      3,
+      10,
+      0,
+      "Bench connector; keyed cable in final device",
+      {
+        "1": "A_PZ",
+        "2": "A_GND"
+      }
+    ],
+    [
+      "D105",
+      "PESD15VY1BSF",
+      "Diode_SMD:Nexperia_DSN0603-2_0.6x0.3mm_P0.4mm",
+      5.0,
+      16.3,
+      0,
+      "0.17pF primary TVS; close chassis bond; fit one TVS only",
+      {
+        "1": "A_PZ",
+        "2": "A_CHASSIS"
+      }
+    ],
+    [
+      "D106",
+      "PESD15VL1BA / DNP",
+      "Diode_SMD:D_SOD-323",
+      3.4,
+      19.5,
+      90,
+      "Assembly alternative only; 16pF nominal, check leakage",
+      {
+        "1": "A_PZ",
+        "2": "A_CHASSIS"
+      }
+    ],
+    [
+      "J103",
+      "CHASSIS ENTRY",
+      "Connector_Wire:SolderWire-0.127sqmm_1x01_D0.48mm_OD1mm",
+      3.0,
+      23.1,
+      0,
+      "Short wide strap to metal at jack; no connection to channel ground",
+      {
+        "1": "A_CHASSIS"
+      }
+    ],
+    [
+      "R101",
+      "4.7k / V",
+      "Resistor_SMD:R_1206_3216Metric",
+      11.5,
+      12,
+      0,
+      "V only; Q DNP",
+      {
+        "1": "A_PZ",
+        "2": "A_PLUS"
+      }
+    ],
+    [
+      "R102",
+      "220R / Q DNP",
+      "Resistor_SMD:R_1206_3216Metric",
+      11.5,
+      8,
+      0,
+      "Q only; V DNP; pulse qualification required",
+      {
+        "1": "A_PZ",
+        "2": "A_MINUS"
+      }
+    ],
+    [
+      "R103",
+      "10M / 0R Q",
+      "Resistor_SMD:R_1206_3216Metric",
+      8.6,
+      14.8,
+      0,
+      "V 1/5.1/10/22/100 M\u03a9; Q fit 0\u03a9",
+      {
+        "1": "A_GND",
+        "2": "A_PLUS"
+      }
+    ],
+    [
+      "R104",
+      "0R / 47M Q",
+      "Resistor_SMD:R_1206_3216Metric",
+      19,
+      2.2,
+      0,
+      "V 0\u03a9; Q 47M or experimental 220/470M",
+      {
+        "1": "A_MINUS",
+        "2": "A_BUF"
+      }
+    ],
+    [
+      "C101",
+      "10n C0G / Q DNP",
+      "Capacitor_SMD:C_1206_3216Metric",
+      19,
+      5.1,
+      0,
+      "Q 1/10/47nF; V DNP; 1206 C0G",
+      {
+        "1": "A_MINUS",
+        "2": "A_BUF"
+      }
+    ],
+    [
+      "U101",
+      "OPA1655DR",
+      "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      20.5,
+      10.2,
+      0,
+      "Independent SOIC: no shared die",
+      {
+        "2": "A_MINUS",
+        "3": "A_PLUS",
+        "4": "A_VN",
+        "6": "A_BUF",
+        "7": "A_VP"
+      }
+    ],
+    [
+      "D101",
+      "BAS116,215",
+      "Package_TO_SOT_SMD:SOT-23",
+      12.8,
+      18.0,
+      0,
+      "Nexperia low-leakage clamp; NC 2",
+      {
+        "1": "A_PLUS",
+        "3": "A_VP"
+      }
+    ],
+    [
+      "D102",
+      "BAS116,215",
+      "Package_TO_SOT_SMD:SOT-23",
+      17.8,
+      18.0,
+      180,
+      "Nexperia low-leakage clamp; NC 2",
+      {
+        "1": "A_VN",
+        "3": "A_PLUS"
+      }
+    ],
+    [
+      "D103",
+      "BAS116,215",
+      "Package_TO_SOT_SMD:SOT-23",
+      7.5,
+      3.8,
+      0,
+      "Nexperia low-leakage clamp; NC 2",
+      {
+        "1": "A_MINUS",
+        "3": "A_GND"
+      }
+    ],
+    [
+      "D104",
+      "BAS116,215",
+      "Package_TO_SOT_SMD:SOT-23",
+      12.5,
+      3.8,
+      180,
+      "Nexperia low-leakage clamp; NC 2",
+      {
+        "1": "A_GND",
+        "3": "A_MINUS"
+      }
+    ],
+    [
+      "R105",
+      "100R / V",
+      "Resistor_SMD:R_1206_3216Metric",
+      25.5,
+      17.8,
+      0,
+      "V populated; Q DNP",
+      {
+        "1": "A_BUF",
+        "2": "A_GUARD"
+      }
+    ],
+    [
+      "R106",
+      "0R / Q DNP",
+      "Resistor_SMD:R_1206_3216Metric",
+      30.4,
+      18.3,
+      0,
+      "Q populated; V DNP",
+      {
+        "1": "A_GUARD",
+        "2": "A_GND"
+      }
+    ],
+    [
+      "C102",
+      "100n 50V",
+      "Capacitor_SMD:C_0805_2012Metric",
+      26,
+      7.5,
+      90,
+      "X7R local bypass",
+      {
+        "1": "A_VP",
+        "2": "A_GND"
+      }
+    ],
+    [
+      "C103",
+      "100n 50V",
+      "Capacitor_SMD:C_0805_2012Metric",
+      21.5,
+      14.7,
+      0,
+      "X7R local bypass",
+      {
+        "1": "A_VN",
+        "2": "A_GND"
+      }
+    ],
+    [
+      "C104",
+      "470n film 63V",
+      "Capacitor_THT:C_Rect_L7.2mm_W3.5mm_P5.00mm",
+      28.0,
+      12.0,
+      0,
+      "WIMA MKS2 470n 63V; retain film",
+      {
+        "1": "A_BUF",
+        "2": "A_GIN"
+      }
+    ],
+    [
+      "R107",
+      "330k",
+      "Resistor_SMD:R_1206_3216Metric",
+      35.0,
+      17.0,
+      90,
+      "",
+      {
+        "1": "A_GIN",
+        "2": "A_GND"
+      }
+    ],
+    [
+      "U102",
+      "OPA1655DR",
+      "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      42.0,
+      10.2,
+      0,
+      "Independent SOIC: no shared die",
+      {
+        "2": "A_FB",
+        "3": "A_GIN",
+        "4": "A_VN",
+        "6": "A_GOUT",
+        "7": "A_VP"
+      }
+    ],
+    [
+      "R108",
+      "1k 0.1%",
+      "Resistor_SMD:R_1206_3216Metric",
+      35.5,
+      7.2,
+      0,
+      "",
+      {
+        "1": "A_GND",
+        "2": "A_FB"
+      }
+    ],
+    [
+      "R109",
+      "30.1k 0.1%",
+      "Resistor_SMD:R_1206_3216Metric",
+      40.0,
+      2.4,
+      0,
+      "Permanent feedback; gain +29.86 dB",
+      {
+        "1": "A_FB",
+        "2": "A_GOUT"
+      }
+    ],
+    [
+      "R110",
+      "2.32k 0.1%",
+      "Resistor_SMD:R_1206_3216Metric",
+      45.0,
+      2.4,
+      0,
+      "",
+      {
+        "1": "A_GOUT",
+        "2": "A_G10"
+      }
+    ],
+    [
+      "R111",
+      "13k 0.1%",
+      "Resistor_SMD:R_1206_3216Metric",
+      50.0,
+      2.4,
+      0,
+      "",
+      {
+        "1": "A_GOUT",
+        "2": "A_G20"
+      }
+    ],
+    [
+      "JP101",
+      "OPEN / 0dB",
+      "Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm",
+      40.5,
+      5.6,
+      0,
+      "Bridge exactly one, power OFF; none=30dB",
+      {
+        "1": "A_FB",
+        "2": "A_GOUT"
+      }
+    ],
+    [
+      "JP102",
+      "OPEN / 10dB",
+      "Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm",
+      45.5,
+      5.6,
+      0,
+      "Bridge exactly one, power OFF; none=30dB",
+      {
+        "1": "A_FB",
+        "2": "A_G10"
+      }
+    ],
+    [
+      "JP103",
+      "OPEN / 20dB",
+      "Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm",
+      50.5,
+      5.6,
+      0,
+      "Bridge exactly one, power OFF; none=30dB",
+      {
+        "1": "A_FB",
+        "2": "A_G20"
+      }
+    ],
+    [
+      "C105",
+      "100n 50V",
+      "Capacitor_SMD:C_0805_2012Metric",
+      46.8,
+      16.3,
+      0,
+      "X7R local bypass",
+      {
+        "1": "A_VP",
+        "2": "A_GND"
+      }
+    ],
+    [
+      "C106",
+      "100n 50V",
+      "Capacitor_SMD:C_0805_2012Metric",
+      41.3,
+      15.2,
+      0,
+      "X7R local bypass",
+      {
+        "1": "A_VN",
+        "2": "A_GND"
+      }
+    ],
+    [
+      "R112",
+      "100R 0.1%",
+      "Resistor_SMD:R_1206_3216Metric",
+      49.0,
+      10.3,
+      0,
+      "Matched thin film",
+      {
+        "1": "A_GOUT",
+        "2": "A_TIP"
+      }
+    ],
+    [
+      "R113",
+      "100R 0.1%",
+      "Resistor_SMD:R_1206_3216Metric",
+      49.0,
+      13.3,
+      0,
+      "Passive cold leg, impedance balanced",
+      {
+        "1": "A_GND",
+        "2": "A_RING"
+      }
+    ],
+    [
+      "J102",
+      "TRS OUT A",
+      "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
+      55,
+      10,
+      0,
+      "Bench connector; keyed cable in final device",
+      {
+        "1": "A_TIP",
+        "2": "A_RING",
+        "3": "A_GND"
+      }
+    ],
+    [
+      "C107",
+      "4.7u 50V",
+      "Capacitor_SMD:C_1206_3216Metric",
+      52.8,
+      18.0,
+      0,
+      "Local bulk, onboard LDO output caps supplement",
+      {
+        "1": "A_VP",
+        "2": "A_GND"
+      }
+    ],
+    [
+      "C108",
+      "4.7u 50V",
+      "Capacitor_SMD:C_1206_3216Metric",
+      47.0,
+      19.5,
+      0,
+      "Local bulk",
+      {
+        "1": "A_VN",
+        "2": "A_GND"
+      }
+    ],
+    [
+      "R121",
+      "4.7R 0.25W",
+      "Resistor_SMD:R_1206_3216Metric",
+      63.2,
+      13.8,
+      0,
+      "Branch RC, verify effective capacitance and damping",
+      {
+        "1": "RAW_P",
+        "2": "A_VINP"
+      }
+    ],
+    [
+      "C121",
+      "22u 50V",
+      "Capacitor_SMD:C_1210_3225Metric",
+      66.0,
+      7.6,
+      180,
+      ">=10uF effective at raw voltage",
+      {
+        "1": "A_VINP",
+        "2": "A_GND"
+      }
+    ],
+    [
+      "U103",
+      "LT3045EMSE#PBF",
+      "Package_SO:MSOP-12-1EP_3x4.039mm_P0.65mm_EP1.651x2.845mm",
+      72,
+      9,
+      0,
+      "EP positive GND, negative VIN; no switching circuitry",
+      {
+        "1": "A_VINP",
+        "2": "A_VINP",
+        "3": "A_VINP",
+        "4": "A_VINP",
+        "5": "A_PGP",
+        "6": "A_ILIMP",
+        "7": "A_PGFBP",
+        "8": "A_SETP",
+        "9": "A_GND",
+        "10": "A_VP",
+        "11": "A_VP",
+        "12": "A_VP",
+        "13": "A_GND"
+      }
+    ],
+    [
+      "R122",
+      "1.50k",
+      "Resistor_SMD:R_1206_3216Metric",
+      68.5,
+      16.3,
+      0,
+      "Nominal 100mA programmable limit",
+      {
+        "1": "A_ILIMP",
+        "2": "A_GND"
+      }
+    ],
+    [
+      "R123",
+      "120k 0.1%",
+      "Resistor_SMD:R_1206_3216Metric",
+      78.3,
+      12.7,
+      0,
+      "12V nominal. 90.0k for 9V. 150k theoretical 15V: maximum setting; tolerance/headroom review",
+      {
+        "1": "A_SETP",
+        "2": "A_GND"
+      }
+    ],
+    [
+      "C122",
+      "22u 50V SET",
+      "Capacitor_SMD:C_1210_3225Metric",
+      78.3,
+      16.0,
+      0,
+      "Effective >=4.7uF at actual SET voltage; increased nominal, test microphone effect/fast startup",
+      {
+        "1": "A_SETP",
+        "2": "A_GND"
+      }
+    ],
+    [
+      "C123",
+      "22u 50V",
+      "Capacitor_SMD:C_1210_3225Metric",
+      78.0,
+      6.0,
+      0,
+      "Output pair effective >=10uF total",
+      {
+        "1": "A_VP",
+        "2": "A_GND"
+      }
+    ],
+    [
+      "C124",
+      "22u 50V",
+      "Capacitor_SMD:C_1210_3225Metric",
+      78.0,
+      2.1,
+      0,
+      "DC bias and ESR/ESL verification mandatory",
+      {
+        "1": "A_VP",
+        "2": "A_GND"
+      }
+    ],
+    [
+      "R131",
+      "348k 0.1%",
+      "Resistor_SMD:R_1206_3216Metric",
+      66.0,
+      19.8,
+      0,
+      "PGFB divider upper, ~10.74V magnitude (verify tolerance)",
+      {
+        "1": "A_VP",
+        "2": "A_PGFBP"
+      }
+    ],
+    [
+      "R132",
+      "10k 0.1%",
+      "Resistor_SMD:R_1206_3216Metric",
+      71.4,
+      22.0,
+      0,
+      "PGFB divider lower",
+      {
+        "1": "A_PGFBP",
+        "2": "A_GND"
+      }
+    ],
+    [
+      "R133",
+      "100k",
+      "Resistor_SMD:R_1206_3216Metric",
+      78.8,
+      20.5,
+      0,
+      "PG pull-up to VP; controller 220k/100k divider, broken lead low",
+      {
+        "1": "A_VP",
+        "2": "A_PGP"
+      }
+    ],
+    [
+      "R134",
+      "47k",
+      "Resistor_SMD:R_1206_3216Metric",
+      83.3,
+      10.5,
+      90,
+      "Rail bleed ~0.255mA",
+      {
+        "1": "A_VP",
+        "2": "A_GND"
+      }
+    ],
+    [
+      "D107",
+      "BZT52H-C15",
+      "Diode_SMD:D_SOD-123F",
+      83.1,
+      5.3,
+      90,
+      "15V shunt; cathode pin1; pulse/thermal characterization obligatory",
+      {
+        "1": "A_VP",
+        "2": "A_GND"
+      }
+    ],
+    [
+      "R125",
+      "4.7R 0.25W",
+      "Resistor_SMD:R_1206_3216Metric",
+      87.2,
+      13.8,
+      0,
+      "Branch RC, verify effective capacitance and damping",
+      {
+        "1": "RAW_N",
+        "2": "A_VINN"
+      }
+    ],
+    [
+      "C125",
+      "22u 50V",
+      "Capacitor_SMD:C_1210_3225Metric",
+      90.0,
+      7.6,
+      180,
+      ">=10uF effective at raw voltage",
+      {
+        "1": "A_VINN",
+        "2": "A_GND"
+      }
+    ],
+    [
+      "U104",
+      "LT3094EMSE#PBF",
+      "Package_SO:MSOP-12-1EP_3x4.039mm_P0.65mm_EP1.651x2.845mm",
+      96,
+      9,
+      0,
+      "EP positive GND, negative VIN; no switching circuitry",
+      {
+        "1": "A_VINN",
+        "2": "A_VINN",
+        "3": "A_VINN",
+        "4": "A_PGN",
+        "5": "A_PGFBN",
+        "6": "A_ILIMN",
+        "7": null,
+        "8": "A_SETN",
+        "9": "A_GND",
+        "10": "A_VN",
+        "11": "A_VN",
+        "12": "A_VN",
+        "13": "A_VINN"
+      }
+    ],
+    [
+      "R126",
+      "37.4k",
+      "Resistor_SMD:R_1206_3216Metric",
+      92.5,
+      16.3,
+      0,
+      "Nominal 100mA programmable limit",
+      {
+        "1": "A_ILIMN",
+        "2": "A_GND"
+      }
+    ],
+    [
+      "R127",
+      "120k 0.1%",
+      "Resistor_SMD:R_1206_3216Metric",
+      102.3,
+      12.7,
+      0,
+      "12V nominal. 90.0k for 9V. 150k theoretical 15V: maximum setting; tolerance/headroom review",
+      {
+        "1": "A_SETN",
+        "2": "A_GND"
+      }
+    ],
+    [
+      "C126",
+      "22u 50V SET",
+      "Capacitor_SMD:C_1210_3225Metric",
+      102.3,
+      16.0,
+      0,
+      "Effective >=4.7uF at actual SET voltage; increased nominal, test microphone effect/fast startup",
+      {
+        "1": "A_SETN",
+        "2": "A_GND"
+      }
+    ],
+    [
+      "C127",
+      "22u 50V",
+      "Capacitor_SMD:C_1210_3225Metric",
+      102.0,
+      6.0,
+      0,
+      "Output pair effective >=10uF total",
+      {
+        "1": "A_VN",
+        "2": "A_GND"
+      }
+    ],
+    [
+      "C128",
+      "22u 50V",
+      "Capacitor_SMD:C_1210_3225Metric",
+      102.0,
+      2.1,
+      0,
+      "DC bias and ESR/ESL verification mandatory",
+      {
+        "1": "A_VN",
+        "2": "A_GND"
+      }
+    ],
+    [
+      "R135",
+      "348k 0.1%",
+      "Resistor_SMD:R_1206_3216Metric",
+      90.0,
+      19.8,
+      0,
+      "PGFB divider upper, ~10.74V magnitude (verify tolerance)",
+      {
+        "1": "A_VN",
+        "2": "A_PGFBN"
+      }
+    ],
+    [
+      "R136",
+      "10k 0.1%",
+      "Resistor_SMD:R_1206_3216Metric",
+      95.4,
+      22.0,
+      0,
+      "PGFB divider lower",
+      {
+        "1": "A_PGFBN",
+        "2": "A_GND"
+      }
+    ],
+    [
+      "R137",
+      "100k",
+      "Resistor_SMD:R_1206_3216Metric",
+      102.8,
+      20.5,
+      0,
+      "PG pull-up to VP; controller 220k/100k divider, broken lead low",
+      {
+        "1": "A_VP",
+        "2": "A_PGN"
+      }
+    ],
+    [
+      "R138",
+      "47k",
+      "Resistor_SMD:R_1206_3216Metric",
+      107.3,
+      10.5,
+      90,
+      "Rail bleed ~0.255mA",
+      {
+        "1": "A_VN",
+        "2": "A_GND"
+      }
+    ],
+    [
+      "D108",
+      "BZT52H-C15",
+      "Diode_SMD:D_SOD-123F",
+      107.1,
+      5.3,
+      90,
+      "15V shunt; cathode pin1; pulse/thermal characterization obligatory",
+      {
+        "1": "A_GND",
+        "2": "A_VN"
+      }
+    ],
+    [
+      "R119",
+      "0R LINK",
+      "Resistor_SMD:R_1206_3216Metric",
+      116,
+      18.0,
+      90,
+      "Single star return per channel; do not bond ground elsewhere",
+      {
+        "1": "A_GND",
+        "2": "STAR"
+      }
+    ],
+    [
+      "J201",
+      "PIEZO TS B",
+      "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+      3,
+      36,
+      0,
+      "Bench connector; keyed cable in final device",
+      {
+        "1": "B_PZ",
+        "2": "B_GND"
+      }
+    ],
+    [
+      "D205",
+      "PESD15VY1BSF",
+      "Diode_SMD:Nexperia_DSN0603-2_0.6x0.3mm_P0.4mm",
+      5.0,
+      42.3,
+      0,
+      "0.17pF primary TVS; close chassis bond; fit one TVS only",
+      {
+        "1": "B_PZ",
+        "2": "B_CHASSIS"
+      }
+    ],
+    [
+      "D206",
+      "PESD15VL1BA / DNP",
+      "Diode_SMD:D_SOD-323",
+      3.4,
+      45.5,
+      90,
+      "Assembly alternative only; 16pF nominal, check leakage",
+      {
+        "1": "B_PZ",
+        "2": "B_CHASSIS"
+      }
+    ],
+    [
+      "J203",
+      "CHASSIS ENTRY",
+      "Connector_Wire:SolderWire-0.127sqmm_1x01_D0.48mm_OD1mm",
+      3.0,
+      49.1,
+      0,
+      "Short wide strap to metal at jack; no connection to channel ground",
+      {
+        "1": "B_CHASSIS"
+      }
+    ],
+    [
+      "R201",
+      "4.7k / V",
+      "Resistor_SMD:R_1206_3216Metric",
+      11.5,
+      38,
+      0,
+      "V only; Q DNP",
+      {
+        "1": "B_PZ",
+        "2": "B_PLUS"
+      }
+    ],
+    [
+      "R202",
+      "220R / Q DNP",
+      "Resistor_SMD:R_1206_3216Metric",
+      11.5,
+      34,
+      0,
+      "Q only; V DNP; pulse qualification required",
+      {
+        "1": "B_PZ",
+        "2": "B_MINUS"
+      }
+    ],
+    [
+      "R203",
+      "10M / 0R Q",
+      "Resistor_SMD:R_1206_3216Metric",
+      8.6,
+      40.8,
+      0,
+      "V 1/5.1/10/22/100 M\u03a9; Q fit 0\u03a9",
+      {
+        "1": "B_GND",
+        "2": "B_PLUS"
+      }
+    ],
+    [
+      "R204",
+      "0R / 47M Q",
+      "Resistor_SMD:R_1206_3216Metric",
+      19,
+      28.2,
+      0,
+      "V 0\u03a9; Q 47M or experimental 220/470M",
+      {
+        "1": "B_MINUS",
+        "2": "B_BUF"
+      }
+    ],
+    [
+      "C201",
+      "10n C0G / Q DNP",
+      "Capacitor_SMD:C_1206_3216Metric",
+      19,
+      31.1,
+      0,
+      "Q 1/10/47nF; V DNP; 1206 C0G",
+      {
+        "1": "B_MINUS",
+        "2": "B_BUF"
+      }
+    ],
+    [
+      "U201",
+      "OPA1655DR",
+      "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      20.5,
+      36.2,
+      0,
+      "Independent SOIC: no shared die",
+      {
+        "2": "B_MINUS",
+        "3": "B_PLUS",
+        "4": "B_VN",
+        "6": "B_BUF",
+        "7": "B_VP"
+      }
+    ],
+    [
+      "D201",
+      "BAS116,215",
+      "Package_TO_SOT_SMD:SOT-23",
+      12.8,
+      44.0,
+      0,
+      "Nexperia low-leakage clamp; NC 2",
+      {
+        "1": "B_PLUS",
+        "3": "B_VP"
+      }
+    ],
+    [
+      "D202",
+      "BAS116,215",
+      "Package_TO_SOT_SMD:SOT-23",
+      17.8,
+      44.0,
+      180,
+      "Nexperia low-leakage clamp; NC 2",
+      {
+        "1": "B_VN",
+        "3": "B_PLUS"
+      }
+    ],
+    [
+      "D203",
+      "BAS116,215",
+      "Package_TO_SOT_SMD:SOT-23",
+      7.5,
+      29.8,
+      0,
+      "Nexperia low-leakage clamp; NC 2",
+      {
+        "1": "B_MINUS",
+        "3": "B_GND"
+      }
+    ],
+    [
+      "D204",
+      "BAS116,215",
+      "Package_TO_SOT_SMD:SOT-23",
+      12.5,
+      29.8,
+      180,
+      "Nexperia low-leakage clamp; NC 2",
+      {
+        "1": "B_GND",
+        "3": "B_MINUS"
+      }
+    ],
+    [
+      "R205",
+      "100R / V",
+      "Resistor_SMD:R_1206_3216Metric",
+      25.5,
+      43.8,
+      0,
+      "V populated; Q DNP",
+      {
+        "1": "B_BUF",
+        "2": "B_GUARD"
+      }
+    ],
+    [
+      "R206",
+      "0R / Q DNP",
+      "Resistor_SMD:R_1206_3216Metric",
+      30.4,
+      44.3,
+      0,
+      "Q populated; V DNP",
+      {
+        "1": "B_GUARD",
+        "2": "B_GND"
+      }
+    ],
+    [
+      "C202",
+      "100n 50V",
+      "Capacitor_SMD:C_0805_2012Metric",
+      26,
+      33.5,
+      90,
+      "X7R local bypass",
+      {
+        "1": "B_VP",
+        "2": "B_GND"
+      }
+    ],
+    [
+      "C203",
+      "100n 50V",
+      "Capacitor_SMD:C_0805_2012Metric",
+      21.5,
+      40.7,
+      0,
+      "X7R local bypass",
+      {
+        "1": "B_VN",
+        "2": "B_GND"
+      }
+    ],
+    [
+      "C204",
+      "470n film 63V",
+      "Capacitor_THT:C_Rect_L7.2mm_W3.5mm_P5.00mm",
+      28.0,
+      38.0,
+      0,
+      "WIMA MKS2 470n 63V; retain film",
+      {
+        "1": "B_BUF",
+        "2": "B_GIN"
+      }
+    ],
+    [
+      "R207",
+      "330k",
+      "Resistor_SMD:R_1206_3216Metric",
+      35.0,
+      43.0,
+      90,
+      "",
+      {
+        "1": "B_GIN",
+        "2": "B_GND"
+      }
+    ],
+    [
+      "U202",
+      "OPA1655DR",
+      "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      42.0,
+      36.2,
+      0,
+      "Independent SOIC: no shared die",
+      {
+        "2": "B_FB",
+        "3": "B_GIN",
+        "4": "B_VN",
+        "6": "B_GOUT",
+        "7": "B_VP"
+      }
+    ],
+    [
+      "R208",
+      "1k 0.1%",
+      "Resistor_SMD:R_1206_3216Metric",
+      35.5,
+      33.2,
+      0,
+      "",
+      {
+        "1": "B_GND",
+        "2": "B_FB"
+      }
+    ],
+    [
+      "R209",
+      "30.1k 0.1%",
+      "Resistor_SMD:R_1206_3216Metric",
+      40.0,
+      28.4,
+      0,
+      "Permanent feedback; gain +29.86 dB",
+      {
+        "1": "B_FB",
+        "2": "B_GOUT"
+      }
+    ],
+    [
+      "R210",
+      "2.32k 0.1%",
+      "Resistor_SMD:R_1206_3216Metric",
+      45.0,
+      28.4,
+      0,
+      "",
+      {
+        "1": "B_GOUT",
+        "2": "B_G10"
+      }
+    ],
+    [
+      "R211",
+      "13k 0.1%",
+      "Resistor_SMD:R_1206_3216Metric",
+      50.0,
+      28.4,
+      0,
+      "",
+      {
+        "1": "B_GOUT",
+        "2": "B_G20"
+      }
+    ],
+    [
+      "JP201",
+      "OPEN / 0dB",
+      "Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm",
+      40.5,
+      31.6,
+      0,
+      "Bridge exactly one, power OFF; none=30dB",
+      {
+        "1": "B_FB",
+        "2": "B_GOUT"
+      }
+    ],
+    [
+      "JP202",
+      "OPEN / 10dB",
+      "Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm",
+      45.5,
+      31.6,
+      0,
+      "Bridge exactly one, power OFF; none=30dB",
+      {
+        "1": "B_FB",
+        "2": "B_G10"
+      }
+    ],
+    [
+      "JP203",
+      "OPEN / 20dB",
+      "Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm",
+      50.5,
+      31.6,
+      0,
+      "Bridge exactly one, power OFF; none=30dB",
+      {
+        "1": "B_FB",
+        "2": "B_G20"
+      }
+    ],
+    [
+      "C205",
+      "100n 50V",
+      "Capacitor_SMD:C_0805_2012Metric",
+      46.8,
+      42.3,
+      0,
+      "X7R local bypass",
+      {
+        "1": "B_VP",
+        "2": "B_GND"
+      }
+    ],
+    [
+      "C206",
+      "100n 50V",
+      "Capacitor_SMD:C_0805_2012Metric",
+      41.3,
+      41.2,
+      0,
+      "X7R local bypass",
+      {
+        "1": "B_VN",
+        "2": "B_GND"
+      }
+    ],
+    [
+      "R212",
+      "100R 0.1%",
+      "Resistor_SMD:R_1206_3216Metric",
+      49.0,
+      36.3,
+      0,
+      "Matched thin film",
+      {
+        "1": "B_GOUT",
+        "2": "B_TIP"
+      }
+    ],
+    [
+      "R213",
+      "100R 0.1%",
+      "Resistor_SMD:R_1206_3216Metric",
+      49.0,
+      39.3,
+      0,
+      "Passive cold leg, impedance balanced",
+      {
+        "1": "B_GND",
+        "2": "B_RING"
+      }
+    ],
+    [
+      "J202",
+      "TRS OUT B",
+      "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
+      55,
+      36,
+      0,
+      "Bench connector; keyed cable in final device",
+      {
+        "1": "B_TIP",
+        "2": "B_RING",
+        "3": "B_GND"
+      }
+    ],
+    [
+      "C207",
+      "4.7u 50V",
+      "Capacitor_SMD:C_1206_3216Metric",
+      52.8,
+      44.0,
+      0,
+      "Local bulk, onboard LDO output caps supplement",
+      {
+        "1": "B_VP",
+        "2": "B_GND"
+      }
+    ],
+    [
+      "C208",
+      "4.7u 50V",
+      "Capacitor_SMD:C_1206_3216Metric",
+      47.0,
+      45.5,
+      0,
+      "Local bulk",
+      {
+        "1": "B_VN",
+        "2": "B_GND"
+      }
+    ],
+    [
+      "R221",
+      "4.7R 0.25W",
+      "Resistor_SMD:R_1206_3216Metric",
+      63.2,
+      39.8,
+      0,
+      "Branch RC, verify effective capacitance and damping",
+      {
+        "1": "RAW_P",
+        "2": "B_VINP"
+      }
+    ],
+    [
+      "C221",
+      "22u 50V",
+      "Capacitor_SMD:C_1210_3225Metric",
+      66.0,
+      33.6,
+      180,
+      ">=10uF effective at raw voltage",
+      {
+        "1": "B_VINP",
+        "2": "B_GND"
+      }
+    ],
+    [
+      "U203",
+      "LT3045EMSE#PBF",
+      "Package_SO:MSOP-12-1EP_3x4.039mm_P0.65mm_EP1.651x2.845mm",
+      72,
+      35,
+      0,
+      "EP positive GND, negative VIN; no switching circuitry",
+      {
+        "1": "B_VINP",
+        "2": "B_VINP",
+        "3": "B_VINP",
+        "4": "B_VINP",
+        "5": "B_PGP",
+        "6": "B_ILIMP",
+        "7": "B_PGFBP",
+        "8": "B_SETP",
+        "9": "B_GND",
+        "10": "B_VP",
+        "11": "B_VP",
+        "12": "B_VP",
+        "13": "B_GND"
+      }
+    ],
+    [
+      "R222",
+      "1.50k",
+      "Resistor_SMD:R_1206_3216Metric",
+      68.5,
+      42.3,
+      0,
+      "Nominal 100mA programmable limit",
+      {
+        "1": "B_ILIMP",
+        "2": "B_GND"
+      }
+    ],
+    [
+      "R223",
+      "120k 0.1%",
+      "Resistor_SMD:R_1206_3216Metric",
+      78.3,
+      38.7,
+      0,
+      "12V nominal. 90.0k for 9V. 150k theoretical 15V: maximum setting; tolerance/headroom review",
+      {
+        "1": "B_SETP",
+        "2": "B_GND"
+      }
+    ],
+    [
+      "C222",
+      "22u 50V SET",
+      "Capacitor_SMD:C_1210_3225Metric",
+      78.3,
+      42.0,
+      0,
+      "Effective >=4.7uF at actual SET voltage; increased nominal, test microphone effect/fast startup",
+      {
+        "1": "B_SETP",
+        "2": "B_GND"
+      }
+    ],
+    [
+      "C223",
+      "22u 50V",
+      "Capacitor_SMD:C_1210_3225Metric",
+      78.0,
+      32.0,
+      0,
+      "Output pair effective >=10uF total",
+      {
+        "1": "B_VP",
+        "2": "B_GND"
+      }
+    ],
+    [
+      "C224",
+      "22u 50V",
+      "Capacitor_SMD:C_1210_3225Metric",
+      78.0,
+      28.1,
+      0,
+      "DC bias and ESR/ESL verification mandatory",
+      {
+        "1": "B_VP",
+        "2": "B_GND"
+      }
+    ],
+    [
+      "R231",
+      "348k 0.1%",
+      "Resistor_SMD:R_1206_3216Metric",
+      66.0,
+      45.8,
+      0,
+      "PGFB divider upper, ~10.74V magnitude (verify tolerance)",
+      {
+        "1": "B_VP",
+        "2": "B_PGFBP"
+      }
+    ],
+    [
+      "R232",
+      "10k 0.1%",
+      "Resistor_SMD:R_1206_3216Metric",
+      71.4,
+      48.0,
+      0,
+      "PGFB divider lower",
+      {
+        "1": "B_PGFBP",
+        "2": "B_GND"
+      }
+    ],
+    [
+      "R233",
+      "100k",
+      "Resistor_SMD:R_1206_3216Metric",
+      78.8,
+      46.5,
+      0,
+      "PG pull-up to VP; controller 220k/100k divider, broken lead low",
+      {
+        "1": "B_VP",
+        "2": "B_PGP"
+      }
+    ],
+    [
+      "R234",
+      "47k",
+      "Resistor_SMD:R_1206_3216Metric",
+      83.3,
+      36.5,
+      90,
+      "Rail bleed ~0.255mA",
+      {
+        "1": "B_VP",
+        "2": "B_GND"
+      }
+    ],
+    [
+      "D207",
+      "BZT52H-C15",
+      "Diode_SMD:D_SOD-123F",
+      83.1,
+      31.3,
+      90,
+      "15V shunt; cathode pin1; pulse/thermal characterization obligatory",
+      {
+        "1": "B_VP",
+        "2": "B_GND"
+      }
+    ],
+    [
+      "R225",
+      "4.7R 0.25W",
+      "Resistor_SMD:R_1206_3216Metric",
+      87.2,
+      39.8,
+      0,
+      "Branch RC, verify effective capacitance and damping",
+      {
+        "1": "RAW_N",
+        "2": "B_VINN"
+      }
+    ],
+    [
+      "C225",
+      "22u 50V",
+      "Capacitor_SMD:C_1210_3225Metric",
+      90.0,
+      33.6,
+      180,
+      ">=10uF effective at raw voltage",
+      {
+        "1": "B_VINN",
+        "2": "B_GND"
+      }
+    ],
+    [
+      "U204",
+      "LT3094EMSE#PBF",
+      "Package_SO:MSOP-12-1EP_3x4.039mm_P0.65mm_EP1.651x2.845mm",
+      96,
+      35,
+      0,
+      "EP positive GND, negative VIN; no switching circuitry",
+      {
+        "1": "B_VINN",
+        "2": "B_VINN",
+        "3": "B_VINN",
+        "4": "B_PGN",
+        "5": "B_PGFBN",
+        "6": "B_ILIMN",
+        "7": null,
+        "8": "B_SETN",
+        "9": "B_GND",
+        "10": "B_VN",
+        "11": "B_VN",
+        "12": "B_VN",
+        "13": "B_VINN"
+      }
+    ],
+    [
+      "R226",
+      "37.4k",
+      "Resistor_SMD:R_1206_3216Metric",
+      92.5,
+      42.3,
+      0,
+      "Nominal 100mA programmable limit",
+      {
+        "1": "B_ILIMN",
+        "2": "B_GND"
+      }
+    ],
+    [
+      "R227",
+      "120k 0.1%",
+      "Resistor_SMD:R_1206_3216Metric",
+      102.3,
+      38.7,
+      0,
+      "12V nominal. 90.0k for 9V. 150k theoretical 15V: maximum setting; tolerance/headroom review",
+      {
+        "1": "B_SETN",
+        "2": "B_GND"
+      }
+    ],
+    [
+      "C226",
+      "22u 50V SET",
+      "Capacitor_SMD:C_1210_3225Metric",
+      102.3,
+      42.0,
+      0,
+      "Effective >=4.7uF at actual SET voltage; increased nominal, test microphone effect/fast startup",
+      {
+        "1": "B_SETN",
+        "2": "B_GND"
+      }
+    ],
+    [
+      "C227",
+      "22u 50V",
+      "Capacitor_SMD:C_1210_3225Metric",
+      102.0,
+      32.0,
+      0,
+      "Output pair effective >=10uF total",
+      {
+        "1": "B_VN",
+        "2": "B_GND"
+      }
+    ],
+    [
+      "C228",
+      "22u 50V",
+      "Capacitor_SMD:C_1210_3225Metric",
+      102.0,
+      28.1,
+      0,
+      "DC bias and ESR/ESL verification mandatory",
+      {
+        "1": "B_VN",
+        "2": "B_GND"
+      }
+    ],
+    [
+      "R235",
+      "348k 0.1%",
+      "Resistor_SMD:R_1206_3216Metric",
+      90.0,
+      45.8,
+      0,
+      "PGFB divider upper, ~10.74V magnitude (verify tolerance)",
+      {
+        "1": "B_VN",
+        "2": "B_PGFBN"
+      }
+    ],
+    [
+      "R236",
+      "10k 0.1%",
+      "Resistor_SMD:R_1206_3216Metric",
+      95.4,
+      48.0,
+      0,
+      "PGFB divider lower",
+      {
+        "1": "B_PGFBN",
+        "2": "B_GND"
+      }
+    ],
+    [
+      "R237",
+      "100k",
+      "Resistor_SMD:R_1206_3216Metric",
+      102.8,
+      46.5,
+      0,
+      "PG pull-up to VP; controller 220k/100k divider, broken lead low",
+      {
+        "1": "B_VP",
+        "2": "B_PGN"
+      }
+    ],
+    [
+      "R238",
+      "47k",
+      "Resistor_SMD:R_1206_3216Metric",
+      107.3,
+      36.5,
+      90,
+      "Rail bleed ~0.255mA",
+      {
+        "1": "B_VN",
+        "2": "B_GND"
+      }
+    ],
+    [
+      "D208",
+      "BZT52H-C15",
+      "Diode_SMD:D_SOD-123F",
+      107.1,
+      31.3,
+      90,
+      "15V shunt; cathode pin1; pulse/thermal characterization obligatory",
+      {
+        "1": "B_GND",
+        "2": "B_VN"
+      }
+    ],
+    [
+      "R219",
+      "0R LINK",
+      "Resistor_SMD:R_1206_3216Metric",
+      116,
+      44.0,
+      90,
+      "Single star return per channel; do not bond ground elsewhere",
+      {
+        "1": "B_GND",
+        "2": "STAR"
+      }
+    ],
+    [
+      "J1",
+      "RAW \u00b115V / STAR",
+      "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
+      108,
+      25.0,
+      90,
+      "Bench connector; keyed cable in final device",
+      {
+        "1": "RAW_P",
+        "2": "STAR",
+        "3": "RAW_N"
+      }
+    ],
+    [
+      "J104",
+      "PG+ / PG-",
+      "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+      115,
+      10,
+      0,
+      "Bench connector; keyed cable in final device",
+      {
+        "1": "A_PGP",
+        "2": "A_PGN"
+      }
+    ],
+    [
+      "J204",
+      "PG+ / PG-",
+      "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+      115,
+      36,
+      0,
+      "Bench connector; keyed cable in final device",
+      {
+        "1": "B_PGP",
+        "2": "B_PGN"
+      }
+    ],
+    [
+      "H1",
+      "M2",
+      "MountingHole:MountingHole_2.2mm_M2",
+      3,
+      3,
+      0,
+      "",
+      {}
+    ],
+    [
+      "H2",
+      "M2",
+      "MountingHole:MountingHole_2.2mm_M2",
+      8,
+      49,
+      0,
+      "",
+      {}
+    ],
+    [
+      "H3",
+      "M2",
+      "MountingHole:MountingHole_2.2mm_M2",
+      117,
+      3,
+      0,
+      "",
+      {}
+    ],
+    [
+      "H4",
+      "M2",
+      "MountingHole:MountingHole_2.2mm_M2",
+      117,
+      49,
+      0,
+      "",
+      {}
+    ]
+  ],
+  "router_unconnected": []
+}

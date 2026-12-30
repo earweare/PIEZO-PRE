@@ -1,0 +1,27 @@
+quantité;composant;lien fabricant;note
+2;OPA1656ID SOIC-8;https://www.ti.com/product/OPA1656;"Un par canal; adapter SOIC-DIP"
+2;Adaptateur SOIC-8 vers DIP-8;;préassemblé si possible
+2;Plaque pastilles isolées 72×28 mm;;2,54 mm
+2;Jack TS 6,35 isolé CL1299A;https://www.cliffuk.co.uk/products/jacksockets/JackSocketsGold.pdf;vérifier encombrement
+2;Jack TRS 6,35 isolé CL1323A;https://www.cliffuk.co.uk/products/jacksockets/JackSocketsGold.pdf;vérifier encombrement
+2;PESD15VL1BA SOD323;https://www.nexperia.com/product/PESD15VL1BA;"Adaptateur SOD323; 16pF"
+4;BAS116,215 SOT23;https://www.nexperia.com/product/BAS116;"Deux/canal; petits adaptateurs"
+4;100Ω 0,1% métal film;;TIP et RING
+2 chacun;R série 4,7k / 1k;;seulement une par canal
+2 chacun;Rin 1M / 5,1M / 10M / 22M / 100M;;"10M par défaut; autres options"
+2 chacun;Rg 1k / Rf 2,15k / 9,09k / 30,1k;;gain 0/10/20/30
+2 chacun;Cf 470pF / 1nF C0G ou film;;"Q; autres valeurs en option"
+2 chacun;RfQ 47M / 100M;;"Q; 220M/470M expérimentaux"
+2;470nF film 63V;;liaison Q
+2;330k métal film;;polarisation U1B Q
+6;100nF 50V céramique;;2 par module et 2 alimentation
+4;10µF 25V;;2 par module
+2;47µF 25V;;alimentation
+2;1N5817 Schottky;;isolation batteries
+2;BZX55C12 Zener 12V;;"rails; polarité obligatoire"
+2;Fusibles 100mA + supports;;dimensionner et tester inrush
+1;Interrupteur DPST;;couper deux rails
+2;Piles 9V + clips;;"banc; chargeur externe NiMH en option"
+1;Boîtier aluminium 160×106×42 mm réservé;;"contrôler pièces réelles; taille proposée"
+1 lot;3 bornes de test isolées VP/VN/STAR;;"option alimentation externe de labo; débrancher les deux piles intégralement"
+1 lot;Coax court, fil souple, entretoises, PTFE et vis;;retours étoile séparés

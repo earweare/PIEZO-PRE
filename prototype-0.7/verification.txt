@@ -1,0 +1,3 @@
+Historical 0.6: 960 common cases; max differences gain 0.000050 dB, 20Hz 0.000050 dB, EIN 0.008760 µV
+7975 valid records; physical trend tests and independent RC formula PASS
+JavaScript initialisation, 4 curves/data, Cp/Cc, charge/voltage, A/B, absolute/relative, recommendation, export, hover: PASS (DOM/canvas mocked; not a visual browser test).

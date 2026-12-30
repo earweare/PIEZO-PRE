@@ -1,0 +1,272 @@
+{
+  "unique_transfer_cases": 5120,
+  "rail_cases": 15360,
+  "by_rail": [
+    {
+      "rail_V": 9,
+      "flat": 2832,
+      "flat_noise": 1690
+    },
+    {
+      "rail_V": 12,
+      "flat": 2832,
+      "flat_noise": 1690
+    },
+    {
+      "rail_V": 15,
+      "flat": 2832,
+      "flat_noise": 1690
+    }
+  ],
+  "reference": [
+    {
+      "rail_V": 9,
+      "mode": "V",
+      "Cp_nF": 10,
+      "Cc_pF": 100,
+      "load_type": "TS",
+      "load_ohm": 10000,
+      "gain_dB": 20,
+      "setting": 10,
+      "gain_1k_db": 19.8832,
+      "delta20_dB": -0.0382,
+      "delta20k_dB": -0.0003,
+      "max_abs_delta_dB": 0.0382,
+      "noise_out_uVrms": 15.3245,
+      "ein_uVrms": 1.5532,
+      "max_input_peak_V": 0.702446
+    },
+    {
+      "rail_V": 12,
+      "mode": "V",
+      "Cp_nF": 10,
+      "Cc_pF": 100,
+      "load_type": "TS",
+      "load_ohm": 10000,
+      "gain_dB": 20,
+      "setting": 10,
+      "gain_1k_db": 19.8832,
+      "delta20_dB": -0.0382,
+      "delta20k_dB": -0.0003,
+      "max_abs_delta_dB": 0.0382,
+      "noise_out_uVrms": 15.3245,
+      "ein_uVrms": 1.5532,
+      "max_input_peak_V": 1.003494
+    },
+    {
+      "rail_V": 15,
+      "mode": "V",
+      "Cp_nF": 10,
+      "Cc_pF": 100,
+      "load_type": "TS",
+      "load_ohm": 10000,
+      "gain_dB": 20,
+      "setting": 10,
+      "gain_1k_db": 19.8832,
+      "delta20_dB": -0.0382,
+      "delta20k_dB": -0.0003,
+      "max_abs_delta_dB": 0.0382,
+      "noise_out_uVrms": 15.3245,
+      "ein_uVrms": 1.5532,
+      "max_input_peak_V": 1.304542
+    }
+  ],
+  "rail_output": [
+    {
+      "rail_V": 9,
+      "raw_V": 12,
+      "load_ohm": 10000,
+      "load_type": "TS",
+      "reserve_V": 1,
+      "output_peak_V": 7.920792079207921,
+      "output_dBu": 17.17903825742,
+      "peak_output_current_mA": 0.792079207920792
+    },
+    {
+      "rail_V": 9,
+      "raw_V": 12,
+      "load_ohm": 10000,
+      "load_type": "TS",
+      "reserve_V": 2,
+      "output_peak_V": 6.930693069306931,
+      "output_dBu": 16.019199317866267,
+      "peak_output_current_mA": 0.693069306930693
+    },
+    {
+      "rail_V": 12,
+      "raw_V": 15,
+      "load_ohm": 10000,
+      "load_type": "TS",
+      "reserve_V": 1,
+      "output_peak_V": 10.891089108910892,
+      "output_dBu": 19.94509222074563,
+      "peak_output_current_mA": 1.0891089108910892
+    },
+    {
+      "rail_V": 12,
+      "raw_V": 15,
+      "load_ohm": 10000,
+      "load_type": "TS",
+      "reserve_V": 2,
+      "output_peak_V": 9.900990099009901,
+      "output_dBu": 19.11723851758113,
+      "peak_output_current_mA": 0.9900990099009901
+    },
+    {
+      "rail_V": 15,
+      "raw_V": 18,
+      "load_ohm": 10000,
+      "load_type": "TS",
+      "reserve_V": 1,
+      "output_peak_V": 13.861386138613861,
+      "output_dBu": 22.039799231145892,
+      "peak_output_current_mA": 1.386138613861386
+    },
+    {
+      "rail_V": 15,
+      "raw_V": 18,
+      "load_ohm": 10000,
+      "load_type": "TS",
+      "reserve_V": 2,
+      "output_peak_V": 12.871287128712872,
+      "output_dBu": 21.396105563717867,
+      "peak_output_current_mA": 1.2871287128712874
+    }
+  ],
+  "autonomy": [
+    {
+      "rail_V": 9,
+      "raw_V": 12,
+      "raw_mA_per_rail": 21.5,
+      "efficiency": 0.75,
+      "capacity_mAh": 2500,
+      "usable_fraction": 0.8,
+      "input_W": 0.7230000000000001,
+      "input_A_at_3V3": 0.21909090909090914,
+      "autonomy_h": 10.235131396957122
+    },
+    {
+      "rail_V": 9,
+      "raw_V": 12,
+      "raw_mA_per_rail": 25,
+      "efficiency": 0.75,
+      "capacity_mAh": 2500,
+      "usable_fraction": 0.8,
+      "input_W": 0.835,
+      "input_A_at_3V3": 0.25303030303030305,
+      "autonomy_h": 8.862275449101798
+    },
+    {
+      "rail_V": 9,
+      "raw_V": 12,
+      "raw_mA_per_rail": 35,
+      "efficiency": 0.75,
+      "capacity_mAh": 2500,
+      "usable_fraction": 0.8,
+      "input_W": 1.1549999999999998,
+      "input_A_at_3V3": 0.35,
+      "autonomy_h": 6.4069264069264085
+    },
+    {
+      "rail_V": 12,
+      "raw_V": 15,
+      "raw_mA_per_rail": 21.5,
+      "efficiency": 0.75,
+      "capacity_mAh": 2500,
+      "usable_fraction": 0.8,
+      "input_W": 0.895,
+      "input_A_at_3V3": 0.27121212121212124,
+      "autonomy_h": 8.268156424581006
+    },
+    {
+      "rail_V": 12,
+      "raw_V": 15,
+      "raw_mA_per_rail": 25,
+      "efficiency": 0.75,
+      "capacity_mAh": 2500,
+      "usable_fraction": 0.8,
+      "input_W": 1.035,
+      "input_A_at_3V3": 0.3136363636363636,
+      "autonomy_h": 7.149758454106281
+    },
+    {
+      "rail_V": 12,
+      "raw_V": 15,
+      "raw_mA_per_rail": 35,
+      "efficiency": 0.75,
+      "capacity_mAh": 2500,
+      "usable_fraction": 0.8,
+      "input_W": 1.435,
+      "input_A_at_3V3": 0.4348484848484849,
+      "autonomy_h": 5.156794425087108
+    },
+    {
+      "rail_V": 15,
+      "raw_V": 18,
+      "raw_mA_per_rail": 21.5,
+      "efficiency": 0.75,
+      "capacity_mAh": 2500,
+      "usable_fraction": 0.8,
+      "input_W": 1.067,
+      "input_A_at_3V3": 0.32333333333333336,
+      "autonomy_h": 6.935332708528586
+    },
+    {
+      "rail_V": 15,
+      "raw_V": 18,
+      "raw_mA_per_rail": 25,
+      "efficiency": 0.75,
+      "capacity_mAh": 2500,
+      "usable_fraction": 0.8,
+      "input_W": 1.2349999999999999,
+      "input_A_at_3V3": 0.3742424242424242,
+      "autonomy_h": 5.991902834008098
+    },
+    {
+      "rail_V": 15,
+      "raw_V": 18,
+      "raw_mA_per_rail": 35,
+      "efficiency": 0.75,
+      "capacity_mAh": 2500,
+      "usable_fraction": 0.8,
+      "input_W": 1.7149999999999999,
+      "input_A_at_3V3": 0.5196969696969697,
+      "autonomy_h": 4.314868804664724
+    }
+  ],
+  "mini": [
+    {
+      "rail_V": 9,
+      "raw_V": 12,
+      "raw_mA_per_rail": 25,
+      "efficiency": 0.75,
+      "capacity_mAh": 1200,
+      "usable_fraction": 0.8,
+      "input_W": 0.835,
+      "input_A_at_3V3": 0.25303030303030305,
+      "autonomy_h": 4.253892215568863
+    },
+    {
+      "rail_V": 12,
+      "raw_V": 15,
+      "raw_mA_per_rail": 25,
+      "efficiency": 0.75,
+      "capacity_mAh": 1200,
+      "usable_fraction": 0.8,
+      "input_W": 1.035,
+      "input_A_at_3V3": 0.3136363636363636,
+      "autonomy_h": 3.4318840579710153
+    },
+    {
+      "rail_V": 15,
+      "raw_V": 18,
+      "raw_mA_per_rail": 25,
+      "efficiency": 0.75,
+      "capacity_mAh": 1200,
+      "usable_fraction": 0.8,
+      "input_W": 1.2349999999999999,
+      "input_A_at_3V3": 0.3742424242424242,
+      "autonomy_h": 2.8761133603238873
+    }
+  ]
+}

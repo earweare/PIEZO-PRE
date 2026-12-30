@@ -1,0 +1,198 @@
+{
+  "outer_mm": [
+    168,
+    104,
+    46
+  ],
+  "inner_mm": [
+    162,
+    98,
+    42
+  ],
+  "boxes": {
+    "PCB": [
+      38,
+      42,
+      21,
+      120,
+      52,
+      1.6
+    ],
+    "IN A": [
+      0,
+      42,
+      19,
+      35,
+      20,
+      20
+    ],
+    "IN B": [
+      0,
+      68,
+      19,
+      35,
+      20,
+      20
+    ],
+    "OUT A": [
+      90,
+      0,
+      19,
+      20,
+      35,
+      20
+    ],
+    "OUT B": [
+      118,
+      0,
+      19,
+      20,
+      35,
+      20
+    ],
+    "BAT": [
+      37,
+      9,
+      2,
+      50,
+      62,
+      12
+    ],
+    "CHARGE": [
+      98,
+      35,
+      2,
+      38,
+      33,
+      12
+    ],
+    "BOOST": [
+      141,
+      65,
+      2,
+      19.05,
+      27.94,
+      12
+    ],
+    "CONTROL": [
+      96,
+      72,
+      2,
+      42,
+      24,
+      12
+    ],
+    "RELAYS": [
+      94,
+      4,
+      2,
+      52,
+      24,
+      11
+    ],
+    "TRAY": [
+      38,
+      41,
+      17,
+      124,
+      57,
+      1
+    ],
+    "SHIELD_BATT": [
+      93,
+      6,
+      0,
+      1,
+      92,
+      16
+    ],
+    "SHIELD_RELAY": [
+      94,
+      30,
+      0,
+      68,
+      1,
+      16
+    ],
+    "SHIELD_CONV": [
+      139,
+      34,
+      0,
+      1,
+      64,
+      16
+    ],
+    "BAT_LID": [
+      36,
+      5,
+      16,
+      57,
+      36,
+      1
+    ],
+    "RELAY_LID": [
+      94,
+      0,
+      15,
+      68,
+      15,
+      1
+    ],
+    "POWER_LID": [
+      94,
+      31,
+      16,
+      68,
+      67,
+      1
+    ],
+    "UPPER_DIV": [
+      97,
+      41,
+      24,
+      1,
+      57,
+      18
+    ],
+    "AB_DIV": [
+      0,
+      67,
+      24,
+      97,
+      1,
+      18
+    ]
+  },
+  "components": 115,
+  "overlap_pairs": [],
+  "outside": [],
+  "component_collisions": [],
+  "corridors": {
+    "lowZ_chase": [
+      87,
+      31,
+      2,
+      6,
+      65,
+      13
+    ],
+    "coax_A": [
+      35,
+      42,
+      22,
+      6,
+      20,
+      12
+    ],
+    "coax_B": [
+      35,
+      68,
+      22,
+      6,
+      20,
+      12
+    ]
+  },
+  "lower_battery_reserved_height_mm": 12,
+  "limitations": "Enveloppes et hauteurs estim\u00e9es, pas CAO constructeur. Contr\u00f4le des pi\u00e8ces, c\u00e2bles et passages de cloison \u00e0 faire \u00e0 blanc. Maquette auxiliaire \u00e0 router."
+}

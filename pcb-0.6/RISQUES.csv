@@ -1,0 +1,27 @@
+Risque;Mesure proposée;Statut
+Surtension piezo;TVS basse C vers châssis + R série + BAS116 + écrêteurs rails;Implanté sur PCB / impulsions à tester
+Décharge ESD par jack;Strap châssis court retour TVS;Implanté / CEM à qualifier
+Courant clamp hors tension;R V 4.7k et scénario 44V résiduel;Calcul conditionnel
+Fuite protection;TVS 0.17pF et BAS116, nettoyage;Implanté / fuite température à mesurer
+Microphonie MLCC;Film audio et C0G charge, découplage mécanique alimentation;Partiel / essais
+RF rectifiée;Protection faible C coax court et cage;À mesurer
+Perte grave petit capteur;R 1–100M ou charge adapté;Modélisé
+Perte aigu capteur forte C en Q;Série 220R, préférer V si Cp élevé;Modélisé
+Câble long haute Z;Préampli près capteur mode Q si adapté;Conception
+Résonance opamp;Entrée et sortie isolées, charge/câble à tester;À mesurer
+Décrochage LDO;Kelvin, doubles COUT, CSET élargi;Routé / polarisation à vérifier
+Courant DC/DC;Commutateur limité, rails ±15 brut, tester batterie basse;À qualifier
+Surveillance rails;PG par rail;Routé carte principale / logique auxiliaire à réaliser
+Cyclage batterie basse;UVLO et latch manuel;Logique modélisée / matériel à faire
+Pop démarrage;Relais NO et délai PGOOD;Auxiliaire à réaliser
+Pop arrêt;Coupe relais avant arrêt puissance;Auxiliaire à réaliser / perte brutale ouverte
+Boucle de masse stéréo;Sleeves entrée isolés, sleeves sortie châssis, liaison STAR unique;Câblage corrigé / à mesurer
+Diaphonie;Double mono 4 LDO et cloison;Implanté / à mesurer
+Rayonnement convertisseur;Sous plateau et cage acier, grommets;Enveloppes / CEM à mesurer
+Bruit recharge;Mode OFF-CHARGE séparé;Auxiliaire à réaliser
+Décharge trop profonde;Pack protégé, UVLO 3.3V;À qualifier
+Échauffement charge;NTC, charge 500mA selon pack;À qualifier
+Pincement cellule;Réserve hauteur 12mm, aucun perçage dans cellule;Maquette / montage blanc
+Phantom 48V;Interdit sur sorties, utiliser entrée ligne;Limitation explicite
+Connexions gain et mode;Options soudées hors tension, un seul pont;Routé / pas de commande live
+Pollution par flux;Nettoyage soigneux et contrôle fuite;À réaliser

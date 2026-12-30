@@ -1,0 +1,1 @@
+JavaScript initialisation, 4 curves/data, Cp/Cc, charge/voltage, A/B, absolute/relative, recommendation, export, hover: PASS (DOM/canvas mocked; not a visual browser test).

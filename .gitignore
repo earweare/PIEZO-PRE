@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+*.kicad_prl
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*-backups/
+prototype-0.7/data.json
+prototype-0.7/hybride-data.json
+prototype-0.7/resultats.csv
+prototype-0.7/hybride-resultats.csv
+prototype-0.7/PIEZO-PRE-0.7-LAB.html
+prototype-0.7/PIEZO-PRE-0.7-HYBRIDE.html

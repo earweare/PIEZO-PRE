@@ -1,0 +1,98 @@
+{
+  "unit": "mm",
+  "outer": [
+    160,
+    106,
+    42
+  ],
+  "inner": [
+    154,
+    100,
+    38
+  ],
+  "reserved_envelopes": {
+    "in_a": [
+      0,
+      5,
+      12,
+      35,
+      20,
+      20
+    ],
+    "in_b": [
+      0,
+      36,
+      12,
+      35,
+      20,
+      20
+    ],
+    "out_a": [
+      119,
+      5,
+      12,
+      35,
+      20,
+      20
+    ],
+    "out_b": [
+      119,
+      36,
+      12,
+      35,
+      20,
+      20
+    ],
+    "module_a": [
+      39,
+      3,
+      5,
+      72,
+      28,
+      13.6
+    ],
+    "module_b": [
+      39,
+      33,
+      5,
+      72,
+      28,
+      13.6
+    ],
+    "screen": [
+      0,
+      64,
+      0,
+      154,
+      1,
+      38
+    ],
+    "battery_plus": [
+      14,
+      68,
+      2,
+      60,
+      30,
+      22
+    ],
+    "battery_minus": [
+      80,
+      68,
+      2,
+      60,
+      30,
+      22
+    ],
+    "switch": [
+      70,
+      0,
+      24,
+      16,
+      15,
+      12
+    ]
+  },
+  "collisions": [],
+  "outside": [],
+  "limitations": "Approximate reserved volumes, not component CAD; wiring / fasteners / clearances / exact wall thickness and jack drills require physical validation. Front switch not in face template."
+}

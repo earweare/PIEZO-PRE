@@ -1,0 +1,47 @@
+{
+  "matched_signal_pins": 309,
+  "net_count": 55,
+  "schematic_matches_pcb": true,
+  "stats": {
+    "A_PZ": {
+      "vias": 0,
+      "total_track_mm": 24.4
+    },
+    "A_PLUS": {
+      "vias": 0,
+      "total_track_mm": 18.27
+    },
+    "A_MINUS": {
+      "vias": 0,
+      "total_track_mm": 24.86
+    },
+    "A_GUARD": {
+      "vias": 0,
+      "total_track_mm": 2.18
+    },
+    "A_GND": {
+      "vias": 38,
+      "total_track_mm": 272.25
+    },
+    "B_PZ": {
+      "vias": 0,
+      "total_track_mm": 24.5
+    },
+    "B_PLUS": {
+      "vias": 0,
+      "total_track_mm": 18.33
+    },
+    "B_MINUS": {
+      "vias": 0,
+      "total_track_mm": 24.86
+    },
+    "B_GUARD": {
+      "vias": 0,
+      "total_track_mm": 2.18
+    },
+    "B_GND": {
+      "vias": 38,
+      "total_track_mm": 272.26
+    }
+  }
+}

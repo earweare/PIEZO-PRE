@@ -1,0 +1,83 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PIEZO PRE 0.3 M · étude compacte</title><style>
+:root{color-scheme:dark;--bg:#181b19;--line:#373f39;--text:#e2e8de;--muted:#a8b7a9;--green:#bfd7b5}*{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--bg);font:13px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}header{padding:20px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h1{font-size:20px;letter-spacing:.07em;margin:0 0 4px}small,.dim{color:var(--muted)}main{display:grid;grid-template-columns: minmax(0,1fr) 300px;min-height:calc(100vh - 82px)}.stage{position:relative;min-height:490px;height:calc(100vh - 82px);overflow:hidden;background:radial-gradient(ellipse at 50% 50%,#3b463c,#161c18 70%)}canvas{position:absolute;width:100%;height:100%;inset:0;touch-action:none}#labels{pointer-events:none}.toolbar{position:absolute;top:15px;left:15px;right:15px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;color:#b9c9b8}.toolbar button{pointer-events:auto}.bottom{position:absolute;bottom:15px;left:15px;color:var(--muted);pointer-events:none}aside{background:#202622;border-left:1px solid var(--line);padding:20px;overflow:auto}h2{font-size:17px;margin:0 0 12px}h3{font-size:12px;color:var(--green);letter-spacing:.07em;text-transform:uppercase;margin:23px 0 10px}p,li{line-height:1.55}button,select{font:inherit;color:var(--text);background:#2c372e;border:1px solid #536257;border-radius:4px;padding:8px 11px;cursor:pointer}button:hover{border-color:var(--green)}select,input[type=range]{width:100%;accent-color:var(--green)}label{display:flex;align-items:center;gap:8px;margin:8px 0}.row{display:flex;gap:6px;flex-wrap:wrap}.metric{font-size:25px;font-weight:550;margin:8px 0;color:var(--green)}.warn{border-left:3px solid #caaf76;background:#343025;padding:11px;color:#eddfbd}.legend{display:grid;gap:5px}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}a{color:#c8dfb9}@media(max-width:850px){main{grid-template-columns:1fr}.stage{height:60vh;min-height:350px}aside{border-left:0}}
+</style></head><body><header><div><h1>PIEZO PRE / 0.3 M</h1><small>Étude d'architecture compacte · un canal · rechargeable</small></div><small>Enveloppes cibles, pas de PCB routé</small></header><main><div class="stage"><canvas id="canvas"></canvas><canvas id="labels"></canvas><div class="toolbar"><span id="title">Boîtier externe · 112 × 76 × 28 mm</span><button id="reset">Réinitialiser</button></div><div class="bottom">Glisser pour tourner · molette pour zoomer</div></div><aside><h2>Implantation</h2><select id="config"><option value="external">Boîtier externe</option><option value="internal">Ensemble embarqué / Kotamo</option></select><h3>Accu LiPo 1S</h3><select id="battery"><option value="1000">1000 mAh · 52,5 × 34,5 × 6,2 mm</option><option value="400">400 mAh · 36 × 26 × 5,2 mm</option></select><div class="metric" id="runtime">6–8 h</div><small>Autonomie théorique, hypothèse 100–130 mA et 80 % de capacité utile.</small><h3>Visualisation</h3><div class="row"><button id="iso">3/4</button><button id="top">Dessus</button><button id="side">Face</button></div><label><input id="lid" type="checkbox">Couvercle</label><label><input id="tags" type="checkbox" checked>Repères</label><label>Éclaté vertical</label><input id="explode" type="range" min="0" max="100" value="0"><h3>Module analogique</h3><div class="legend"><span><i style="background:#5e8068"></i>Carte audio 60 × 30 mm (cible)</span><span><i style="background:#547b91"></i>Charge + convertisseur 35 × 25 mm (cible)</span><span><i style="background:#939d83"></i>Accu protégé, séparé</span></div><p>Les 3 mini-rotatifs Ø12,7 mm représentent la série Grayhill 56 à montage sur carte. Deux jacks 6,35 mm sont figurés pour la version externe. L'implantation des composants SMD n'est pas définie.</p><div class="warn"><strong>Étude, non validée :</strong> plan de coupe, perçages, thermique, parasites d'alimentation et tenue des connexions à qualifier ; logement du Kotamo à mesurer avant tout montage.</div><h3>Alimentation</h3><p>USB-C 5 V ou LiPo 1S → chargeur Power Path → DC/DC symétrique → filtrage et régulation ±9 V. La masse audio doit rester maîtrisée.</p><p><a href="https://www.gotronic.fr/art-accu-lipo-3-7-vcc-1000-mah-pr523450-5813.htm" target="_blank" rel="noopener">Accu 1000 mAh Gotronic</a><br><a href="https://www.ti.com/product/TPS65131" target="_blank" rel="noopener">Convertisseur TPS65131</a><br><a href="https://www.ti.com/product/BQ25185" target="_blank" rel="noopener">Chargeur BQ25185</a></p></aside></main><script>
+const $=id=>document.getElementById(id);let meshes=[],anchors=[],gl,program,attr,uniforms;const W=112,D=76,H=28;
+const V=(a,b,c)=>[a,b,c], add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map((v,i)=>v-b[i]),mul=(a,n)=>a.map(v=>v*n),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>mul(a,1/(Math.hypot(...a)||1));
+function rgb(c){return c.match(/\w\w/g).map(x=>parseInt(x,16)/255)}
+function mesh(group,col){const m={group,col:rgb(col),verts:[]};meshes.push(m);return m}
+function tri(m,a,b,c){const n=unit(cross(sub(b,a),sub(c,a)));for(const p of [a,b,c])m.verts.push(...p,...n)}
+function quad(m,a,b,c,d){tri(m,a,b,c);tri(m,a,c,d)}
+function box(x,y,z,w,d,h,col,group='base'){
+ const m=mesh(group,col),p=[[x,y,z],[x+w,y,z],[x+w,y+d,z],[x,y+d,z],[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]];
+ for(const f of [[0,3,2,1],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]])quad(m,...f.map(i=>p[i]));return m
+}
+function tube(a,b,r,col,group='base',n=24,r2=r,caps=true){const m=mesh(group,col),axis=unit(sub(b,a)),u=unit(cross(axis,Math.abs(axis[2])<.9?[0,0,1]:[0,1,0])),v=cross(axis,u);
+ let A=[],B=[];for(let i=0;i<n;i++){let t=i*2*Math.PI/n,k=add(mul(u,Math.cos(t)),mul(v,Math.sin(t)));A.push(add(a,mul(k,r)));B.push(add(b,mul(k,r2)))}for(let i=0;i<n;i++){let j=(i+1)%n;quad(m,A[i],A[j],B[j],B[i]);if(caps){tri(m,a,A[j],A[i]);tri(m,b,B[i],B[j])}}return m}
+function ring(a,b,r,inner,col,group){let m=mesh(group,col),axis=unit(sub(b,a)),u=unit(cross(axis,Math.abs(axis[2])<.9?[0,0,1]:[0,1,0])),v=cross(axis,u);for(let i=0;i<32;i++){let t=i*Math.PI/16,s=(i+1)*Math.PI/16,rad=t=>add(mul(u,Math.cos(t)),mul(v,Math.sin(t))),p=rad(t),q=rad(s);let ao=add(a,mul(p,r)),bo=add(a,mul(q,r)),co=add(b,mul(q,r)),do_=add(b,mul(p,r)),ai=add(a,mul(p,inner)),bi=add(a,mul(q,inner)),ci=add(b,mul(q,inner)),di=add(b,mul(p,inner));quad(m,ao,bo,co,do_);quad(m,ai,di,ci,bi);quad(m,ao,ai,bi,bo);quad(m,do_,co,ci,di)}}
+function label(t,p,g='base',color='#eff4f0'){anchors.push({t,p,g,color})}
+
+
+const alu='#aeb5b4',metal='#cdd2d0',black='#303735',copper='#c5a366';
+box(0,0,0,W,D,2,alu,'case');box(0,0,2,W,2,H-4,alu,'case');box(0,D-2,2,W,2,H-4,alu,'case');box(0,2,2,2,D-4,H-4,alu,'case');box(W-2,2,2,2,D-4,H-4,alu,'case');box(0,0,H-2,W,D,2,alu,'lid');
+// Actual enclosure envelope: boards do not share the battery footprint.
+function screw(x,y,z,g){tube([x,y,z],[x,y,z+1.6],1.6,metal,g,16)}
+const A={x:22,y:5,z:14.8,w:60,d:30},P={x:74,y:43,z:5,w:35,d:25};
+box(A.x,A.y,A.z,A.w,A.d,1.6,'#5e8068','audio');
+for(const [x,y] of [[25,8],[79,8],[25,32],[79,32]]){tube([x,y,2],[x,y,14.8],1.6,metal,'supports',12);screw(x,y,16.4,'audio')}
+// analog functional blocks are placeholders not footprints; on underside of audio board
+for(const [x,y,w,d,h] of [[27,8,7,5,1.9],[50,8,7,5,1.9],[28,22,10,7,2.4],[44,23,10,6,2.4],[60,22,10,7,3.8],[73,22,5,6,3]]){
+ box(x,y,14.8-h,w,d,h,black,'audio');
+}
+for(const [x,name] of [[34,'RIN'],[52,'CF'],[70,'GAIN']]){
+ let y=15;tube([x,y,16.4],[x,y,26],6.35,'#414943','audio',32);tube([x,y,26],[x,y,32],1.59,metal,'audio',24);tube([x,y,28],[x,y,34],6.5,'#262c29','knobs',32);
+ box(x-.6,y+3.7,34,1.2,2.5,.15,'#bfc9bf','knobs');label(name,[x,y,34],'knobs');
+}
+box(29,27,16.4,8,6,7,'#303a32','audio');tube([33,30,23.4],[34,30,30],1.2,metal,'audio',16);label('MODE',[33,30,31],'audio');
+label('A · audio',[53,31,17],'audio');
+box(P.x,P.y,P.z,P.w,P.d,1.6,'#547b91','power');for(const [x,y] of [[77,46],[106,46],[77,65],[106,65]]){tube([x,y,2],[x,y,5],1.5,metal,'supports',12);screw(x,y,6.6,'power')}
+box(79,48,6.6,6,6,1.2,black,'power');box(92,50,6.6,5,5,2.0,black,'power');for(const [x,y] of [[84,59],[94,59]])box(x,y,6.6,5.5,5.5,4.2,'#414744','power');
+box(105.4,54,6.6,6.6,8.5,3.3,metal,'power');box(111.8,55.2,7.3,.25,6.1,1.6,'#1e2623','power');label('USB-C',[111,59,12],'power');label('P · alimentation',[91,60,12],'power');
+// front jacks: Switchcraft body dimensions (envelopes nominales)
+for(const [x,n] of [[10,'IN'],[98,'OUT']]){box(x-7.935,2,16-7.935,15.87,34.77,15.87,'#353a37','jacks');ring([x,-2,16],[x,1.9,16],7.1,3.3,metal,'jacks');tube([x,-2.1,16],[x,-2.0,16],3.2,'#1a201d','jacks');label(n,[x,-2,27],'jacks')}
+function batt(g,x,y,w,d,h){box(x,y,3.4,w,d,h,'#939d83',g);box(x+.5,y+.5,3.4+h,w-1,d-1,.25,'#b5bc9f',g);box(x+w-4,y+1,3.4,3,d-2,h,'#d7c395',g);label(g==='b1000'?'LiPo 1000 mAh':'LiPo 400 mAh',[x+w/2,y+d/2,4+h],g)}
+batt('b1000',6,38,52.5,34.5,6.2);batt('b400',6,38,36,26,5.2);
+box(4,36.2,2,57,0.8,10,'#b1b8b4','partition');
+function cable(points,r,color,g){for(let i=1;i<points.length;i++){tube(points[i-1],points[i],r,color,g,10);if(i<points.length-1)tube(points[i],[points[i][0]+.001,points[i][1],points[i][2]],r,color,g,10)}}
+// Short harnesses are corridor illustrations, not pin-to-pin design.
+for(let i=0;i<3;i++){const y=33+i*1.5,z=13.4,col=['#ad514d','#606d65','#668ac0'][i];cable([[79,y,14.7],[84,y,z],[84,42+i*1.5,z],[81,46+i*1.5,8]],.43,col,'harness')}
+cable([[18,34,16],[22,34,16],[26,33,14.8]],.7,'#b4a47b','jacks');
+for(let i=0;i<3;i++)cable([[82,29+i*1.4,14],[87,29+i*1.4,14],[90,30+i*1.4,16]],.43,['#84c4a4','#b0c9d3','#616b64'][i],'jacks');
+for(const [g,x,y] of [['b1000',58.5,54],['b400',42,50]])for(let i=0;i<2;i++)cable([[x,y+i*1.5,6.5],[x+5,y+i*1.5,6.5],[69,y+i*1.5,6.5],[74,50+i*1.5,7]],.49,i?'#555f57':'#b85048','wire'+g)
+const cv=$('canvas'),lc=$('labels'),ctx=lc.getContext('2d');let az=-1.04,el=.75,zoom=1,exp=0,drag=null,screen={w:1,h:1},cam={};
+gl=cv.getContext('webgl',{antialias:true,alpha:true,preserveDrawingBuffer:true});
+if(!gl){$('canvas').style.display='none';$('labels').style.display='none';const p=document.createElement('p');p.style.cssText='position:absolute;top:80px;left:25px';p.textContent='WebGL indisponible. Le dossier Fabrication reste accessible.';document.querySelector('.stage').appendChild(p)}
+function shader(type,source){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s}
+let batches=[];
+if(gl){program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,`
+attribute vec3 aPos,aNormal,aColor;uniform vec3 uRight,uUp,uForward,uCenter,uOffset;uniform vec2 uScale;varying vec3 vColor;void main(){vec3 p=aPos+uOffset-uCenter;gl_Position=vec4(dot(p,uRight)*uScale.x,dot(p,uUp)*uScale.y,-dot(p,uForward)/500.,1.);float l=0.56+0.38*abs(dot(normalize(aNormal),normalize(vec3(-.4,-.7,1.3))));vColor=aColor*l;}`));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,`precision mediump float;varying vec3 vColor;void main(){gl_FragColor=vec4(vColor,1.);}`));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);attr={};uniforms={};for(const k of ['aPos','aNormal','aColor'])attr[k]=gl.getAttribLocation(program,k);for(const k of ['uRight','uUp','uForward','uCenter','uOffset','uScale'])uniforms[k]=gl.getUniformLocation(program,k);
+ let groups={};for(const m of meshes){const out=groups[m.group]||(groups[m.group]=[]);for(let i=0;i<m.verts.length;i+=6)out.push(...m.verts.slice(i,i+6),...m.col)}for(const [group,verts] of Object.entries(groups)){let buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.STATIC_DRAW);batches.push({group,buffer,count:verts.length/9})}gl.clearColor(0,0,0,0);gl.enable(gl.DEPTH_TEST)}
+
+function offsets(){let k=$('config').value==='internal'?1:0,s=exp*.16;return {audio:[0,-k*8,s*.8],knobs:[0,-k*8,s*.8],power:[k*7,k*5,s*.4],b1000:[-k*5,k*12,0],b400:[-k*5,k*12,0],lid:[0,0,exp*.5]}}
+function groupVisible(g){
+ const internal=$('config').value==='internal',split=internal||exp>0;
+ if(g==='case'||g==='supports'||g==='partition'||g==='jacks')return !internal;
+ if(g==='harness')return !split;
+ if(g.startsWith('wireb'))return !split&&g==='wireb'+$('battery').value;
+ if(g==='lid')return !internal&&$('lid').checked;
+ if(g==='b1000'||g==='b400')return g==='b'+$('battery').value;
+ return true
+}
+function resize(){const r=cv.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);if(!r.width)return;screen={w:r.width,h:r.height};const w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);if(cv.width!==w||cv.height!==h){cv.width=lc.width=w;cv.height=lc.height=h}ctx.setTransform(dpr,0,0,dpr,0,0)}
+function project(p){const v=sub(p,cam.center);return [screen.w/2+dot(v,cam.right)*cam.scale,screen.h/2-dot(v,cam.up)*cam.scale]}
+function draw(){if(!gl)return;resize();const forward=[Math.cos(el)*Math.cos(az),Math.cos(el)*Math.sin(az),Math.sin(el)],right=unit(cross([0,0,1],forward)),up=cross(forward,right);const s=Math.min(screen.w/168,screen.h/(126+exp*.16))*zoom;cam={forward,right,up,center:[56,39,14+exp*.16],scale:s};
+ gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);for(const [k,v] of [['uRight',right],['uUp',up],['uForward',forward],['uCenter',cam.center]])gl.uniform3fv(uniforms[k],v);gl.uniform2fv(uniforms.uScale,[2*s/screen.w,2*s/screen.h]);let off=offsets();
+ for(const b of batches){if(!groupVisible(b.group))continue;gl.uniform3fv(uniforms.uOffset,off[b.group]||[0,0,0]);gl.bindBuffer(gl.ARRAY_BUFFER,b.buffer);for(const [i,k] of ['aPos','aNormal','aColor'].entries()){gl.enableVertexAttribArray(attr[k]);gl.vertexAttribPointer(attr[k],3,gl.FLOAT,false,36,i*12)}gl.drawArrays(gl.TRIANGLES,0,b.count)}
+ ctx.clearRect(0,0,screen.w,screen.h);if(!$('tags').checked)return;
+ const hits=[];ctx.font='11px Helvetica Neue, Arial';for(const a of anchors){if(!groupVisible(a.g))continue;if($('lid').checked&&exp<10&&a.g!=='knobs'&&a.g!=='jacks')continue;const p=project(add(a.p,off[a.g]||[0,0,0]));let w=ctx.measureText(a.t).width+14,x=p[0]-w/2,y=p[1]-21;while(hits.some(h=>x<h.x+h.w+3&&x+w>h.x-3&&y<h.y+19&&y+19>h.y))y-=21;if(y<55||x<3||x+w>screen.w-3)continue;
+ ctx.strokeStyle='#c7d2ca80';ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(p[0],y+19);ctx.stroke();ctx.fillStyle='#192022e8';ctx.fillRect(x,y,w,19);ctx.fillStyle=a.color;ctx.fillText(a.t,x+7,y+13);hits.push({x,y,w})}
+}
+function update(){$('title').textContent=$('config').value==='external'?'Boîtier externe · 112 × 76 × 28 mm (cible)':'Kotamo · modules indépendants à implanter';$('runtime').textContent=$('battery').value==='1000'?'6–8 h':'2,5–3,2 h';draw()}
+function view(a,e){az=a;el=e;draw()}$('iso').onclick=()=>view(-1.04,.75);$('top').onclick=()=>view(-Math.PI/2,Math.PI/2-.001);$('side').onclick=()=>view(-Math.PI/2,0);
+$('reset').onclick=()=>{exp=0;zoom=1;$('explode').value=0;$('lid').checked=false;view(-1.04,.75)};for(const k of ['config','battery','lid','tags'])$(k).onchange=update;$('explode').oninput=()=>{exp=+$('explode').value;draw()};
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(!drag)return;az+=(e.clientX-drag[0])*.009;el=Math.max(-1.55,Math.min(1.55,el+(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];draw()});cv.addEventListener('pointerup',()=>drag=null);cv.addEventListener('pointercancel',()=>drag=null);cv.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.5,Math.min(3,zoom*Math.exp(-e.deltaY*.001)));draw()},{passive:false});window.addEventListener('resize',draw);update();
+</script></body></html>

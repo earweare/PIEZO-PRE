@@ -1,0 +1,10 @@
+PIEZO PRE 0.6 PRO / P2 — PROTOTYPE D'INGÉNIERIE, PAS BON POUR FABRICATION SÉRIE
+Carte double mono 120×52mm 4 couches, aluminium 168×104×46mm réservé. Choix nominal fixe ±12V.
+Lire CABLAGE.txt, AUXILIARY.md, QUALIFICATION.md. L'auxiliaire a une définition de câblage mais n'est pas routé ; ne pas commander série.
+pcb/ : projet KiCad 10, sources, BOM, schema et routage ; tests/ : modèles et résultats ; GABARIT-1-1.svg : impression 100%, mesurer avant perçage.
+Carte audio finale : ERC/DRC avec parité du schéma 0 erreur, 0 non-connecté, 0 incohérence d'empreinte ; contrôles désactivés listés dans rapports.
+Nœuds PZ, PLUS, MINUS sans vias. Vérification de continuité 309 broches sur 55 nets. 19 enveloppes et 115 composants montés, pas de chevauchement selon boîtes englobantes ; géométrie des câbles indicative.
+Nouveau : TVS 0,17pF, protection à 2 niveaux, Zener et décharge des rails, Kelvin et CSET 22µF, PGOOD indépendant.
+Référence 10nF/100pF, V 10M, 20dB, TS 10k : EIN modèle 1,553µV RMS vs 1,078µV 0.5. Gain 19,883dB, réponse -0,038dB à 20Hz/-0,0003dB à 20kHz relative à 1kHz. 5120 transferts simulés, 2832 dans ±0,2dB ; 1690 également ≤2µV. 15360 enveloppes de rails. Les cas non conformes ne sont pas ignorés : choisir mode, Cp, Cc, R/Cf et gain appropriés. V 4.7k et Q 220R : compromis robustesse/bruit/bande passante ; alternatives plus faibles uniquement après qualification impulsion.
+Autonomie théorique 5,72h à 2500mAh / 2,75h à 1200mAh (80% capacité exploitable, rendement 75%, courant 25mA/rail, auxiliaire 0,258W). Charge et marche séparées ; batterie non comprimée.
+La 0.6 privilégie le prototype réparable et mesurable plutôt que l'intégration universelle dans un instrument. Aucun essai physique n'a encore été réalisé. Les cibles professionnelles du dossier sont des critères de recette, non des performances garanties.
